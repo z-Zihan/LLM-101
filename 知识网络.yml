@@ -429,7 +429,7 @@ concepts:
     summary: 模型一次处理输入和输出时可容纳内容的容量边界。
     prerequisites: ["context", "token"]
     related: ["inference", "conversation-history"]
-    questions: ["q-context-window-001", "q-context-stateless-001", "q-reasoning-consistency-001", "q-rag-long-context-001", "q-output-context-limit-001", "q-context-length-001", "q-effective-context-001", "q-kv-cache-001", "q-context-memory-001", "q-long-context-memory-001", "q-compaction-window-001", "q-memory-native-vs-external-001"]
+    questions: ["q-context-window-001", "q-context-stateless-001", "q-reasoning-consistency-001", "q-rag-long-context-001", "q-output-context-limit-001", "q-context-length-001", "q-effective-context-001", "q-kv-cache-001", "q-context-memory-001", "q-long-context-memory-001", "q-compaction-window-001", "q-memory-native-vs-external-001", "q-context-degradation-001"]
 
   - id: model-lifecycle
     name: 模型生命周期
@@ -1221,7 +1221,7 @@ concepts:
     summary: 系统保存的一组历史消息；只有被重新选入上下文时才会影响当前回答。
     prerequisites: ["context"]
     related: ["context-window", "agent"]
-    questions: ["q-context-stateless-001", "q-coding-context-001", "q-chat-correction-memory-001", "q-agent-concepts-roadmap-001", "q-ai-memory-001", "q-context-memory-001", "q-coding-agent-memory-001", "q-long-context-memory-001", "q-long-agent-state-001", "q-memory-write-policy-001"]
+    questions: ["q-context-stateless-001", "q-coding-context-001", "q-chat-correction-memory-001", "q-agent-concepts-roadmap-001", "q-ai-memory-001", "q-context-memory-001", "q-coding-agent-memory-001", "q-long-context-memory-001", "q-long-agent-state-001", "q-memory-write-policy-001", "q-agent-repeat-mistake-001", "q-context-degradation-001"]
   - id: memory-reliability
     name: 记忆可靠性
     path: docs/12-Memory/02-Agent的长期记忆是怎样实现的.md
@@ -1244,7 +1244,7 @@ concepts:
     summary: 通过写入、存储、检索、使用四个环节，把跨会话信息保存在模型之外或架构之内，并在合适时机取回注入上下文的系统机制。
     prerequisites: ["conversation-history", "context-window", "rag"]
     related: ["context-compaction", "context-engineering", "agent", "retrieval", "kv-cache", "proactive-agent", "coral-context-self-allocation", "memory-reliability", "memory-design-search"]
-    questions: ["q-memory-write-policy-001", "q-memory-vs-rag-001", "q-memory-native-vs-external-001", "q-coding-agent-memory-001", "q-proactive-agent-002", "q-coral-self-alloc-002", "q-memrel-001", "q-mdesign-001"]
+    questions: ["q-memory-write-policy-001", "q-memory-vs-rag-001", "q-memory-native-vs-external-001", "q-coding-agent-memory-001", "q-proactive-agent-002", "q-coral-self-alloc-002", "q-memrel-001", "q-mdesign-001", "q-agent-repeat-mistake-001"]
 
   - id: proactive-agent
     name: 主动式智能体
@@ -1388,7 +1388,7 @@ concepts:
     summary: 按任务阶段选择、组织、压缩和更新模型运行时信息，并保留权威性与可追溯边界的工程方法。
     prerequisites: ["context", "context-window", "coding-agent"]
     related: ["conversation-history", "rag", "multi-agent", "context-compaction"]
-    questions: ["q-r2-contexteng-001", "q-r2-contexteng-002", "q-r2-contexteng-003", "q-r2-contexteng-004", "q-r2-contexteng-005", "q-r2-contexteng-006", "q-mdesign-003", "q-ma-weakest-003"]
+    questions: ["q-r2-contexteng-001", "q-r2-contexteng-002", "q-r2-contexteng-003", "q-r2-contexteng-004", "q-r2-contexteng-005", "q-r2-contexteng-006", "q-mdesign-003", "q-ma-weakest-003", "q-agent-repeat-mistake-001"]
 
   - id: context-compaction
     name: 上下文压缩
@@ -1400,7 +1400,7 @@ concepts:
     summary: 在应用层用模型生成的摘要替换较长历史，并显式保留约束、结构化状态与证据指针的上下文管理机制；压缩伤害不只丢内容——规则文本还在时遵守仍可变弱、交接摘要可杜撰记录不支持的权限、表示层压缩可绕过文字直接削弱拒绝行为，压缩后需在行为层面复验关键规则。
     prerequisites: ["context-engineering", "context-window"]
     related: ["conversation-history", "kv-cache", "coding-agent", "system-prompt", "coral-context-self-allocation", "preference-alignment"]
-    questions: ["q-r2-contexteng-004", "q-compaction-loss-001", "q-compaction-window-001", "q-governance-decay-001", "q-governance-decay-002", "q-coral-self-alloc-001", "q-compliance-001", "q-compliance-002", "q-compliance-003"]
+    questions: ["q-r2-contexteng-004", "q-compaction-loss-001", "q-compaction-window-001", "q-governance-decay-001", "q-governance-decay-002", "q-coral-self-alloc-001", "q-compliance-001", "q-compliance-002", "q-compliance-003", "q-context-degradation-001"]
 
   - id: coral-context-self-allocation
     name: 认知资源自分配
