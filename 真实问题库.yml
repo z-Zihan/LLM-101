@@ -741,6 +741,42 @@ questions:
     answer_path: "docs/11-Coding-Agent/13-上下文压缩Compaction是什么.md"
     cluster: context-compaction
 
+  - id: q-bpe-tokenization-002
+    question: "为什么Tokenizer 会把一个常见英文单词切成几块，而中文几乎每个字都是一块？BPE 的合并统计是怎么决定切分的？"
+    concepts: ["bpe", "token", "training-data"]
+    difficulty: advanced
+    priority: medium
+    status: answered
+    answer_path: "docs/02-聊天Token与上下文/04-Token到底是什么.md"
+    cluster: tokenization-bpe
+
+  - id: q-symmetry-breaking-002
+    question: "把神经网络所有权重初始化成同一个数，训练会发生什么？对称性为什么必须被打破，ReLU 和对称初始化的坑有什么不同？"
+    concepts: ["symmetry-breaking", "backpropagation", "training"]
+    difficulty: advanced
+    priority: medium
+    status: answered
+    answer_path: "docs/03-模型原理与训练/04-为什么参数不能全部初始化成一样.md"
+    cluster: init-symmetry
+
+  - id: q-latency-decode-002
+    question: "推理延迟为什么主要由解码阶段决定？prefill 和 decode 的计算形态差在哪，显存带宽为什么成了瓶颈？"
+    concepts: ["latency", "decode", "gpu-compute", "inference"]
+    difficulty: advanced
+    priority: medium
+    status: answered
+    answer_path: "docs/03-模型原理与训练/19-GPU显存和推理瓶颈.md"
+    cluster: inference-latency
+
+  - id: q-shell-agent-002
+    question: "Coding Agent 执行 shell 命令时，权限边界应该划在哪里？为什么「能跑任何命令」和「能完成任务」不是一回事？"
+    concepts: ["shell", "coding-agent", "tool"]
+    difficulty: advanced
+    priority: medium
+    status: answered
+    answer_path: "docs/11-Coding-Agent/02-Shell和Command是什么.md"
+    cluster: shell-permission
+
   - id: q-temperature-001
     question: "为什么 Temperature 会影响模型输出？它是在改变模型知识，还是只改变下一个 Token 的选择方式？"
     concepts: ["token", "logits", "softmax", "probability", "inference", "sampling", "temperature", "top-k", "top-p"]

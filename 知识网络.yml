@@ -191,7 +191,7 @@ concepts:
     summary: 训练时用来计算目标和调整模型参数的数据。
     prerequisites: ["machine-learning", "model"]
     related: ["parameter", "training"]
-    questions: ["q-parameter-data-001", "q-undertraining-001", "q-loss-judgement-001", "q-parameter-scale-001", "q-finetuning-dataset-001", "q-lora-qlora-001", "q-benchmark-contamination-001", "q-memorization-verbatim-001"]
+    questions: ["q-parameter-data-001", "q-undertraining-001", "q-loss-judgement-001", "q-parameter-scale-001", "q-finetuning-dataset-001", "q-lora-qlora-001", "q-benchmark-contamination-001", "q-memorization-verbatim-001", "q-bpe-tokenization-002"]
 
   - id: symmetry-breaking
     name: 参数初始化与对称性打破
@@ -203,7 +203,7 @@ concepts:
     summary: 让本应分工的计算单元从可区分的数值状态开始，并控制深层网络中的信号与梯度尺度。
     prerequisites: ["parameter", "architecture", "training"]
     related: ["model-lifecycle", "generalization"]
-    questions: ["q-symmetry-same-value-001"]
+    questions: ["q-symmetry-same-value-001", "q-symmetry-breaking-002"]
 
   - id: model-file-format
     name: 模型文件格式
@@ -251,7 +251,7 @@ concepts:
     summary: 模型编码和生成文本时处理的离散单位，不固定等于一个字或一个单词。
     prerequisites: ["llm"]
     related: ["text", "tokenizer", "vocabulary", "token-id", "embedding", "context", "context-window", "inference"]
-    questions: ["q-token-units-001", "q-context-window-001", "q-token-generation-001", "q-cache-001", "q-language-model-001", "q-token-length-001", "q-next-token-capability-001", "q-inference-randomness-001", "q-temperature-001", "q-output-context-limit-001", "q-positional-encoding-001", "q-kv-cache-001", "q-speculative-decoding-001", "q-prefill-decode-001", "q-reasoning-think-001"]
+    questions: ["q-token-units-001", "q-context-window-001", "q-token-generation-001", "q-cache-001", "q-language-model-001", "q-token-length-001", "q-next-token-capability-001", "q-inference-randomness-001", "q-temperature-001", "q-output-context-limit-001", "q-positional-encoding-001", "q-kv-cache-001", "q-speculative-decoding-001", "q-prefill-decode-001", "q-reasoning-think-001", "q-bpe-tokenization-002"]
 
   - id: text
     name: 原始文本
@@ -287,7 +287,7 @@ concepts:
     summary: 反复合并训练语料中高频相邻单位，用于构建子词词表的一类常见方法，不是所有模型的统一 Tokenizer。
     prerequisites: ["text"]
     related: ["tokenizer", "vocabulary", "token"]
-    questions: ["q-token-length-001"]
+    questions: ["q-token-length-001", "q-bpe-tokenization-002"]
 
   - id: vocabulary
     name: 词表
@@ -597,7 +597,7 @@ concepts:
     summary: 沿计算图反向应用链式法则，计算 Loss 对各可训练参数梯度的过程。
     prerequisites: ["loss", "parameter"]
     related: ["gradient", "optimizer"]
-    questions: ["q-training-loop-001", "q-loss-judgement-001"]
+    questions: ["q-training-loop-001", "q-loss-judgement-001", "q-symmetry-breaking-002"]
 
   - id: gradient
     name: 梯度
@@ -633,7 +633,7 @@ concepts:
     summary: 利用数据和目标函数调整模型参数的过程。
     prerequisites: ["model", "parameter", "training-data"]
     related: ["loss", "backpropagation", "gradient", "optimizer", "inference", "model-lifecycle"]
-    questions: ["q-model-origin-001", "q-intelligence-origin-001", "q-undertraining-001", "q-training-loop-001", "q-loss-judgement-001", "q-compute-memory-001", "q-reproducibility-001", "q-parameter-scale-001", "q-next-token-capability-001", "q-rag-finetuning-001", "q-chat-correction-memory-001", "q-finetuning-dataset-001", "q-finetuning-evaluation-001", "q-lora-qlora-001", "q-context-length-001", "q-moe-routing-001", "q-distill-quant-001", "q-system-prompt-finetune-001", "q-symmetry-same-value-001", "q-interdep-specs-001"]
+    questions: ["q-model-origin-001", "q-intelligence-origin-001", "q-undertraining-001", "q-training-loop-001", "q-loss-judgement-001", "q-compute-memory-001", "q-reproducibility-001", "q-parameter-scale-001", "q-next-token-capability-001", "q-rag-finetuning-001", "q-chat-correction-memory-001", "q-finetuning-dataset-001", "q-finetuning-evaluation-001", "q-lora-qlora-001", "q-context-length-001", "q-moe-routing-001", "q-distill-quant-001", "q-system-prompt-finetune-001", "q-symmetry-same-value-001", "q-interdep-specs-001", "q-symmetry-breaking-002"]
 
   - id: inference
     name: 推理
@@ -645,7 +645,7 @@ concepts:
     summary: 使用已经训练好的模型参数，根据当前输入计算输出的过程。
     prerequisites: ["model", "parameter"]
     related: ["training", "context", "token", "prefill", "decode", "sampling", "kv-cache"]
-    questions: ["q-token-generation-001", "q-compute-memory-001", "q-cache-001", "q-language-model-001", "q-inference-randomness-001", "q-temperature-001", "q-output-context-limit-001", "q-context-length-001", "q-kv-cache-001", "q-speculative-decoding-001", "q-prefill-decode-001", "q-reasoning-think-001", "q-adaptive-thinking-001", "q-quant-model-size-001", "q-quant-quality-001", "q-moe-active-001", "q-distill-quant-001", "q-model-format-conversion-001", "q-ncm-speed-001", "q-decode-length-002", "q-ma-budget-001", "q-temperature-002", "q-top-p-002"]
+    questions: ["q-token-generation-001", "q-compute-memory-001", "q-cache-001", "q-language-model-001", "q-inference-randomness-001", "q-temperature-001", "q-output-context-limit-001", "q-context-length-001", "q-kv-cache-001", "q-speculative-decoding-001", "q-prefill-decode-001", "q-reasoning-think-001", "q-adaptive-thinking-001", "q-quant-model-size-001", "q-quant-quality-001", "q-moe-active-001", "q-distill-quant-001", "q-model-format-conversion-001", "q-ncm-speed-001", "q-decode-length-002", "q-ma-budget-001", "q-temperature-002", "q-top-p-002", "q-latency-decode-002"]
 
   - id: prefill
     name: Prefill
@@ -669,7 +669,7 @@ concepts:
     summary: 依据当前前缀反复产生 Logits、选择新 Token、追加 Context 并更新 KV Cache 的自回归生成阶段。
     prerequisites: ["inference", "next-token-prediction"]
     related: ["prefill", "sampling", "eos", "kv-cache", "context"]
-    questions: ["q-token-generation-001", "q-output-context-limit-001", "q-speculative-decoding-001", "q-prefill-decode-001", "q-r2-gpu-001", "q-r2-gpu-004", "q-diffusion-lm-001", "q-decode-length-001", "q-divr-001", "q-temperature-002", "q-top-k-002", "q-top-p-002"]
+    questions: ["q-token-generation-001", "q-output-context-limit-001", "q-speculative-decoding-001", "q-prefill-decode-001", "q-r2-gpu-001", "q-r2-gpu-004", "q-diffusion-lm-001", "q-decode-length-001", "q-divr-001", "q-temperature-002", "q-top-k-002", "q-top-p-002", "q-latency-decode-002"]
 
   - id: sampling
     name: Token 采样
@@ -801,7 +801,7 @@ concepts:
     summary: 请求从到达到首 Token、相邻输出 Token 或最终完成所经历的时间，必须按阶段和统计口径报告。
     prerequisites: ["inference", "prefill", "decode"]
     related: ["throughput", "gpu-compute"]
-    questions: ["q-r2-gpu-004"]
+    questions: ["q-r2-gpu-004", "q-latency-decode-002"]
 
   - id: throughput
     name: 推理吞吐
@@ -1029,7 +1029,7 @@ concepts:
     summary: AI 系统可以请求外部程序执行的受控能力。
     prerequisites: ["api"]
     related: ["function-calling", "agent", "mcp", "skill"]
-    questions: ["q-agent-001", "q-function-calling-001", "q-mcp-openapi-001", "q-skill-mcp-001", "q-agent-roadmap-001", "q-agent-loop-001", "q-platform-mcp-001", "q-database-access-001", "q-agent-browser-injection-001", "q-tool-prompt-injection-001", "q-mcp-security-001", "q-web-search-provenance-001", "q-file-access-001", "q-tool-chain-exfiltration-001", "q-mcphallu-003", "q-skillware-002"]
+    questions: ["q-agent-001", "q-function-calling-001", "q-mcp-openapi-001", "q-skill-mcp-001", "q-agent-roadmap-001", "q-agent-loop-001", "q-platform-mcp-001", "q-database-access-001", "q-agent-browser-injection-001", "q-tool-prompt-injection-001", "q-mcp-security-001", "q-web-search-provenance-001", "q-file-access-001", "q-tool-chain-exfiltration-001", "q-mcphallu-003", "q-skillware-002", "q-shell-agent-002"]
 
   - id: function-calling
     name: 函数调用
@@ -1173,7 +1173,7 @@ concepts:
     summary: 能读取项目、修改文件、运行命令并验证结果的编程任务 Agent；跨多小时运行时依赖初始化/执行双 Agent、JSON 功能清单、进度文件与独立评测角色等 Harness 设备维持交接面质量，且每个组件都是一条「模型做不到 X」的假设，模型升级后需逐个拆除验证。
     prerequisites: ["agent", "tool"]
     related: ["skill", "conversation-history"]
-    questions: ["q-coding-context-001", "q-coding-agent-memory-001", "q-r2-codingagent-001", "q-r2-codingagent-002", "q-r2-codingagent-003", "q-r2-codingagent-004", "q-r2-codingagent-005", "q-r2-codingagent-006", "q-r2-codingagent-007", "q-r2-codingagent-008", "q-copilot-agent-mode-001", "q-copilot-env-001", "q-shell-terminal-001", "q-harness-self-evolution-001", "q-harness-self-evolution-002", "q-harness-reliability-001", "q-harness-reliability-002", "q-interdep-specs-001", "q-instr-debt-001", "q-durable-agent-001", "q-durable-agent-002", "q-ma-state-align-001"]
+    questions: ["q-coding-context-001", "q-coding-agent-memory-001", "q-r2-codingagent-001", "q-r2-codingagent-002", "q-r2-codingagent-003", "q-r2-codingagent-004", "q-r2-codingagent-005", "q-r2-codingagent-006", "q-r2-codingagent-007", "q-r2-codingagent-008", "q-copilot-agent-mode-001", "q-copilot-env-001", "q-shell-terminal-001", "q-harness-self-evolution-001", "q-harness-self-evolution-002", "q-harness-reliability-001", "q-harness-reliability-002", "q-interdep-specs-001", "q-instr-debt-001", "q-durable-agent-001", "q-durable-agent-002", "q-ma-state-align-001", "q-shell-agent-002"]
 
   - id: codex-product
     name: Codex 产品案例
@@ -1304,7 +1304,7 @@ concepts:
     summary: GPU 计算、显存容量与带宽、缓存和设备互联共同形成的训练及推理性能边界。
     prerequisites: ["inference", "attention", "parameter"]
     related: ["distributed-training", "context-window", "prefix-cache-metastability"]
-    questions: ["q-r2-gpu-001", "q-r2-gpu-002", "q-r2-gpu-003", "q-r2-gpu-004", "q-r2-gpu-005", "q-r2-gpu-006", "q-r2-gpu-007", "q-r2-gpu-008", "q-hier-sparse-001", "q-sparse-evict-004", "q-pcmeta-002"]
+    questions: ["q-r2-gpu-001", "q-r2-gpu-002", "q-r2-gpu-003", "q-r2-gpu-004", "q-r2-gpu-005", "q-r2-gpu-006", "q-r2-gpu-007", "q-r2-gpu-008", "q-hier-sparse-001", "q-sparse-evict-004", "q-pcmeta-002", "q-latency-decode-002"]
 
   - id: distributed-training
     name: 分布式训练
@@ -1604,7 +1604,7 @@ concepts:
     summary: Shell 解析命令语言并组织程序、管道和重定向，命令经宿主授权后才由操作系统中的进程真正执行。
     prerequisites: ["code-execution"]
     related: ["coding-agent", "tool", "file-tool"]
-    questions: ["q-shell-terminal-001"]
+    questions: ["q-shell-terminal-001", "q-shell-agent-002"]
 
   - id: rag-prompt-context
     name: RAG 与直接上下文
@@ -1631,6 +1631,30 @@ concepts:
     questions: ["q-knowledge-graph-vector-001"]
 
 relations:
+  - from: softmax
+    relation: 归一化成可比概率的尺子
+    to: probability
+  - from: softmax
+    relation: 输出层与损失函数成对出现
+    to: cross-entropy
+  - from: eos
+    relation: 终止解码的特殊 Token
+    to: decode
+  - from: eos
+    relation: 输出上限之外的第二道停止机制
+    to: context-window
+  - from: vector-database
+    relation: 存放检索用的向量
+    to: embedding
+  - from: vector-database
+    relation: 检索式召回的存储底座
+    to: rag
+  - from: distributed-training
+    relation: 训练算力的横向扩展
+    to: gpu-compute
+  - from: distributed-training
+    relation: 模型生命周期中训练阶段的一环
+    to: model-lifecycle
   - from: rag
     relation: 检索内容可能没被真正使用
     to: parametric-provenance
