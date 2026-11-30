@@ -187,6 +187,16 @@ Agent 的补丁比人类开发者的长，是社区反复引用的「过度编�
 
 对自建 Coding Agent 的开发者，三条便宜的做法：第一，别再用「diff 行数」当过度编辑的指标，换成一个便宜的低配版 DRA——把每个逻辑单元拆成独立提交，逐个 revert 跑测试，至少对可疑的大补丁做抽查。第二，把「补测试/补文档」和「改行为代码」分开统计：前者是 Agent 在帮你，后者才是要审的。第三，对解题率高但 diff 偏大的模型保持一层怀疑：它可能正用宽改法换分数，接入真实仓库前先看它的补丁必要率。边界照例：DRA 的「必要性」以任务测试为唯一裁判，测试之外的退化（性能、可维护性）测不出；样本限于 Copilot CLI 这一个 harness，必要性分数的模型间可比性依赖同一套任务测试；两条修剪路线的精度-召回权衡都还不到可默认开启的水平。
 
+## 监控器的安全评估，会被攻击方带偏
+
+前几节审的都是「任务做没做好」，这一节换一个被评估对象：安全监控器——专门盯着 Agent 行为、负责标记危险动作的分类器。2026 年 11 月的 Attack Policy Selection can Mislead Monitor Evaluators（arXiv:2611.34934）指出，这类监控器的评估方法有一个结构性漏洞：评估需要「危险行为的样本」，而样本由攻击策略生成——攻击策略只是真实危险的替身（proxy），替身怎么造、优化到什么程度，直接改写监控器的分数。
+
+数字说明这不是学术洁癖。对一个曾上线生产环境的 OpenAI 监控器做案例研究：同一种攻击方法（强化学习）只调优化程度，测出的漏报率就从 0.5% 摆到 20.8%；不同方法在各自最佳优化水平上比较（优化提示词对转录改写），漏报率从 6.4% 到 23.0%。也就是说，一个「漏报率 1%」的监控器结论和「漏报率 20%」的结论，可能出自同一套系统——差别只在评估者选了哪种造样本的方式。更麻烦的是代理效应：攻击策略生成的转录会带可见的加工痕迹，比如转录里出现对「side task」的推理，而监控器拿到的任务说明里根本没有这个任务——监控器可能是在识别「攻击策略的口音」，不是在识别危险行为本身。所有攻击策略都只对着代理监控器开发、再迁移到保留的 GPT-5.4 目标监控器上测，即便这样结论仍然随方法剧烈摆动。
+
+论文的克制之处在于它没有给「正确做法」，而是给了举证责任：把某个监控器评估结果读成部署表现的证据，需要一个独立的正当性论证——为什么这批代理转录对部署场景是有信息量的、是否足够保守。只用基础攻击方法得出的「监控器很强」，很可能是假安心。
+
+对自建 Agent 的开发者，这一节的价值在于把「评测口径也是被评估的一部分」这个原则推到了安全侧：和前面「基准维护债」「DRA 必要率」同一条思路——分数不只由被测者决定，还由造题方式决定。落地三条：第一，评估安全监控器时至少报一组优化程度更高的攻击方法做敏感性对照，单一方法单一水平的漏报率不要写进结论；第二，检查攻击转录里有没有代理痕迹（攻击者视角的推理、监控器不该看到的信息），有痕迹的样本单独统计；第三，监控器上线后用真实触发的样本回填评估集，逐步把代理样本的权重降下来——部署环境的分布才是终极裁判。边界照例：案例研究基于单一 ex-production 监控器，数字不可外推到所有监控器；「正当性论证怎么做」论文自己标注为开放问题。
+
 ## 跑了几小时的 Agent 靠什么活着
 
 前面所有小节都在讨论单窗口内的质量。把时间拉长——一个要跑几个小时、跨越几十个上下文窗口的 Coding Agent——问题就不再是「这一步做得对不对」，而是「上一个它消失时，给下一个它留了什么」。业界给这类系统的名字叫持久化 Agent（Durable Agent）或长时运行 Agent，Anthropic 工程团队在两篇文章（2025-11 的 Effective harnesses for long-running agents 与 2026-03 的 Harness design for long-running application development）里给出的不是理论，而是一份踩坑清单。
@@ -258,6 +268,7 @@ Anthropic 的解法分两层。环境层由一个初始化 Agent 在第一次运
 - [Where Should the Evaluation Budget Go in LLM-Driven Agent Scaffold Evolution?](https://arxiv.org/abs/2610.37276)
 - [Agentic Harness Engineering Beta: Requirement-Centered Evolution of Agent Harnesses](https://arxiv.org/abs/2611.24924)（需求中心的自进化：模拟用户提需求、团队式泛化修改、需求关单准入，2026-11-18，最后核验 2026-11-20）
 - [Prefix Executability: Evaluating Tool-Using Agents Beyond Final Success](https://arxiv.org/abs/2610.40444)
+- [Attack Policy Selection can Mislead Monitor Evaluators](https://arxiv.org/abs/2611.34934)（监控器安全评估的代理偏差：同一 RL 方法不同优化水平漏报率 0.5%–20.8%，跨方法 6.4%–23.0%，攻击仅对代理监控器开发后迁移保留目标，2026-11-25，最后核验 2026-12-01）
 - [How Much Do Coding Agents Over-Edit, and Why? An Empirical Study of Unneeded Edits in Repository-Level Agent Patches](https://arxiv.org/abs/2611.34875)（DRA 溯源归因：7,660 轨迹逐单元回退重测，Agent 代码必要率不低于开发者、多余单元 89% 改行为、必要率与解题率在 DeepSWE 负相关，2026-11-25，最后核验 2026-11-28）
 - [The Retry Tax: Why Static Same-Task Retries Can Cost More per Completion](https://arxiv.org/abs/2611.29133)（静态同任务重试的成本结构：完成率 59.7%→70.0% 时单次完成成本 $0.70→$1.32，边际成本单调不减，2026-11-22，最后核验 2026-11-27）
 - [Edit-Induced Dependency Mismatch: Propagation Omissions, Recovery, and Evaluation Blind Spots in Coding Agents](https://arxiv.org/abs/2611.29242)（编辑后依赖判断失配：全语料盲审+执行复核、依赖审查提示减少终局遗漏、原评测对 consumer 缺陷盲区，2026-11-22，最后核验 2026-11-26）
