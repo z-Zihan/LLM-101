@@ -777,6 +777,42 @@ questions:
     answer_path: "docs/11-Coding-Agent/02-Shell和Command是什么.md"
     cluster: shell-permission
 
+  - id: q-claude-code-context-002
+    question: "Claude Code 为什么把 CLAUDE.md、计划文件和工具结果当成不同的上下文层对待？产品化的上下文分层和「把所有信息塞进对话」差在哪？"
+    concepts: ["claude-code-product", "context-engineering", "system-prompt", "context"]
+    difficulty: advanced
+    priority: medium
+    status: answered
+    answer_path: "docs/11-Coding-Agent/11-Claude-Code产品案例.md"
+    cluster: claude-code-product
+
+  - id: q-codex-sandbox-002
+    question: "Codex 的沙箱审批为什么要区分「只读工作区」和「完全访问」两档？工具审批粒度对 Coding Agent 的实际成功率影响有多大？"
+    concepts: ["codex-product", "shell", "tool", "coding-agent"]
+    difficulty: advanced
+    priority: medium
+    status: answered
+    answer_path: "docs/11-Coding-Agent/10-Codex产品案例.md"
+    cluster: codex-product
+
+  - id: q-database-tool-scope-002
+    question: "给 AI 接数据库时，为什么「只读账号 + 白名单表 + 强制 LIMIT」比一句提示词管用？工具层的约束和提示词层的约束差别在哪？"
+    concepts: ["database-tool", "tool", "database-boundary"]
+    difficulty: advanced
+    priority: medium
+    status: answered
+    answer_path: "docs/06-工具与Function-Calling/04-AI怎样搜索读文件和查数据库.md"
+    cluster: database-tool
+
+  - id: q-jailbreak-defense-002
+    question: "红队测试过的模型就防得住越狱吗？为什么越狱防御要按「攻击面持续演化」来设计，而不是一次性通过测试就结束？"
+    concepts: ["jailbreak", "red-team", "preference-alignment"]
+    difficulty: advanced
+    priority: medium
+    status: answered
+    answer_path: "docs/05-幻觉与模型局限/03-Jailbreak和Red-Team是什么.md"
+    cluster: jailbreak-redteam
+
   - id: q-temperature-001
     question: "为什么 Temperature 会影响模型输出？它是在改变模型知识，还是只改变下一个 Token 的选择方式？"
     concepts: ["token", "logits", "softmax", "probability", "inference", "sampling", "temperature", "top-k", "top-p"]
