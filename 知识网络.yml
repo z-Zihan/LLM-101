@@ -417,7 +417,7 @@ concepts:
     summary: 当前一次计算中，模型实际可以使用的信息。
     prerequisites: ["prompt", "token"]
     related: ["context-window", "inference", "rag", "conversation-history"]
-    questions: ["q-context-window-001", "q-cache-001", "q-prompt-001", "q-rag-001", "q-context-stateless-001", "q-coding-context-001", "q-chat-correction-memory-001", "q-rag-agent-001", "q-ai-memory-001", "q-context-memory-001", "q-coding-agent-memory-001", "q-long-agent-state-001", "q-instr-debt-002", "q-ma-budget-002"]
+    questions: ["q-context-window-001", "q-cache-001", "q-prompt-001", "q-rag-001", "q-context-stateless-001", "q-coding-context-001", "q-chat-correction-memory-001", "q-rag-agent-001", "q-ai-memory-001", "q-context-memory-001", "q-coding-agent-memory-001", "q-long-agent-state-001", "q-instr-debt-002", "q-ma-budget-002", "q-claude-code-context-002"]
 
   - id: context-window
     name: 上下文窗口
@@ -1005,7 +1005,7 @@ concepts:
     summary: LLM 用分布式参数生成内容，数据库则保存、查询和更新可定位记录，两者可以组合但保证不同。
     prerequisites: ["llm", "parameter"]
     related: ["hallucination", "verification", "rag"]
-    questions: ["q-neural-soft-database-001"]
+    questions: ["q-neural-soft-database-001", "q-database-tool-scope-002"]
 
   - id: api
     name: API
@@ -1029,7 +1029,7 @@ concepts:
     summary: AI 系统可以请求外部程序执行的受控能力。
     prerequisites: ["api"]
     related: ["function-calling", "agent", "mcp", "skill"]
-    questions: ["q-agent-001", "q-function-calling-001", "q-mcp-openapi-001", "q-skill-mcp-001", "q-agent-roadmap-001", "q-agent-loop-001", "q-platform-mcp-001", "q-database-access-001", "q-agent-browser-injection-001", "q-tool-prompt-injection-001", "q-mcp-security-001", "q-web-search-provenance-001", "q-file-access-001", "q-tool-chain-exfiltration-001", "q-mcphallu-003", "q-skillware-002", "q-shell-agent-002"]
+    questions: ["q-agent-001", "q-function-calling-001", "q-mcp-openapi-001", "q-skill-mcp-001", "q-agent-roadmap-001", "q-agent-loop-001", "q-platform-mcp-001", "q-database-access-001", "q-agent-browser-injection-001", "q-tool-prompt-injection-001", "q-mcp-security-001", "q-web-search-provenance-001", "q-file-access-001", "q-tool-chain-exfiltration-001", "q-mcphallu-003", "q-skillware-002", "q-shell-agent-002", "q-codex-sandbox-002", "q-database-tool-scope-002"]
 
   - id: function-calling
     name: 函数调用
@@ -1173,7 +1173,7 @@ concepts:
     summary: 能读取项目、修改文件、运行命令并验证结果的编程任务 Agent；跨多小时运行时依赖初始化/执行双 Agent、JSON 功能清单、进度文件与独立评测角色等 Harness 设备维持交接面质量，且每个组件都是一条「模型做不到 X」的假设，模型升级后需逐个拆除验证。
     prerequisites: ["agent", "tool"]
     related: ["skill", "conversation-history"]
-    questions: ["q-coding-context-001", "q-coding-agent-memory-001", "q-r2-codingagent-001", "q-r2-codingagent-002", "q-r2-codingagent-003", "q-r2-codingagent-004", "q-r2-codingagent-005", "q-r2-codingagent-006", "q-r2-codingagent-007", "q-r2-codingagent-008", "q-copilot-agent-mode-001", "q-copilot-env-001", "q-shell-terminal-001", "q-harness-self-evolution-001", "q-harness-self-evolution-002", "q-harness-reliability-001", "q-harness-reliability-002", "q-interdep-specs-001", "q-instr-debt-001", "q-durable-agent-001", "q-durable-agent-002", "q-ma-state-align-001", "q-shell-agent-002"]
+    questions: ["q-coding-context-001", "q-coding-agent-memory-001", "q-r2-codingagent-001", "q-r2-codingagent-002", "q-r2-codingagent-003", "q-r2-codingagent-004", "q-r2-codingagent-005", "q-r2-codingagent-006", "q-r2-codingagent-007", "q-r2-codingagent-008", "q-copilot-agent-mode-001", "q-copilot-env-001", "q-shell-terminal-001", "q-harness-self-evolution-001", "q-harness-self-evolution-002", "q-harness-reliability-001", "q-harness-reliability-002", "q-interdep-specs-001", "q-instr-debt-001", "q-durable-agent-001", "q-durable-agent-002", "q-ma-state-align-001", "q-shell-agent-002", "q-codex-sandbox-002"]
 
   - id: codex-product
     name: Codex 产品案例
@@ -1185,7 +1185,7 @@ concepts:
     summary: 用 OpenAI Codex 的 CLI、IDE、Desktop 与 Web / Cloud 表面理解 Coding Agent 的上下文、工具、权限和验证边界。
     prerequisites: ["coding-agent", "context-engineering"]
     related: ["claude-code-product", "cursor-product", "code-execution"]
-    questions: ["q-codex-remote-approval-001"]
+    questions: ["q-codex-remote-approval-001", "q-codex-sandbox-002"]
 
   - id: claude-code-product
     name: Claude Code 产品案例
@@ -1197,7 +1197,7 @@ concepts:
     summary: 用 Claude Code 的终端、IDE 与非交互入口理解项目规则、工具循环、权限模式和结果验收。
     prerequisites: ["coding-agent", "shell", "context-engineering"]
     related: ["codex-product", "cursor-product", "code-execution"]
-    questions: ["q-claude-code-permission-deadlock-001"]
+    questions: ["q-claude-code-permission-deadlock-001", "q-claude-code-context-002"]
 
   - id: cursor-product
     name: Cursor 产品案例
@@ -1328,7 +1328,7 @@ concepts:
     summary: 用人类或规则产生的相对偏好信号调整模型行为，并管理奖励代理偏差的方法体系。
     prerequisites: ["training", "model-lifecycle"]
     related: ["verification", "generalization", "verifiable-reward-rl"]
-    questions: ["q-r2-rlhf-001", "q-r2-rlhf-002", "q-r2-rlhf-003", "q-r2-rlhf-004", "q-r2-rlhf-005", "q-r2-rlhf-006", "q-r2-rlhf-007", "q-r2-rlhf-008", "q-r2-rlhf-009", "q-r2-rlhf-010", "q-grpo-rlvr-002", "q-grpo-rlvr-005", "q-compliance-003"]
+    questions: ["q-r2-rlhf-001", "q-r2-rlhf-002", "q-r2-rlhf-003", "q-r2-rlhf-004", "q-r2-rlhf-005", "q-r2-rlhf-006", "q-r2-rlhf-007", "q-r2-rlhf-008", "q-r2-rlhf-009", "q-r2-rlhf-010", "q-grpo-rlvr-002", "q-grpo-rlvr-005", "q-compliance-003", "q-jailbreak-defense-002"]
 
   - id: verifiable-reward-rl
     name: GRPO 与可验证奖励
@@ -1388,7 +1388,7 @@ concepts:
     summary: 按任务阶段选择、组织、压缩和更新模型运行时信息，并保留权威性与可追溯边界的工程方法。
     prerequisites: ["context", "context-window", "coding-agent"]
     related: ["conversation-history", "rag", "multi-agent", "context-compaction"]
-    questions: ["q-r2-contexteng-001", "q-r2-contexteng-002", "q-r2-contexteng-003", "q-r2-contexteng-004", "q-r2-contexteng-005", "q-r2-contexteng-006", "q-mdesign-003", "q-ma-weakest-003", "q-agent-repeat-mistake-001"]
+    questions: ["q-r2-contexteng-001", "q-r2-contexteng-002", "q-r2-contexteng-003", "q-r2-contexteng-004", "q-r2-contexteng-005", "q-r2-contexteng-006", "q-mdesign-003", "q-ma-weakest-003", "q-agent-repeat-mistake-001", "q-claude-code-context-002"]
 
   - id: context-compaction
     name: 上下文压缩
@@ -1484,7 +1484,7 @@ concepts:
     summary: 平台或应用在运行时提供、用于说明任务、行为和边界的一类高优先级输入，具体角色与优先规则由平台定义。
     prerequisites: ["prompt", "context"]
     related: ["training", "tool", "agent"]
-    questions: ["q-system-prompt-001", "q-system-prompt-finetune-001", "q-governance-decay-001", "q-governance-decay-002", "q-compliance-001", "q-compliance-002"]
+    questions: ["q-system-prompt-001", "q-system-prompt-finetune-001", "q-governance-decay-001", "q-governance-decay-002", "q-compliance-001", "q-compliance-002", "q-claude-code-context-002"]
 
   - id: jailbreak
     name: Jailbreak
@@ -1496,7 +1496,7 @@ concepts:
     summary: 通过改写角色、情境、表示或交互方式，尝试绕过模型或产品行为限制的攻击目标与方法集合。
     prerequisites: ["prompt", "system-prompt"]
     related: ["red-team", "tool", "agent"]
-    questions: ["q-jailbreak-encoding-se-001"]
+    questions: ["q-jailbreak-encoding-se-001", "q-jailbreak-defense-002"]
 
   - id: red-team
     name: 红队测试
@@ -1508,7 +1508,7 @@ concepts:
     summary: 在明确授权和范围内模拟对手，主动发现模型、应用、工具与运行流程失效方式的安全评估活动。
     prerequisites: ["model", "tool"]
     related: ["jailbreak", "verification", "agent"]
-    questions: ["q-red-team-pentest-001"]
+    questions: ["q-red-team-pentest-001", "q-jailbreak-defense-002"]
 
   - id: web-search
     name: Web Search
@@ -1544,7 +1544,7 @@ concepts:
     summary: 通过参数化接口或受限查询访问结构化记录，并由数据库和业务系统继续强制权限与资源边界的工具能力。
     prerequisites: ["tool", "database-boundary"]
     related: ["rag", "function-calling", "mcp"]
-    questions: ["q-database-access-001"]
+    questions: ["q-database-access-001", "q-database-tool-scope-002"]
 
   - id: ocr
     name: 光学字符识别
@@ -1604,7 +1604,7 @@ concepts:
     summary: Shell 解析命令语言并组织程序、管道和重定向，命令经宿主授权后才由操作系统中的进程真正执行。
     prerequisites: ["code-execution"]
     related: ["coding-agent", "tool", "file-tool"]
-    questions: ["q-shell-terminal-001", "q-shell-agent-002"]
+    questions: ["q-shell-terminal-001", "q-shell-agent-002", "q-codex-sandbox-002"]
 
   - id: rag-prompt-context
     name: RAG 与直接上下文
