@@ -813,6 +813,42 @@ questions:
     answer_path: "docs/05-幻觉与模型局限/03-Jailbreak和Red-Team是什么.md"
     cluster: jailbreak-redteam
 
+  - id: q-cursor-tab-002
+    question: "Cursor 的 Tab 补全和 Chat 有什么本质区别？为什么补全类功能不需要审批，而 Agent 类功能必须有权限模型？"
+    concepts: ["cursor-product", "coding-agent", "tool", "shell"]
+    difficulty: advanced
+    priority: medium
+    status: answered
+    answer_path: "docs/11-Coding-Agent/12-Cursor产品案例.md"
+    cluster: cursor-product
+
+  - id: q-red-team-process-002
+    question: "红队测试的攻击面应该怎么选？为什么只测「已知坏输入」会漏掉组合攻击，红队报告和自动化评测各自的价值在哪？"
+    concepts: ["red-team", "jailbreak", "benchmark-maintenance-debt"]
+    difficulty: advanced
+    priority: medium
+    status: answered
+    answer_path: "docs/05-幻觉与模型局限/03-Jailbreak和Red-Team是什么.md"
+    cluster: jailbreak-redteam
+
+  - id: q-ocr-llm-002
+    question: "大模型出现后传统 OCR 管线还剩多少价值？端到端视觉模型识别扫描件时，哪些场景仍需要专门的 OCR 前处理？"
+    concepts: ["ocr", "multimodal", "tool"]
+    difficulty: advanced
+    priority: medium
+    status: answered
+    answer_path: "docs/06-工具与Function-Calling/04-AI怎样搜索读文件和查数据库.md"
+    cluster: ocr-llm
+
+  - id: q-kg-vs-vector-002
+    question: "知识图谱和向量数据库在 RAG 里各补什么短板？什么信号说明该上图谱而不是继续调切块和检索参数？"
+    concepts: ["knowledge-graph", "vector-database", "rag"]
+    difficulty: advanced
+    priority: medium
+    status: answered
+    answer_path: "docs/08-RAG与知识库/06-知识图谱和向量数据库有什么区别.md"
+    cluster: kg-vs-vector
+
   - id: q-temperature-001
     question: "为什么 Temperature 会影响模型输出？它是在改变模型知识，还是只改变下一个 Token 的选择方式？"
     concepts: ["token", "logits", "softmax", "probability", "inference", "sampling", "temperature", "top-k", "top-p"]
