@@ -921,7 +921,7 @@ concepts:
     summary: 基准分数与其想测能力之间持续扩大的差距——题面与验证器不匹配、环境漂移、任务漂移三类缺陷随模型变强和依赖移动不断累积；Terminal-Bench 2.0 的审计显示约 30% 任务有缺陷，修复使准确率移动逾 10 个百分点而排名仍高度相关（Spearman ρ=0.958）；资源预算是测量规格的一部分，引用结论须连同基准版本与预算一起引用。
     prerequisites: ["coding-agent", "harness-reliability"]
     related: ["verification", "eval-budget", "interdependent-specs", "instruction-documentation-debt"]
-    questions: ["q-bench-debt-001", "q-bench-debt-002", "q-bench-debt-003", "q-bench-debt-004"]
+    questions: ["q-bench-debt-001", "q-bench-debt-002", "q-bench-debt-003", "q-bench-debt-004", "q-red-team-process-002"]
 
   - id: instruction-documentation-debt
     name: 指令文件维护债
@@ -1029,7 +1029,7 @@ concepts:
     summary: AI 系统可以请求外部程序执行的受控能力。
     prerequisites: ["api"]
     related: ["function-calling", "agent", "mcp", "skill"]
-    questions: ["q-agent-001", "q-function-calling-001", "q-mcp-openapi-001", "q-skill-mcp-001", "q-agent-roadmap-001", "q-agent-loop-001", "q-platform-mcp-001", "q-database-access-001", "q-agent-browser-injection-001", "q-tool-prompt-injection-001", "q-mcp-security-001", "q-web-search-provenance-001", "q-file-access-001", "q-tool-chain-exfiltration-001", "q-mcphallu-003", "q-skillware-002", "q-shell-agent-002", "q-codex-sandbox-002", "q-database-tool-scope-002"]
+    questions: ["q-agent-001", "q-function-calling-001", "q-mcp-openapi-001", "q-skill-mcp-001", "q-agent-roadmap-001", "q-agent-loop-001", "q-platform-mcp-001", "q-database-access-001", "q-agent-browser-injection-001", "q-tool-prompt-injection-001", "q-mcp-security-001", "q-web-search-provenance-001", "q-file-access-001", "q-tool-chain-exfiltration-001", "q-mcphallu-003", "q-skillware-002", "q-shell-agent-002", "q-codex-sandbox-002", "q-database-tool-scope-002", "q-cursor-tab-002", "q-ocr-llm-002"]
 
   - id: function-calling
     name: 函数调用
@@ -1065,7 +1065,7 @@ concepts:
     summary: 在生成前检索外部资料，并把相关内容提供给模型作为上下文的方法。
     prerequisites: ["llm", "context"]
     related: ["embedding", "vector-database", "hallucination", "parametric-provenance"]
-    questions: ["q-rag-001", "q-vector-store-001", "q-rag-hallucination-001", "q-rag-finetuning-001", "q-agent-concepts-roadmap-001", "q-rag-agent-001", "q-rag-long-context-001", "q-rag-document-processing-001", "q-rag-chunking-001", "q-rag-retrieval-quality-001", "q-rag-rerank-001", "q-rag-hybrid-search-001", "q-rag-exact-terms-001", "q-rerank-limit-001", "q-rag-global-context-001", "q-vector-database-selection-001", "q-rag-pipeline-001", "q-ai-memory-001", "q-long-context-memory-001", "q-database-access-001", "q-knowledge-graph-vector-001", "q-memory-vs-rag-001", "q-pprov-003", "q-ma-weakest-003"]
+    questions: ["q-rag-001", "q-vector-store-001", "q-rag-hallucination-001", "q-rag-finetuning-001", "q-agent-concepts-roadmap-001", "q-rag-agent-001", "q-rag-long-context-001", "q-rag-document-processing-001", "q-rag-chunking-001", "q-rag-retrieval-quality-001", "q-rag-rerank-001", "q-rag-hybrid-search-001", "q-rag-exact-terms-001", "q-rerank-limit-001", "q-rag-global-context-001", "q-vector-database-selection-001", "q-rag-pipeline-001", "q-ai-memory-001", "q-long-context-memory-001", "q-database-access-001", "q-knowledge-graph-vector-001", "q-memory-vs-rag-001", "q-pprov-003", "q-ma-weakest-003", "q-kg-vs-vector-002"]
 
   - id: knowledge-base
     name: 知识库
@@ -1101,7 +1101,7 @@ concepts:
     summary: 存储向量并支持按相似性检索的数据系统。
     prerequisites: ["embedding"]
     related: ["rag"]
-    questions: ["q-rag-001", "q-vector-store-001", "q-embedding-semantics-001", "q-vector-irrelevant-001", "q-vector-database-selection-001", "q-knowledge-graph-vector-001"]
+    questions: ["q-rag-001", "q-vector-store-001", "q-embedding-semantics-001", "q-vector-irrelevant-001", "q-vector-database-selection-001", "q-knowledge-graph-vector-001", "q-kg-vs-vector-002"]
 
   - id: retrieval
     name: 检索
@@ -1173,7 +1173,7 @@ concepts:
     summary: 能读取项目、修改文件、运行命令并验证结果的编程任务 Agent；跨多小时运行时依赖初始化/执行双 Agent、JSON 功能清单、进度文件与独立评测角色等 Harness 设备维持交接面质量，且每个组件都是一条「模型做不到 X」的假设，模型升级后需逐个拆除验证。
     prerequisites: ["agent", "tool"]
     related: ["skill", "conversation-history"]
-    questions: ["q-coding-context-001", "q-coding-agent-memory-001", "q-r2-codingagent-001", "q-r2-codingagent-002", "q-r2-codingagent-003", "q-r2-codingagent-004", "q-r2-codingagent-005", "q-r2-codingagent-006", "q-r2-codingagent-007", "q-r2-codingagent-008", "q-copilot-agent-mode-001", "q-copilot-env-001", "q-shell-terminal-001", "q-harness-self-evolution-001", "q-harness-self-evolution-002", "q-harness-reliability-001", "q-harness-reliability-002", "q-interdep-specs-001", "q-instr-debt-001", "q-durable-agent-001", "q-durable-agent-002", "q-ma-state-align-001", "q-shell-agent-002", "q-codex-sandbox-002"]
+    questions: ["q-coding-context-001", "q-coding-agent-memory-001", "q-r2-codingagent-001", "q-r2-codingagent-002", "q-r2-codingagent-003", "q-r2-codingagent-004", "q-r2-codingagent-005", "q-r2-codingagent-006", "q-r2-codingagent-007", "q-r2-codingagent-008", "q-copilot-agent-mode-001", "q-copilot-env-001", "q-shell-terminal-001", "q-harness-self-evolution-001", "q-harness-self-evolution-002", "q-harness-reliability-001", "q-harness-reliability-002", "q-interdep-specs-001", "q-instr-debt-001", "q-durable-agent-001", "q-durable-agent-002", "q-ma-state-align-001", "q-shell-agent-002", "q-codex-sandbox-002", "q-cursor-tab-002"]
 
   - id: codex-product
     name: Codex 产品案例
@@ -1209,7 +1209,7 @@ concepts:
     summary: 用 Cursor 的编辑器、Agent、Rules、终端与 Worktree 理解可见上下文和强制权限边界的区别。
     prerequisites: ["coding-agent", "context-engineering"]
     related: ["codex-product", "claude-code-product", "copilot", "code-execution"]
-    questions: ["q-cursor-workspace-boundary-forum-001"]
+    questions: ["q-cursor-workspace-boundary-forum-001", "q-cursor-tab-002"]
 
   - id: conversation-history
     name: 聊天记录
@@ -1292,7 +1292,7 @@ concepts:
     summary: 把文本、图像、音频或其他模态编码并连接起来完成理解或生成任务的模型系统。
     prerequisites: ["model", "token"]
     related: ["generalization", "hallucination", "llm"]
-    questions: ["q-r2-multimodal-001", "q-r2-multimodal-002", "q-r2-multimodal-003", "q-r2-multimodal-004", "q-r2-multimodal-005", "q-r2-multimodal-006", "q-r2-multimodal-007", "q-r2-multimodal-008", "q-nlp-cv-001"]
+    questions: ["q-r2-multimodal-001", "q-r2-multimodal-002", "q-r2-multimodal-003", "q-r2-multimodal-004", "q-r2-multimodal-005", "q-r2-multimodal-006", "q-r2-multimodal-007", "q-r2-multimodal-008", "q-nlp-cv-001", "q-ocr-llm-002"]
 
   - id: gpu-compute
     name: GPU 与显存瓶颈
@@ -1496,7 +1496,7 @@ concepts:
     summary: 通过改写角色、情境、表示或交互方式，尝试绕过模型或产品行为限制的攻击目标与方法集合。
     prerequisites: ["prompt", "system-prompt"]
     related: ["red-team", "tool", "agent"]
-    questions: ["q-jailbreak-encoding-se-001", "q-jailbreak-defense-002"]
+    questions: ["q-jailbreak-encoding-se-001", "q-jailbreak-defense-002", "q-red-team-process-002"]
 
   - id: red-team
     name: 红队测试
@@ -1508,7 +1508,7 @@ concepts:
     summary: 在明确授权和范围内模拟对手，主动发现模型、应用、工具与运行流程失效方式的安全评估活动。
     prerequisites: ["model", "tool"]
     related: ["jailbreak", "verification", "agent"]
-    questions: ["q-red-team-pentest-001", "q-jailbreak-defense-002"]
+    questions: ["q-red-team-pentest-001", "q-jailbreak-defense-002", "q-red-team-process-002"]
 
   - id: web-search
     name: Web Search
@@ -1556,7 +1556,7 @@ concepts:
     summary: 从扫描件、截图或照片的像素中识别候选字符及位置，为后续检索和理解提供文本输入。
     prerequisites: ["computer-vision"]
     related: ["file-tool", "multimodal", "verification"]
-    questions: ["q-ocr-confidence-001"]
+    questions: ["q-ocr-confidence-001", "q-ocr-llm-002"]
 
   - id: code-execution
     name: 代码执行
@@ -1604,7 +1604,7 @@ concepts:
     summary: Shell 解析命令语言并组织程序、管道和重定向，命令经宿主授权后才由操作系统中的进程真正执行。
     prerequisites: ["code-execution"]
     related: ["coding-agent", "tool", "file-tool"]
-    questions: ["q-shell-terminal-001", "q-shell-agent-002", "q-codex-sandbox-002"]
+    questions: ["q-shell-terminal-001", "q-shell-agent-002", "q-codex-sandbox-002", "q-cursor-tab-002"]
 
   - id: rag-prompt-context
     name: RAG 与直接上下文
@@ -1628,7 +1628,7 @@ concepts:
     summary: 用实体、带类型的关系和属性组织可查询事实，并保留来源、时间和业务语义的知识表示。
     prerequisites: ["knowledge-base"]
     related: ["vector-database", "rag", "retrieval"]
-    questions: ["q-knowledge-graph-vector-001"]
+    questions: ["q-knowledge-graph-vector-001", "q-kg-vs-vector-002"]
 
 relations:
   - from: softmax
