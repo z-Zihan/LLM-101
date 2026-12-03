@@ -197,6 +197,16 @@ Agent 的补丁比人类开发者的长，是社区反复引用的「过度编�
 
 对自建 Agent 的开发者，这一节的价值在于把「评测口径也是被评估的一部分」这个原则推到了安全侧：和前面「基准维护债」「DRA 必要率」同一条思路——分数不只由被测者决定，还由造题方式决定。落地三条：第一，评估安全监控器时至少报一组优化程度更高的攻击方法做敏感性对照，单一方法单一水平的漏报率不要写进结论；第二，检查攻击转录里有没有代理痕迹（攻击者视角的推理、监控器不该看到的信息），有痕迹的样本单独统计；第三，监控器上线后用真实触发的样本回填评估集，逐步把代理样本的权重降下来——部署环境的分布才是终极裁判。边界照例：案例研究基于单一 ex-production 监控器，数字不可外推到所有监控器；「正当性论证怎么做」论文自己标注为开放问题。
 
+## 测试全绿之后，人还要抓什么
+
+本章反复论证「成功≠过程正确」，最后一节用一份来自真实部署系统的缺陷清单收尾：2026 年 12 月的 Locally Correct, Globally Wrong（arXiv:2612.04234）不走基准路线，直接追责——用 blame 关联程序把「Agent 写的代码」和「随后人类主导的修复」连起来，在 57 个 agent 提交里数出 95 个缺陷。这些缺陷的共同点是：代码通过了测试，缺陷是人测出来的。
+
+两个结构性发现比数字更重要。第一，把缺陷对照 Tambon 等人的函数级错误分类学，相当一部分落在分类学之外——最典型的是「真值来源不一致」（同一业务事实在不同模块各有一份实现，Agent 改了一处）和「变更传播不完整」（上一节依赖失配的真实工程版本：改了定义没同步所有使用方）。这说明现有缺陷分类和检测手段主要盯着「函数写错了」，而 Agent 时代的缺陷重心正在移向「系统级的一致性」——单看任何一段代码都对，合起来是错的。第二，这些缺陷只有少数被自动化测试抓住：测试通过≠可交付，测试设计的盲区恰好和 Agent 犯错的区域重叠，因为两者都倾向盯主目标。
+
+这篇论文的贡献姿态也值得注意：它不提出新方法，而是提供「以人类主导修复为参照」的缺陷检测基准数据集——承认自动评估到不了的地方，先把人抓到的缺陷系统化，这和前几节行为对比、过程指标、DRA 必要率构成同一阵营：都在找「成功率之外的第二把尺子」。
+
+对自建 Coding Agent 的开发者，三条便宜的做法：第一，把「真值来源」做成显式清单——哪些事实只有一处定义（常量、枚举、schema），Agent 修改它们时强制列出受影响消费方，比依赖审查提示更硬。第二，人工测试发现 Agent 引入的缺陷时，别只修掉就完事：记一条结构化记录（缺陷类型、为什么测试没抓住），攒出自己的「人类兜底数据集」——这是唯一忠实体现你系统真实盲区的评测集。第三，评 agent 代码时并排报告三个数：测试通过率、变更传播完整率、真值一致性，一个都不能少。边界照例：95 个缺陷来自单一部署系统，分类结论的外推需更多系统验证；blame 关联依赖提交历史的正确归因，人没修到的缺陷不在样本里——这个方法测的是「人不得不抓的」，不是「全部存在的」。
+
 ## 跑了几小时的 Agent 靠什么活着
 
 前面所有小节都在讨论单窗口内的质量。把时间拉长——一个要跑几个小时、跨越几十个上下文窗口的 Coding Agent——问题就不再是「这一步做得对不对」，而是「上一个它消失时，给下一个它留了什么」。业界给这类系统的名字叫持久化 Agent（Durable Agent）或长时运行 Agent，Anthropic 工程团队在两篇文章（2025-11 的 Effective harnesses for long-running agents 与 2026-03 的 Harness design for long-running application development）里给出的不是理论，而是一份踩坑清单。
@@ -268,6 +278,7 @@ Anthropic 的解法分两层。环境层由一个初始化 Agent 在第一次运
 - [Where Should the Evaluation Budget Go in LLM-Driven Agent Scaffold Evolution?](https://arxiv.org/abs/2610.37276)
 - [Agentic Harness Engineering Beta: Requirement-Centered Evolution of Agent Harnesses](https://arxiv.org/abs/2611.24924)（需求中心的自进化：模拟用户提需求、团队式泛化修改、需求关单准入，2026-11-18，最后核验 2026-11-20）
 - [Prefix Executability: Evaluating Tool-Using Agents Beyond Final Success](https://arxiv.org/abs/2610.40444)
+- [Locally Correct, Globally Wrong: The Defects Humans Had to Catch in an Agent-Built System](https://arxiv.org/abs/2612.04234)（blame 关联 57 个 agent 提交 95 个人工兜底缺陷：真值来源不一致与变更传播不完整落在既有分类学之外，仅少数被自动化测试抓住，2026-12-02，最后核验 2026-12-04）
 - [Attack Policy Selection can Mislead Monitor Evaluators](https://arxiv.org/abs/2611.34934)（监控器安全评估的代理偏差：同一 RL 方法不同优化水平漏报率 0.5%–20.8%，跨方法 6.4%–23.0%，攻击仅对代理监控器开发后迁移保留目标，2026-11-25，最后核验 2026-12-01）
 - [How Much Do Coding Agents Over-Edit, and Why? An Empirical Study of Unneeded Edits in Repository-Level Agent Patches](https://arxiv.org/abs/2611.34875)（DRA 溯源归因：7,660 轨迹逐单元回退重测，Agent 代码必要率不低于开发者、多余单元 89% 改行为、必要率与解题率在 DeepSWE 负相关，2026-11-25，最后核验 2026-11-28）
 - [The Retry Tax: Why Static Same-Task Retries Can Cost More per Completion](https://arxiv.org/abs/2611.29133)（静态同任务重试的成本结构：完成率 59.7%→70.0% 时单次完成成本 $0.70→$1.32，边际成本单调不减，2026-11-22，最后核验 2026-11-27）
