@@ -849,6 +849,42 @@ questions:
     answer_path: "docs/08-RAG与知识库/06-知识图谱和向量数据库有什么区别.md"
     cluster: kg-vs-vector
 
+  - id: q-eos-output-limit-002
+    question: "模型生成到 EOS 就停，但如果 EOS 一直不出现呢？输出上限截断、EOS 停止和「内容没写完」三件事怎么区分？"
+    concepts: ["eos", "decode", "context-window", "inference"]
+    difficulty: intermediate
+    priority: medium
+    status: answered
+    answer_path: "docs/03-模型原理与训练/14-为什么ChatGPT的字是一个一个蹦出来的.md"
+    cluster: sampling-temperature
+
+  - id: q-throughput-batch-002
+    question: "吞吐量和延迟为什么经常打架？批处理能提升吞吐，为什么会让单条请求变慢，什么时候该优先保延迟？"
+    concepts: ["throughput", "latency", "gpu-compute", "inference"]
+    difficulty: advanced
+    priority: medium
+    status: answered
+    answer_path: "docs/03-模型原理与训练/19-GPU显存和推理瓶颈.md"
+    cluster: inference-latency
+
+  - id: q-cross-entropy-role-002
+    question: "交叉熵损失里「预测出正确字的概率越高，损失越接近零」意味着什么？为什么它惩罚错误预测的方式是不对称的？"
+    concepts: ["cross-entropy", "loss", "probability", "training"]
+    difficulty: intermediate
+    priority: medium
+    status: answered
+    answer_path: "docs/03-模型原理与训练/12-没人给大模型批作业它怎么知道预测错了.md"
+    cluster: training-loss
+
+  - id: q-causal-mask-why-002
+    question: "训练时明明整段文本都在，为什么还要用因果遮罩禁止「偷看后面的字」？没有因果遮罩的模型会学会什么坏习惯？"
+    concepts: ["causal-mask", "attention", "training", "autoregressive-language-model"]
+    difficulty: intermediate
+    priority: medium
+    status: answered
+    answer_path: "docs/03-模型原理与训练/05-Attention到底是什么.md"
+    cluster: attention-mask
+
   - id: q-temperature-001
     question: "为什么 Temperature 会影响模型输出？它是在改变模型知识，还是只改变下一个 Token 的选择方式？"
     concepts: ["token", "logits", "softmax", "probability", "inference", "sampling", "temperature", "top-k", "top-p"]

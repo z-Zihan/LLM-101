@@ -323,7 +323,7 @@ concepts:
     summary: 把序列概率分解为一连串基于已有前缀的条件概率，并在生成时把新 Token 接回输入的语言模型。
     prerequisites: ["language-model", "token"]
     related: ["next-token-prediction", "context", "inference"]
-    questions: ["q-next-token-capability-001", "q-nar-generation-001"]
+    questions: ["q-next-token-capability-001", "q-nar-generation-001", "q-causal-mask-why-002"]
 
   - id: coarse-to-fine-generation
     name: 粗到细生成
@@ -405,7 +405,7 @@ concepts:
     summary: 在给定当前前缀和模型参数时，各候选 Token 作为下一项的条件概率分布。
     prerequisites: ["softmax", "next-token-prediction"]
     related: ["logits", "training", "inference"]
-    questions: ["q-loss-judgement-001", "q-next-token-capability-001", "q-temperature-001", "q-top-k-002"]
+    questions: ["q-loss-judgement-001", "q-next-token-capability-001", "q-temperature-001", "q-top-k-002", "q-cross-entropy-role-002"]
 
   - id: context
     name: 上下文
@@ -429,7 +429,7 @@ concepts:
     summary: 模型一次处理输入和输出时可容纳内容的容量边界。
     prerequisites: ["context", "token"]
     related: ["inference", "conversation-history"]
-    questions: ["q-context-window-001", "q-context-stateless-001", "q-reasoning-consistency-001", "q-rag-long-context-001", "q-output-context-limit-001", "q-context-length-001", "q-effective-context-001", "q-kv-cache-001", "q-context-memory-001", "q-long-context-memory-001", "q-compaction-window-001", "q-memory-native-vs-external-001", "q-context-degradation-001"]
+    questions: ["q-context-window-001", "q-context-stateless-001", "q-reasoning-consistency-001", "q-rag-long-context-001", "q-output-context-limit-001", "q-context-length-001", "q-effective-context-001", "q-kv-cache-001", "q-context-memory-001", "q-long-context-memory-001", "q-compaction-window-001", "q-memory-native-vs-external-001", "q-context-degradation-001", "q-eos-output-limit-002"]
 
   - id: model-lifecycle
     name: 模型生命周期
@@ -477,7 +477,7 @@ concepts:
     summary: 让 Token 依据当前需要读取并汇总其他允许位置的信息，是 Transformer 中的位置间消息传递机制。
     prerequisites: ["token", "transformer"]
     related: ["context", "llm"]
-    questions: ["q-architecture-code-001", "q-more-is-better-001", "q-token-generation-001", "q-positional-encoding-001", "q-kv-cache-001", "q-prefill-decode-001", "q-r2-attention-001", "q-r2-attention-002", "q-r2-attention-003", "q-r2-attention-004", "q-r2-attention-005", "q-r2-attention-006", "q-r2-attention-007", "q-hier-sparse-001", "q-hier-sparse-002", "q-sparse-evict-001"]
+    questions: ["q-architecture-code-001", "q-more-is-better-001", "q-token-generation-001", "q-positional-encoding-001", "q-kv-cache-001", "q-prefill-decode-001", "q-r2-attention-001", "q-r2-attention-002", "q-r2-attention-003", "q-r2-attention-004", "q-r2-attention-005", "q-r2-attention-006", "q-r2-attention-007", "q-hier-sparse-001", "q-hier-sparse-002", "q-sparse-evict-001", "q-causal-mask-why-002"]
 
   - id: self-attention
     name: 自注意力
@@ -513,7 +513,7 @@ concepts:
     summary: 在自回归 Attention 中排除未来位置，防止训练时泄露尚未生成的正确答案。
     prerequisites: ["self-attention", "autoregressive-language-model"]
     related: ["teacher-forcing", "next-token-prediction"]
-    questions: ["q-r2-attention-005"]
+    questions: ["q-r2-attention-005", "q-causal-mask-why-002"]
 
   - id: multi-head-attention
     name: 多头注意力
@@ -561,7 +561,7 @@ concepts:
     summary: 比较目标分布与预测分布的损失；one-hot 下一 Token 目标下化简为正确 Token 的 NLL。
     prerequisites: ["probability", "nll"]
     related: ["loss", "softmax"]
-    questions: ["q-loss-judgement-001"]
+    questions: ["q-loss-judgement-001", "q-cross-entropy-role-002"]
 
   - id: teacher-forcing
     name: Teacher Forcing
@@ -585,7 +585,7 @@ concepts:
     summary: 把模型预测与训练目标的差异汇总成可优化的数值，是目标概率与参数更新之间的接口。
     prerequisites: ["next-token-prediction", "nll"]
     related: ["cross-entropy", "backpropagation", "training"]
-    questions: ["q-loss-judgement-001", "q-training-loop-001"]
+    questions: ["q-loss-judgement-001", "q-training-loop-001", "q-cross-entropy-role-002"]
 
   - id: backpropagation
     name: 反向传播
@@ -633,7 +633,7 @@ concepts:
     summary: 利用数据和目标函数调整模型参数的过程。
     prerequisites: ["model", "parameter", "training-data"]
     related: ["loss", "backpropagation", "gradient", "optimizer", "inference", "model-lifecycle"]
-    questions: ["q-model-origin-001", "q-intelligence-origin-001", "q-undertraining-001", "q-training-loop-001", "q-loss-judgement-001", "q-compute-memory-001", "q-reproducibility-001", "q-parameter-scale-001", "q-next-token-capability-001", "q-rag-finetuning-001", "q-chat-correction-memory-001", "q-finetuning-dataset-001", "q-finetuning-evaluation-001", "q-lora-qlora-001", "q-context-length-001", "q-moe-routing-001", "q-distill-quant-001", "q-system-prompt-finetune-001", "q-symmetry-same-value-001", "q-interdep-specs-001", "q-symmetry-breaking-002"]
+    questions: ["q-model-origin-001", "q-intelligence-origin-001", "q-undertraining-001", "q-training-loop-001", "q-loss-judgement-001", "q-compute-memory-001", "q-reproducibility-001", "q-parameter-scale-001", "q-next-token-capability-001", "q-rag-finetuning-001", "q-chat-correction-memory-001", "q-finetuning-dataset-001", "q-finetuning-evaluation-001", "q-lora-qlora-001", "q-context-length-001", "q-moe-routing-001", "q-distill-quant-001", "q-system-prompt-finetune-001", "q-symmetry-same-value-001", "q-interdep-specs-001", "q-symmetry-breaking-002", "q-cross-entropy-role-002", "q-causal-mask-why-002"]
 
   - id: inference
     name: 推理
@@ -645,7 +645,7 @@ concepts:
     summary: 使用已经训练好的模型参数，根据当前输入计算输出的过程。
     prerequisites: ["model", "parameter"]
     related: ["training", "context", "token", "prefill", "decode", "sampling", "kv-cache"]
-    questions: ["q-token-generation-001", "q-compute-memory-001", "q-cache-001", "q-language-model-001", "q-inference-randomness-001", "q-temperature-001", "q-output-context-limit-001", "q-context-length-001", "q-kv-cache-001", "q-speculative-decoding-001", "q-prefill-decode-001", "q-reasoning-think-001", "q-adaptive-thinking-001", "q-quant-model-size-001", "q-quant-quality-001", "q-moe-active-001", "q-distill-quant-001", "q-model-format-conversion-001", "q-ncm-speed-001", "q-decode-length-002", "q-ma-budget-001", "q-temperature-002", "q-top-p-002", "q-latency-decode-002"]
+    questions: ["q-token-generation-001", "q-compute-memory-001", "q-cache-001", "q-language-model-001", "q-inference-randomness-001", "q-temperature-001", "q-output-context-limit-001", "q-context-length-001", "q-kv-cache-001", "q-speculative-decoding-001", "q-prefill-decode-001", "q-reasoning-think-001", "q-adaptive-thinking-001", "q-quant-model-size-001", "q-quant-quality-001", "q-moe-active-001", "q-distill-quant-001", "q-model-format-conversion-001", "q-ncm-speed-001", "q-decode-length-002", "q-ma-budget-001", "q-temperature-002", "q-top-p-002", "q-latency-decode-002", "q-eos-output-limit-002", "q-throughput-batch-002"]
 
   - id: prefill
     name: Prefill
@@ -669,7 +669,7 @@ concepts:
     summary: 依据当前前缀反复产生 Logits、选择新 Token、追加 Context 并更新 KV Cache 的自回归生成阶段。
     prerequisites: ["inference", "next-token-prediction"]
     related: ["prefill", "sampling", "eos", "kv-cache", "context"]
-    questions: ["q-token-generation-001", "q-output-context-limit-001", "q-speculative-decoding-001", "q-prefill-decode-001", "q-r2-gpu-001", "q-r2-gpu-004", "q-diffusion-lm-001", "q-decode-length-001", "q-divr-001", "q-temperature-002", "q-top-k-002", "q-top-p-002", "q-latency-decode-002"]
+    questions: ["q-token-generation-001", "q-output-context-limit-001", "q-speculative-decoding-001", "q-prefill-decode-001", "q-r2-gpu-001", "q-r2-gpu-004", "q-diffusion-lm-001", "q-decode-length-001", "q-divr-001", "q-temperature-002", "q-top-k-002", "q-top-p-002", "q-latency-decode-002", "q-eos-output-limit-002"]
 
   - id: sampling
     name: Token 采样
@@ -729,7 +729,7 @@ concepts:
     summary: 表示序列结束的特殊 Token，是 Decode 停止条件之一，但不是服务中止生成的唯一方式。
     prerequisites: ["token", "decode"]
     related: ["context-window"]
-    questions: ["q-output-context-limit-001"]
+    questions: ["q-output-context-limit-001", "q-eos-output-limit-002"]
 
   - id: decode-length-prediction
     name: 解码长度预测
@@ -801,7 +801,7 @@ concepts:
     summary: 请求从到达到首 Token、相邻输出 Token 或最终完成所经历的时间，必须按阶段和统计口径报告。
     prerequisites: ["inference", "prefill", "decode"]
     related: ["throughput", "gpu-compute"]
-    questions: ["q-r2-gpu-004", "q-latency-decode-002"]
+    questions: ["q-r2-gpu-004", "q-latency-decode-002", "q-throughput-batch-002"]
 
   - id: throughput
     name: 推理吞吐
@@ -813,7 +813,7 @@ concepts:
     summary: 单位时间处理的输入 Token、输出 Token 或请求数量，需同时说明 Batch、并发和负载条件。
     prerequisites: ["inference", "prefill", "decode"]
     related: ["latency", "gpu-compute"]
-    questions: ["q-r2-gpu-004"]
+    questions: ["q-r2-gpu-004", "q-throughput-batch-002"]
 
   - id: generalization
     name: 泛化
@@ -1304,7 +1304,7 @@ concepts:
     summary: GPU 计算、显存容量与带宽、缓存和设备互联共同形成的训练及推理性能边界。
     prerequisites: ["inference", "attention", "parameter"]
     related: ["distributed-training", "context-window", "prefix-cache-metastability"]
-    questions: ["q-r2-gpu-001", "q-r2-gpu-002", "q-r2-gpu-003", "q-r2-gpu-004", "q-r2-gpu-005", "q-r2-gpu-006", "q-r2-gpu-007", "q-r2-gpu-008", "q-hier-sparse-001", "q-sparse-evict-004", "q-pcmeta-002", "q-latency-decode-002"]
+    questions: ["q-r2-gpu-001", "q-r2-gpu-002", "q-r2-gpu-003", "q-r2-gpu-004", "q-r2-gpu-005", "q-r2-gpu-006", "q-r2-gpu-007", "q-r2-gpu-008", "q-hier-sparse-001", "q-sparse-evict-004", "q-pcmeta-002", "q-latency-decode-002", "q-throughput-batch-002"]
 
   - id: distributed-training
     name: 分布式训练
