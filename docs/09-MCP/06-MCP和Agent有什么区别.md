@@ -2,7 +2,7 @@
 
 > 所属专题：MCP · 前置：[MCP 和 Function Calling 有什么区别](./05-MCP和Function-Calling有什么区别.md) · 主路线下一站：[Skill 到底是什么](../10-Skill/01-Skill到底是什么.md)
 >
-> 最后核验：2026-11-09
+> 最后核验：2026-12-10
 
 MCP 是连接外部能力的协议；Agent 是围绕目标读取状态、选择行动、使用工具并根据结果继续运行的系统。MCP 可以给 Agent 提供能力，但不会自动创造目标、计划、状态或 Agent Loop。
 
