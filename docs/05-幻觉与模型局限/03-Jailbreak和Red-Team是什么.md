@@ -110,7 +110,7 @@ Prompt Injection ── 可能造成 ──→ 越权回答或 Jailbreak
 
 ## 资料与核验
 
-> 最后核验：2026-08-21。安全分类会随 OWASP、NIST 和行业实践更新，具体产品的行为限制不能从本文推断。
+> 最后核验：2026-12-11。安全分类会随 OWASP、NIST 和行业实践更新，具体产品的行为限制不能从本文推断。
 
 - [OWASP GenAI Security Project：Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)
 - [OWASP：LLM Prompt Injection Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html)

@@ -134,7 +134,7 @@ Jailbreak、Prompt Injection 和受控安全测试的边界，见：[Jailbreak �
 
 ## 资料与核验
 
-> 最后核验：2026-08-21。消息角色与优先规则会随模型和 API 更新，实际开发必须复核所用平台的当前文档。
+> 最后核验：2026-12-11。消息角色与优先规则会随模型和 API 更新，实际开发必须复核所用平台的当前文档。
 
 - [OpenAI Model Spec](https://model-spec.openai.com/)
 - [OpenAI Developer Docs: Prompt engineering](https://developers.openai.com/api/docs/guides/prompt-engineering)

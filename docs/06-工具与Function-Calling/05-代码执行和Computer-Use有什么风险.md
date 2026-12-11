@@ -105,7 +105,7 @@ API 的参数和返回值通常有 Schema，页面坐标却没有稳定语义。
 
 ## 资料与核验
 
-> 最后核验：2026-08-21。产品的沙箱、联网、浏览器和确认机制会更新，真实使用前必须检查所用版本的当前官方说明。
+> 最后核验：2026-12-11。产品的沙箱、联网、浏览器和确认机制会更新，真实使用前必须检查所用版本的当前官方说明。
 
 - [NIST SP 800-190：Application Container Security Guide](https://doi.org/10.6028/NIST.SP.800-190)
 - [OWASP：LLM Prompt Injection Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html)
