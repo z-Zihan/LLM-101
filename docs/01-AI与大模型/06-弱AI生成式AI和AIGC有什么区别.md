@@ -106,7 +106,7 @@ AIGC：这些能力生成或参与生产的内容，以及相关应用场景
 
 ## 资料与核验
 
-> 最后核验：2026-08-21
+> 最后核验：2026-12-11
 
 - [NIST AI 600-1: Generative Artificial Intelligence Profile](https://doi.org/10.6028/NIST.AI.600-1)
 - [国家互联网信息办公室：生成式人工智能服务管理暂行办法](https://www.cac.gov.cn/2023-07/13/c_1690898327029107.htm)

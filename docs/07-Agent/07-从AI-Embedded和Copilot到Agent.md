@@ -101,7 +101,7 @@ Agent 不是默认终点。它会增加工具选择错误、上下文成本、�
 
 ## 资料与核验
 
-> 最后核验：2026-08-21。Copilot 与 Agent Mode 是易变产品术语，支持的模型、工具和确认方式必须以所用版本的官方文档为准。
+> 最后核验：2026-12-11。Copilot 与 Agent Mode 是易变产品术语，支持的模型、工具和确认方式必须以所用版本的官方文档为准。
 
 - [Anthropic：Building effective agents](https://www.anthropic.com/research/building-effective-agents)
 - [OpenAI：A practical guide to building agents](https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf)
