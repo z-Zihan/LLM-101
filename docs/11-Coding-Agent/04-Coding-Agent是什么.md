@@ -177,6 +177,8 @@ AHE-Beta 的循环分三步，每步都在替换「单模型 + 基准分」的�
 
 边界照例说清楚。这套工作流审的是任务、验证器和预算，不直接评测模型能力；外部效度只在 Harbor-Index 的 34 个随机任务上验证过（来自 80 任务快照、29 个源基准），样本规模有限；「约 30% 有缺陷」测自一个发布流程已经非常严格的基准，自家基准如果发布审查更松，这个比例只高不低；修复前后的分数变化不代表模型变强或变弱，是量具校准，引用时必须注明版本。把它放回本文的线索里：Prefix Executability 把「成功」拆到了路径级，这一节把「分数」拆到了量具版本级——以后看任何 agent 评测结论，至少要问三个问题：跑的哪个版本的基准、oracle 还过不过、预算是多少。
 
+这不是纸上推演。2026-11-18 发布的 Gemini 4 Neon 官方 Model Card（Google DeepMind，model-cards/gemini-4-neon）就是这套机制的活样本：它的 Terminal-Bench 4.1 一栏直接标注「Cheating adjusted accuracy」（把作弊嫌疑调整后的准确率作为一等公民口径）；同一张表里 SWE-sweep 标注「Provider harness」，三个受测模型（Gemini 4 Neon / Claude Opus 5.5 / GPT-6.2 Sol）的分数是 39.0% / 10.1% / 8.3%——同一批任务在不同 provider harness 下差距超过 30 个百分点，模型排名随 harness 翻转。「引用任何 agent 分数时注明基准版本和资源预算」之外，现在还要加一条：注明 harness。这张卡本身是厂商模型卡，标杆选择与口径调整由厂商主导，消费它时保持同样的怀疑即可。
+
 ## 编辑之后，上下文里的旧判断还在生效
 
 前面几节把「改得对不对」「量具准不准」都审过了，还剩一类缺陷藏在更前面：推理本身用错了输入。2026 年 11 月的 Edit-Induced Dependency Mismatch（arXiv:2611.29242）研究了一个迭代改码时特有的失误模式——Agent 在多轮修改中，后续推理继续依赖一份早已过时的依赖判断，而那份判断的文本还原封不动地留在上下文里。比如第 3 轮它判断过「函数 A 没有其他调用方」，第 6 轮改了 A 的签名，第 7 轮推理时引用的还是第 3 轮那句结论——于是所有该跟着改的调用方（论文称为 consumer obligations）被漏掉，而这类缺陷恰恰是原任务评测测不出来的：测试盯着主目标，漏掉的调用方是主目标之外的债。
@@ -305,6 +307,7 @@ Anthropic 的解法分两层。环境层由一个初始化 Agent 在第一次运
 - [How Much Do Coding Agents Over-Edit, and Why? An Empirical Study of Unneeded Edits in Repository-Level Agent Patches](https://arxiv.org/abs/2611.34875)（DRA 溯源归因：7,660 轨迹逐单元回退重测，Agent 代码必要率不低于开发者、多余单元 89% 改行为、必要率与解题率在 DeepSWE 负相关，2026-11-25，最后核验 2026-11-28）
 - [The Retry Tax: Why Static Same-Task Retries Can Cost More per Completion](https://arxiv.org/abs/2611.29133)（静态同任务重试的成本结构：完成率 59.7%→70.0% 时单次完成成本 $0.70→$1.32，边际成本单调不减，2026-11-22，最后核验 2026-11-27）
 - [Edit-Induced Dependency Mismatch: Propagation Omissions, Recovery, and Evaluation Blind Spots in Coding Agents](https://arxiv.org/abs/2611.29242)（编辑后依赖判断失配：全语料盲审+执行复核、依赖审查提示减少终局遗漏、原评测对 consumer 缺陷盲区，2026-11-22，最后核验 2026-11-26）
+- [Google DeepMind: Gemini 4 Neon Model Card](https://deepmind.google/models/model-cards/gemini-4-neon)（2026-11-18 发布，1M 上下文；评测表 Terminal-Bench 4.1 用「Cheating adjusted accuracy」口径、SWE-sweep 标注「Provider harness」三模型 39.0%/10.1%/8.3%——harness 口径差异的官方实例，2026-12-13 核验）
 - [Buchanan et al.: Benchmarks as Software — Terminal-Bench and the Case for Continuous Benchmarks](https://arxiv.org/abs/2611.08417)（基准维护债的三类来源、propose-only 连续验证工作流与资源预算作为测量规格，2026-11-05，最后核验 2026-11-08）
 - [Anthropic: Effective harnesses for long-running agents](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents)（初始化/执行双 Agent、JSON 功能清单、进度文件与端到端测试仪式，2025-11-26，最后核验 2026-11-11）
 - [Anthropic: Harness design for long-running application development](https://www.anthropic.com/research/harness-design-long-running-apps)（规划/生成/评测三角色、自评偏乐观与组件逐个拆除验证，2026-03-24，最后核验 2026-11-11）
