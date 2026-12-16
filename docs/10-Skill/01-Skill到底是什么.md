@@ -80,6 +80,14 @@ Skill 也可以描述如何把能力暴露为 MCP Tool 或 Prompt，但“说明
 
 **Skill 能绕过权限吗？** 不能，Host、沙箱和操作系统权限仍然生效。
 
+## 选中哪个 Skill，本身是一道正在被专门测量的题
+
+本页讲的是 Skill 是什么，这一节补一个正在成型的行业判断：**Agent 运行一次要做的成千上万次小决策——选哪个 Skill、这条记忆相不相关、这个回答过不过关——正在从「顺手让大模型顺便判断」变成「交给专门的小决策模型」**。2026-12-14 的 AS1Bench（arXiv:2612.22634）给这类决策建了第一个贯穿 Agent 生命周期的基准：15,696 个文本条目、8 个领域、80 个任务，每条类型化为「类别选择 / 二元判断 / 序数打分」；质控用两个前沿模型一致性复核 + 有参考标签处三方一致。
+
+三个结果值得记住。第一，18 个开放与闭源决策模型的总体准确率只有 44.3%–76.2%——这类「看起来简单」的局部决策远没到饱和。第二，17/18 个模型在 **agent 原生条目**上比改编条目更差，差距集中在「长轨迹完成度核验」；多步失败定位和「何时触发执行反思」也仍是瓶颈——模型擅长判孤立样本，不擅长把一条决策放回它的执行上下文里判。第三，在 2B–27B 四个对齐参数规模上，最强的专用决策模型比同规模的「直接输出型」裁判高 6.0–8.3 个百分点——System-One 决策模型作为独立品类有真实的效率与效果双重依据。
+
+对使用者与构建者，这一节的意义是把「路由与核验」从提示词工程里拆出来单独评估：你的 Agent 每天做多少次 Skill 选择、记忆过滤、结果核验，各自的错误率有没有单独量过？大概率没有——它们被埋在端到端成功率里。AS1Bench 提供的问题分类学（选、判、打分）可以直接当作自查清单。边界照例：条目由既有基准改编、程序生成与轨迹抽取构成，真实负载的分布可能不同；「专用决策模型」的结论来自其自家对比协议，跨家族复现待验。
+
 ## 从这里继续
 
 - [Prompt 和 Skill 有什么区别](./02-Prompt和Skill有什么区别.md)
@@ -92,3 +100,4 @@ Skill 也可以描述如何把能力暴露为 MCP Tool 或 Prompt，但“说明
 - [Agent Skills Specification](https://agentskills.io/specification)
 - [Agent Skills Overview](https://agentskills.io/home)
 - [Anthropic: Equipping agents for the real world with Agent Skills](https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills)
+- [AS1Bench: Evaluating System-One Decisions Across the Agent Lifecycle](https://arxiv.org/abs/2612.22634)（Agent 生命周期局部决策基准：15,696 条目/80 任务，18 模型总体 44.3–76.2%，17/18 在 agent 原生项更差，专用决策模型超同规模直接裁判 6.0–8.3pp，2026-12-14，最后核验 2026-12-17）
