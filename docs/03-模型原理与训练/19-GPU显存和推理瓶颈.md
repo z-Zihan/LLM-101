@@ -113,6 +113,14 @@ FlashAttention 解决的是「别把中间结果来回搬」，但每一步 Atte
 
 这篇论文引用的亚稳态失效（metastable failure）框架值得记住：触发器把系统推入劣化态，**维持机制**（sustaining effect）在触发器消失后把系统按在那里——云系统的大量重大事故都属于这一类。前缀缓存服务的特殊之处在于维持机制是「有状态服务」特有的：缓存本身成了失效的放大器。对部署 Agent 服务的读者的直接启示是三条：容量规划按 Token 工作集而不是按并发会话数；告警看前缀缓存命中率而不只是 GPU 利用率；应急手段要在轮次边界做会话挂起，单纯限流新请求救不了已经垮掉的服务。给使用者的启示只有一条：服务端这类失效表现为「突然变得极慢且一直不恢复」，这不是你的 Prompt 写坏了，重试和换会话都无济于事，是服务端容量被工作集打爆了。
 
+## Agent 服务的 KV 驱逐：学习式主动换出与「不重算」的运行时
+
+上一节的亚稳态失效说的是「缓存不够会垮」，2026-12-14 的 KV-CHEESE（arXiv:2612.22802）处理的是「怎么有计划地变少」：长程工具 Agent 的探索推理和工具观察通常占驻留上下文的三分之二以上——KV 缓存随轨迹长度线性增长。已有的两条缓解路线各有短板：架构压缩与量化只减每 token 占用，缓存仍随轨迹变长；而**免训练的驱逐启发式有个隐蔽代价——即使最终通过率看起来不变，它们会膨胀模型轮数和工具调用次数**（模型发现上下文缺了东西，就再调一次工具去找回来）。「通过率没掉」又一次掩盖了真实退化，只是这次藏在成本侧而不是质量侧。
+
+KV-CHEESE 的做法是两端协同设计。驱逐侧：一个轻量 Dual-Delta 控制器用常数大小的循环记忆跟踪 episode 历史与已提交的删除，**学习式地主动决定驱逐哪些 KV**，而不是靠注意力分数之类的手工启发式。运行时侧：稀疏化服务运行时保持逻辑前缀复用、被驱逐后继续解码**不重新 prefill**、异步回收物理槽位——这三条让「驱逐」从需要重算的昂贵操作变成纯容量释放。数字：SWE-Bench Pro V2 上驱逐约 60% 的 KV 缓存，通过率与全量 KV 持平（轨迹开销温和，避开了启发式方法的大多数额外轮次）；多会话服务里，被驱逐的 KV 直接转化为可复用容量且无需重 prefill，峰值吞吐比弹性池化的不驱逐基线高约 40%、接近全量 KV 峰值的两倍，Hard-51 上的全批解任务吞吐接近三倍。
+
+对部署 Agent 服务的读者，这一节的要点是「驱逐策略是有成本模型的，要按负载选」：启发式驱逐省显存、换来的是轮数和工具调用的膨胀——账要从端到端（含 Agent 补偿行为）算，不能只看显存曲线；学习式驱逐省在同样显存下少补偿，但需要轨迹数据训练控制器。服务多会话场景里「不重 prefill 的容量回收」是吞吐的关键杠杆。边界照例：结果基于 SWE-Bench Pro V2 与 Hard-51 两个基准及配套稀疏运行时，控制器在其它轨迹分布上的泛化未验证；驱逐策略与特定服务运行时耦合，移植到异构引擎需要重新评估。
+
 ## 线上变慢怎样定位
 
 先固定可复现负载，分别测 Prefill、Decode、首 Token、单请求和总吞吐，再观察：
@@ -165,6 +173,7 @@ FlashAttention 解决的是「别把中间结果来回搬」，但每一步 Atte
 
 - [Williams, Waterman & Patterson: Roofline](https://doi.org/10.1145/1498765.1498785)
 - [Dao et al.: FlashAttention](https://arxiv.org/abs/2205.14135)
+- [KV-CHEESE: Proactive Learned KV Eviction for Long-Horizon Agents](https://arxiv.org/abs/2612.22802)（Agent 服务学习式 KV 驱逐：驱逐约 60% KV 持平通过率且避免启发式的轮数膨胀，不重 prefill 容量回收峰值吞吐 +40%，2026-12-14，最后核验 2026-12-19）
 - [Kubicek et al.: Latent Sparse Attention (LSA)](https://arxiv.org/abs/2610.42147)
 - [Lufkin & Dawes et al.: Subquadratic Attention with a Hierarchical Tree-Structured Indexer (ZHA)](https://arxiv.org/abs/2610.42112)
 - [Seregina: Who Should Score the Cache? Mid-Depth Layers Are the Best Judges of KV-Cache Eviction](https://arxiv.org/abs/2611.02230)
