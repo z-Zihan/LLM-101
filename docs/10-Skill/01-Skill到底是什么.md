@@ -88,6 +88,14 @@ Skill 也可以描述如何把能力暴露为 MCP Tool 或 Prompt，但“说明
 
 对使用者与构建者，这一节的意义是把「路由与核验」从提示词工程里拆出来单独评估：你的 Agent 每天做多少次 Skill 选择、记忆过滤、结果核验，各自的错误率有没有单独量过？大概率没有——它们被埋在端到端成功率里。AS1Bench 提供的问题分类学（选、判、打分）可以直接当作自查清单。边界照例：条目由既有基准改编、程序生成与轨迹抽取构成，真实负载的分布可能不同；「专用决策模型」的结论来自其自家对比协议，跨家族复现待验。
 
+## Skill 路由的实证：按需加载与一个专门的上下文管理员
+
+上一节说「选 Skill 是一道被测量的题」，这一节给一个已经跑通的实现样本。2026-12-14 的 Endless-Harness（arXiv:2612.22220）在 DeepSeek 的长程 Harness 上做了两件事，都直接对应本章概念。其一 **Skill Router**：让主 Agent 随任务演化按需加载专门的流程——不是启动时全量注入，而是「走到哪一步、需要哪种方法，路由器才把对应的 Skill 拉进上下文」。其二 **Context Manager**：把记忆管理委派给一个**长命的子 Agent**——主 Agent 干活时，它在旁边记录发现、跟踪「哪些断言有证据支持」、标记推理错误；需要腾空间时对选中段落做摘要，**同时保留原文可回访**（这正是记忆章「原始对话要留档」原则的工程化）。
+
+数字：数学、物理、理论计算机科学四个长程基准上，以 DeepSeek-V4.1-Flash 为骨干对比标准 Harness，Context Manager 平均相对提升 11.6%，Skill 单独 8.9%，两者叠加 11.8%。注意这两个组件回答的是长程任务里两个不同的失败源：Skill 路由解决「方法不在上下文里」，Context Manager 解决「早先的发现已经滚出上下文」——后者正好是依赖失配、编辑失配那些章节反复出现的「上下文里的旧判断」问题的管理面方案。
+
+对自建 Agent 的开发者，三条做法：第一，Skill 不必常驻——按需路由在真实基准上有正收益，且省下的常驻上下文本身就是资源。第二，把「记录发现 + 跟踪证据支持」从主循环里拆出来交给专门的常驻组件，主 Agent 的注意力预算留给当下决策；摘要有损，原文必须可回访。第三，两个组件的收益是可叠加的（11.8% ≈ 11.6% 与 8.9% 的组合），说明它们作用于不同失败源——评估自己的长程 Agent 时，也值得把失败源拆开归因再决定补哪个组件。边界照例：四个基准集中在数学/物理/理论计算机科学的推算型长程任务，「发现」有客观对错，开放域任务里「证据支持什么」的判定会模糊得多；结果基于 DeepSeek-V4.1-Flash 单骨干与配套 Harness。
+
 ## 从这里继续
 
 - [Prompt 和 Skill 有什么区别](./02-Prompt和Skill有什么区别.md)
@@ -100,4 +108,5 @@ Skill 也可以描述如何把能力暴露为 MCP Tool 或 Prompt，但“说明
 - [Agent Skills Specification](https://agentskills.io/specification)
 - [Agent Skills Overview](https://agentskills.io/home)
 - [Anthropic: Equipping agents for the real world with Agent Skills](https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills)
-- [AS1Bench: Evaluating System-One Decisions Across the Agent Lifecycle](https://arxiv.org/abs/2612.22634)（Agent 生命周期局部决策基准：15,696 条目/80 任务，18 模型总体 44.3–76.2%，17/18 在 agent 原生项更差，专用决策模型超同规模直接裁判 6.0–8.3pp，2026-12-14，最后核验 2026-12-17）
+- [AS1Bench: Evaluating System-One Decisions Across the Agent Lifecycle](https://arxiv.org/abs/2612.22634)
+- [Endless-Harness: Parallel Context Management and On-Demand Skill Routing for Long-Horizon Agents](https://arxiv.org/abs/2612.22220)（Skill 按需路由 +8.9%、长命 Context Manager 子代理 +11.6%、叠加 11.8%，四长程基准/DeepSeek-V4.1-Flash，2026-12-14，最后核验 2026-12-20）（Agent 生命周期局部决策基准：15,696 条目/80 任务，18 模型总体 44.3–76.2%，17/18 在 agent 原生项更差，专用决策模型超同规模直接裁判 6.0–8.3pp，2026-12-14，最后核验 2026-12-17）
