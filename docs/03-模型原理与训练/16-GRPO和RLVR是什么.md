@@ -76,6 +76,16 @@ GRPO ≠ R1 的全部。如前所述，GRPO 是 R1 训练流程里的一环，�
 
 组内比较 ≠ 组间公平。GRPO 的基线来自同组样本，不同 Prompt 的组之间没有可比性；组内相对优势只回答「这道题里哪个回答更好」，不回答「哪些题值得训练」。题目的采样与过滤是另一套工程。
 
+## 全部rollout都失败的任务，只能丢弃吗：把脚手架内化进权重
+
+RLVR 的组内基线有一个被普遍接受的浪费：一个任务如果**所有 rollout 都失败**，组内没有相对优劣可言，产生不了求解器信号，任务只能丢弃。2026-12-18 的 InScribe（arXiv:2612.30546）先质疑了这个「丢弃」的前提：**权重冻结时，换一个 harness——组织规划、工具使用与验证的那层程序——就能救回相当比例的全失败任务**，再加一小段教师对失败尝试的诊断，能救回更多。也就是说，这些失败未必是模型能力的边界，很多只是「当下这个脚手架够不着」。
+
+论文由此把 harness 和提示线索统一定义为**脚手架（scaffold）**：训练时搭起来、策略学会它们所开启的能力后就可以拆掉的支持。InScribe 是把脚手架的好处内化进权重的两段式 on-policy RL 配方。阶段 I：策略在**每个任务前先自己写一个 harness**——「怎么干活」本身成为策略的一个动作，每个 harness 用一次即弃。阶段 II：在阶段 I 探测后「无论原始 harness 还是抽样的重写都解不开」的任务上继续训练，保留 harness 生成，并把教师诊断作为上下文给出（而不是作为预测目标）。评估完全在**固定 harness** 下进行——没有生成的 harness、没有教师提示。
+
+结果把「内化」坐实了：9B 学生模型在 Terminal-Bench 2.0 上超过 Stock RL 7.49 个百分点、SWE-bench Verified 上 6.74 个，分别高出基座模型 10.1 和 11.0 分；且增益在**从未训练过的 harness** 上同样成立，并迁移到从未见过的 function-calling 与交互式 Agent 基准。一句话总结：通过脚手架化训练，策略学会的是「更有效地使用 harness」这件事本身，并把这种能力保存在了权重里。
+
+这给 RLVR 实践者补了一个具体的采集策略：全失败任务不再是死任务——先探测「换个脚手架能不能解」，能解的进入带脚手架的训练 Curriculum，不能解的才丢弃；而「自己写 harness」比「固定外部 harness」更优越的地方在于 harness 选择成为策略的一部分，泛化到没见过的 harness 也因此成为可能。边界照例：主结果在 9B 模型与编程/终端类可验证任务上；「教师诊断」的生成有额外成本，论文作为训练期脚手架使用而非部署依赖。
+
 ## 回答八个真实追问
 
 **RLVR 和 RLHF 是替代关系吗？** 不是全覆盖替代。有标准答案的任务用 RLVR 更稳更便宜；无标准答案的偏好任务仍然要靠 Reward Model 或规则混合。实际训练常两者拼接。
@@ -110,6 +120,7 @@ GRPO ≠ R1 的全部。如前所述，GRPO 是 R1 训练流程里的一环，�
 - [Shao et al.: DeepSeekMath — GRPO 的原始出处](https://arxiv.org/abs/2402.03300)
 - [DeepSeek-AI: DeepSeek-R1](https://arxiv.org/abs/2501.12948)
 - [Lambert et al.: TÜLU 3 — RLVR 术语的系统表述](https://arxiv.org/abs/2411.15124)
+- [InScribe: Internalizing Scaffolds through Agentic Reinforcement Learning](https://arxiv.org/abs/2612.30546)（两段式 on-policy RL 内化脚手架：全失败任务靠换 harness 可救、策略自写 harness 成为动作、固定 harness 评估下 9B 学生超 Stock RL 7.49pp/6.74pp，2026-12-18，最后核验 2026-12-22）
 - [Gao, Junyi et al.: When Rewards Depend on the Group, GRPO Plays a Tournament](https://arxiv.org/abs/2611.02404)（α-identity、锦标赛解读、Team-GRPO、全部定量结果，2026-11-02，核验日期 2026-11-04）
 - [Liu et al.: Unpacking the Compute Efficiency of Strong-to-Weak OPD against GRPO](https://arxiv.org/abs/2611.08453)（OPD vs GRPO 的 FLOPs 全面对比；自产教师 50×/135.6×；multi-teacher 合并 5.2%/8.0%/42.0%；406 篇文献审计，2026-11-05，核验日期 2026-11-07）
 - [Hong et al.: Learning Dynamics of On-Policy Distillation](https://arxiv.org/abs/2611.08016)（conversion/broadcast 反馈回路、退化机制、离线打底，2026-11-05，核验日期 2026-11-07）
