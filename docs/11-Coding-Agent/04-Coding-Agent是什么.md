@@ -147,6 +147,16 @@ AHE-Beta 的循环分三步，每步都在替换「单模型 + 基准分」的�
 
 对自建 Agent 的开发者，这里多出一个便宜的过程指标：除了成功率和上一节的权限/验证覆盖，再盯一下「首错深度」——第一次出现非法调用发生在第几步。首错深度浅而成功率不低，说明系统在靠恢复能力兜底；这本身不是坏事（论文的验证干预显示，显式的执行前计划检查能在不牺牲终态成功率的前提下显著延长可执行前缀的存活），但你至少应该知道自己的系统属于哪一种。边界照旧：可执行性检查是确定性的 schema/前置条件判定，管不了「调用合法但语义错误」；实验以 GPT-4.1/GPT-5.4/Llama-4 三档模型在三个基准上进行，其余环境的数字不可直接外推。
 
+## 验证环的三问：有没有害、放哪里、要不要停
+
+Prefix Executability 一节收尾说「验证不是免费的普适保险，每个环境的账要单独算」。2026-12-21 的 Verification Loops in Agentic Workflows（arXiv:2612.35337）把这笔账做成了形式化：**验证环（verifier-gated loop）能修好错误，也能弄坏本来正确的工作**——验证器判错导致重做，重做引入新错，就是「验证伤害」。论文在二元正确性与给定依赖假设下，给出了局部无害的环在什么条件下能联合保证最终准确率不低于单次执行。
+
+三个结论值得单拎。第一，链式工作流里，若条件机制固定、环的触发率不随输入变化，那么**只需每个环单独做局部无害检查就够**——但前提是下游步骤「在正确输入上的准确率不低于在错误输入上的准确率」；一旦某个下游步骤在错误输入上反而更「顺」，局部无害也保不住全局。第二，一般 DAG 里，保证条件收紧到「**每一种父节点正确性配置**下都无害」——组合爆炸让验证变成了逐配置审计。第三，反例直接展示了两类常见事故：上游的局部改进在下游被翻转抵消；把不同任务类型的检查**合并共用**（pooled checks）会让验证器拿错误的参照去判另一类任务。论文用 Lean 4 + Mathlib 对中心结论做了机器校验，写出来的扩展单独标注。
+
+实证部分则是一盆冷水：GSM8K 上的探索实验里，四种「检查+修复」策略的观测准确率**完全相同**，而实现成本最低的是——不做验证环的单次生成。也就是说，在错误率低、验证器并不比生成器强的负载上，验证环是纯开销。配套的受控工具调用研究（注入错误后对比检查与修复策略）给出了放置与停止的分析：固定轮数环与「首次通过即停」各有其失效形态。
+
+对自建 Agent 的开发者，验证环上线前过三问：一问**有没有害**——我的下游步骤在错误输入上的表现是否真的更差（这是局部无害检查能保全局的隐含前提）？二问**放哪里**——是每个父配置都无害，还是只在特定组合下无害？跨任务类型共用一个验证器时尤其要审。三问**要不要停**——负载错误率低时，单次生成可能是成本最优解，「有验证」不等于「更负责」。边界照例：保证依赖二元正确性与声明的依赖假设，评分类连续信号不直接覆盖；GSM8K 实验是探索性的，低错误率负载的结论不能外推到高错误率负载。
+
 ## 训练任务里的规格，比你想的稀
 
 前面几节都在讲怎么评测和改进一个已经存在的 Harness。换一个视角：Agent 的能力上限，很大程度是训练任务决定的——如果训练里的任务只要求「把这个问题修好」，Agent 学到的就是修主目标，顺带把别的东西改坏。CodeSpecWeave（arXiv:2610.40256，2026 年 10 月底，小米）先给现有 SWE 训练集量了个身，结论是规格饥荒：任务普遍只有一两条规格，而且彼此独立——主目标之外，接口兼容、状态一致、错误处理这些真实开发中绕不开的约束几乎缺席。
@@ -307,7 +317,8 @@ Anthropic 的解法分两层。环境层由一个初始化 Agent 在第一次运
 - [How Much Do Coding Agents Over-Edit, and Why? An Empirical Study of Unneeded Edits in Repository-Level Agent Patches](https://arxiv.org/abs/2611.34875)（DRA 溯源归因：7,660 轨迹逐单元回退重测，Agent 代码必要率不低于开发者、多余单元 89% 改行为、必要率与解题率在 DeepSWE 负相关，2026-11-25，最后核验 2026-11-28）
 - [The Retry Tax: Why Static Same-Task Retries Can Cost More per Completion](https://arxiv.org/abs/2611.29133)（静态同任务重试的成本结构：完成率 59.7%→70.0% 时单次完成成本 $0.70→$1.32，边际成本单调不减，2026-11-22，最后核验 2026-11-27）
 - [Edit-Induced Dependency Mismatch: Propagation Omissions, Recovery, and Evaluation Blind Spots in Coding Agents](https://arxiv.org/abs/2611.29242)（编辑后依赖判断失配：全语料盲审+执行复核、依赖审查提示减少终局遗漏、原评测对 consumer 缺陷盲区，2026-11-22，最后核验 2026-11-26）
-- [Google DeepMind: Gemini 4 Neon Model Card](https://deepmind.google/models/model-cards/gemini-4-neon)（2026-11-18 发布，1M 上下文；评测表 Terminal-Bench 4.1 用「Cheating adjusted accuracy」口径、SWE-sweep 标注「Provider harness」三模型 39.0%/10.1%/8.3%——harness 口径差异的官方实例，2026-12-13 核验）
+- [Google DeepMind: Gemini 4 Neon Model Card](https://deepmind.google/models/model-cards/gemini-4-neon)
+- [Verification Loops in Agentic Workflows: When They Help, When They Hurt, and Where to Place Them](https://arxiv.org/abs/2612.35337)（验证环无害性的形式条件：链式只需局部无害+下游单调前提、一般 DAG 要求逐父配置无害、合并检查与局部改进翻转的反例、GSM8K 四策略同准确率而单次生成成本最低，2026-12-21，最后核验 2026-12-23）（2026-11-18 发布，1M 上下文；评测表 Terminal-Bench 4.1 用「Cheating adjusted accuracy」口径、SWE-sweep 标注「Provider harness」三模型 39.0%/10.1%/8.3%——harness 口径差异的官方实例，2026-12-13 核验）
 - [Buchanan et al.: Benchmarks as Software — Terminal-Bench and the Case for Continuous Benchmarks](https://arxiv.org/abs/2611.08417)（基准维护债的三类来源、propose-only 连续验证工作流与资源预算作为测量规格，2026-11-05，最后核验 2026-11-08）
 - [Anthropic: Effective harnesses for long-running agents](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents)（初始化/执行双 Agent、JSON 功能清单、进度文件与端到端测试仪式，2025-11-26，最后核验 2026-11-11）
 - [Anthropic: Harness design for long-running application development](https://www.anthropic.com/research/harness-design-long-running-apps)（规划/生成/评测三角色、自评偏乐观与组件逐个拆除验证，2026-03-24，最后核验 2026-11-11）
