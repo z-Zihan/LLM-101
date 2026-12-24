@@ -6,57 +6,9 @@
 
 ## 三个边界放在一张图里
 
-```mermaid
-flowchart TD
-    User["用户目标、约束与批准"] --> Product["产品界面 / API"]
+用下面这张三界隔离架构图，把“模型提出建议”“宿主控制校验”和“外部现实副作用”三条责任边框一次看清：
 
-    subgraph Host["Agent 宿主与控制边界"]
-        Product --> Orchestrator["编排器：Loop、Workflow、预算与停止"]
-        State["任务状态、计划、历史与恢复点"] <--> Orchestrator
-        Orchestrator --> Context["上下文组装：指令、证据、项目资料"]
-        Context --> Model["模型推理"]
-        Model --> Proposal["回答草稿或工具调用意图"]
-        Proposal --> Policy["策略：Schema、身份、权限、确认与副作用"]
-        Policy -->|"只返回答案"| Verify["验证与完成条件"]
-        Policy -->|"批准执行"| Runtime["工具运行时"]
-        Policy -->|"拒绝 / 需人工"| Orchestrator
-        Runtime --> Observation["结果、错误与真实状态"]
-        Observation --> State
-        Observation --> Orchestrator
-        Verify -->|"证据不足"| Orchestrator
-        Verify -->|"完成 / 受阻 / 超限"| Final["结果、证据与可恢复状态"]
-    end
-
-    subgraph External["外部环境与副作用边界"]
-        Files["文件与代码仓库"]
-        APIs["API、数据库与业务系统"]
-        Browser["网页与 Computer Use"]
-    end
-
-    Runtime <--> Files
-    Runtime <--> APIs
-    Runtime <--> Browser
-    Final --> User
-    Audit["日志、追踪、评测与监控"] -.->|"覆盖宿主与工具"| Orchestrator
-    Audit -.-> Policy
-    Audit -.-> Runtime
-
-    click User "../07-Agent/01-Agent到底是什么.md"
-    click Product "./02-AI应用栈.md"
-    click Orchestrator "../07-Agent/03-Agent-Loop是什么.md"
-    click State "../07-Agent/04-Agent如何规划和恢复.md"
-    click Context "../11-Coding-Agent/09-上下文工程是什么.md"
-    click Model "../07-Agent/02-模型和Agent有什么区别.md"
-    click Proposal "../06-工具与Function-Calling/03-Function-Calling是什么.md"
-    click Policy "../06-工具与Function-Calling/05-代码执行和Computer-Use有什么风险.md"
-    click Runtime "../06-工具与Function-Calling/02-AI工具到底是什么.md"
-    click Observation "../07-Agent/03-Agent-Loop是什么.md"
-    click Verify "../05-幻觉与模型局限/04-怎么验证AI的回答.md"
-    click Files "../06-工具与Function-Calling/04-AI怎样搜索读文件和查数据库.md"
-    click APIs "../06-工具与Function-Calling/01-API到底是什么.md"
-    click Browser "../06-工具与Function-Calling/05-代码执行和Computer-Use有什么风险.md"
-    click Audit "../07-Agent/04-Agent如何规划和恢复.md"
-```
+![Agent 三界隔离系统架构图（用户层、宿主控制边界与外部副作用边界）](../../assets/diagrams/13-panorama/06-agent-architecture.png)
 
 第一条边界在模型外：模型生成回答或工具调用意图，宿主才决定它是否合法、是否需要批准。第二条边界在工具外：工具返回 Observation，只证明某次执行的结果，不自动证明用户目标完成。第三条边界在产品外：文件、数据库、网页和业务系统拥有自己的权限与真实状态。
 

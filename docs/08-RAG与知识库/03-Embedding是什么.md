@@ -28,6 +28,12 @@ Token → Token ID → Embedding Lookup → 初始向量 → Transformer
 
 ## 一串数字怎样参与检索
 
+把原本几百上千维的向量空间投影到二维平面，最直观的几何画面就是“意思相近的句子抱团聚在一起，检索变成了找空间里最近的点”：
+
+![Embedding 二维语义空间聚类投影与相似度检索示意图](../../assets/diagrams/08-rag/embedding-vector-space.png)
+
+同时对照右侧三张卡片：不要把模型入口查表用的 Token Embedding 和专门用于检索的整段 Embedding 混成同一种向量。
+
 向量可以先理解为按顺序排列的一组数：
 
 ```text

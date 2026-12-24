@@ -8,6 +8,12 @@ Agent 是围绕目标持续推进任务的运行系统；Skill 是 Agent 可以�
 
 ## 发布说明怎样由两者协作
 
+把这组高频混淆的四个名词——Agent、Skill、Tool、MCP——放进同一张“做季度财报分析”的分工图里，各自站在哪一层一步就能看清：
+
+![Agent、Skill、Tool、MCP 四层职责分工对比脑图](../../assets/diagrams/10-skill/tool-mcp-skill-agent-map.png)
+
+记住四者不是互相替代的单选题：Skill 教方法、MCP 管统一连接、Tool 负责具体外部执行、Agent 负责围绕目标把它们编排成闭环。
+
 Coding Agent 接到制作发布说明的目标后，可以加载发布说明 Skill。Skill 规定读取哪些提交、怎样分类变化、使用什么模板、如何检查链接；Agent 决定何时加载、调用哪些 Tools、失败后怎样调整以及何时完成。
 
 ```text

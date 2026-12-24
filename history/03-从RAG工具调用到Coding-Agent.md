@@ -10,6 +10,10 @@
 
 ## 先把六个职责放回时间线
 
+用下面这张四阶段演进图先定好坐标，就能把 RAG、Function Calling、MCP、Agent Loop 和 Coding Agent 放回各自出场的历史位置：
+
+![AI 应用演进时间轴（三）：从纯聊天框、RAG、工具调用与 MCP 到 Coding Agent](../assets/diagrams/history/03-rag-tools-to-coding-agent.png)
+
 ```mermaid
 flowchart LR
     R["2020-05<br/>RAG 论文<br/>生成时检索外部证据"]

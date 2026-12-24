@@ -80,6 +80,12 @@ Logit 可以为负，也不要求加起来等于 1。Softmax 能把整组相对�
 
 ## Temperature、Top-k、Top-p 各自在改什么
 
+下面把整篇最核心的两条机制并排画出来：左侧看 Prefill 并行读完提示词后为何必须逐词 Decode，右侧看温度 T 怎样改写同一组候选分数的尖锐或平坦程度：
+
+![Prefill 与 Decode 两阶段推理、KV Cache 复用及 Temperature 采样分布图](../../assets/diagrams/03-training/decoding-kv-cache-temp.png)
+
+看右侧三组柱状条时牢记：调整 Temperature、Top-k 和 Top-p 只是在挑词阶段变换采样规则，底座模型里的知识参数一个数字都没变。
+
 Temperature 常在 Softmax 前缩放 Logits。温度较低时，分布通常更集中在高分候选；温度较高时，候选之间的概率更平。它不重新训练参数，不向模型写入新知识，也不会自动纠正事实错误。
 
 ```text
@@ -90,15 +96,9 @@ Probability(token_i) = softmax(logit_i / T)
 
 Top-k 只保留分数最高的 k 个候选，再在其中归一化和采样。Top-p（Nucleus Sampling）则先按概率从高到低排序，保留累计概率达到阈值 p 的最小候选集合：分布很集中时集合可能很小，分布平坦时会纳入更多项。
 
-```text
-Logits
-  ↓ Temperature 调整分布尖锐程度
-候选概率
-  ↓ Top-k：固定保留 k 个候选
-  或 Top-p：保留累计概率达到 p 的动态集合
-  ↓
-从保留集合采样一个 Token
-```
+下面左图直观对比了固定个数的 Top-k、自适应截断长尾的 Top-p 核采样与 Temperature 各自的作用；右图同时拆解了流式服务里常被混为一谈的两段延迟——首字延迟（TTFT）与逐词吐字速率（Decode Tokens/s）：
+
+![Temperature、Top-k 与 Top-p 候选词截断及 TTFT 与 TPOT 流式延迟解剖图](../../assets/diagrams/03-training/decoding-sampling-latency.png)
 
 不同运行时可能改变处理顺序、同时启用多种过滤、设置最小概率，或加入重复惩罚和禁止词规则。因此不能只看一个 Temperature 数字就断言输出必然“更有创造力”；要连同完整生成配置、模型版本和随机种子一起看。
 

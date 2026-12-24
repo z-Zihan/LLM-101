@@ -12,6 +12,12 @@ MCP（Model Context Protocol）既不是模型，也不是 Agent。它是一套�
 
 ## Host、Client、Server 怎样配合
 
+把“没有 MCP 前”和“引入 MCP 后”的连接关系画成左右两张拓扑图，就能瞬间明白为什么大家常把它类比成 AI 世界的 USB-C：
+
+![引入 MCP 前的 M×N 网状对接与引入 MCP 后的 M+N 统一协议解耦拓扑图](../../assets/diagrams/09-mcp/mcp-nxm-to-nplusm.png)
+
+看左右两图中间的连接线数量变化——从 M×N 条两两胶水代码收敛为 M+N 条标准化接入，但右侧的权限与执行控制仍握在 AI 宿主手里。
+
 面向用户的 AI 应用通常是 Host。Host 内为每个 Server 建立 Client 连接；Server 暴露受控能力，背后可以连接本地文件、远端 API 或数据库。
 
 ```text

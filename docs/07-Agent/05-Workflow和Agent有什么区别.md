@@ -8,6 +8,10 @@ Workflow 更适合路径清楚、规则稳定、需要审计的任务；Agent �
 
 ## 报销流程为什么更像 Workflow
 
+如果把工程系统按“决策权交给程序还是交给模型”排成一条连续光谱，Workflow 和 Agent 的位置与适用边界就会非常清楚：
+
+![Workflow 确定性流水线与 Agent 动态自主循环控制权光谱图](../../assets/diagrams/07-agent/workflow-vs-agent-spectrum.png)
+
 报销单必须检查字段、金额阈值和审批人。即使模型负责读取票据，业务路径仍由程序规定：
 
 ```text

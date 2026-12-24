@@ -49,6 +49,12 @@ GGUF 规范同时列出 F32、F16、BF16 和多种 Q4、Q5、Q8 等张量类型�
 
 一个文件名里的 `Q4_K_M` 通常描述权重编码方案；`F16.gguf` 仍是合法而且未采用 4-bit 权重量化的 GGUF。反过来，量化权重也不只存在于 GGUF 生态。
 
+把 Python `pickle`、`safetensors` 与 `GGUF` 的二进制文件布局并排拆开，就能一眼看懂为什么 `safetensors` 能关闭反序列化代码执行风险、为什么 `GGUF` 适合单文件分发，以及为什么二者不能靠重命名后缀互转：
+
+![Pickle、safetensors 与 GGUF 三种模型权重文件结构布局与安全边界对比图](../../assets/diagrams/03-training/safetensors-vs-gguf.png)
+
+读图时牢记两件事：`safetensors` 只保存受限 JSON 头与纯张量字节，常需外部配套 `config.json` 与词表；`GGUF` 把架构与词表元数据打进单文件且支持多种精度，本身并不等同于量化。
+
 ## 为什么不能只改扩展名
 
 把 `model.safetensors` 重命名为 `model.gguf` 不会完成转换。转换程序至少要做这些事：

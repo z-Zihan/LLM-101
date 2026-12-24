@@ -34,6 +34,12 @@ Reward Model 的架构可以与 Policy 相近或更小，参数规模不是唯�
 
 ## PPO 阶段有哪些模型
 
+为了一眼厘清经典 RLHF 与 DPO 在模型数量、训练阶段和工程复杂度上的核心差别，可以把两条路线并排对照：
+
+![经典 RLHF（奖励模型 + PPO）与 DPO 直接偏好优化机制对照图](../../assets/diagrams/03-training/rlhf-vs-dpo.png)
+
+看图时重点对比左侧 PPO 阶段同时驻留显存的四份模型与右侧 DPO 省掉独立奖励模型后的简化路径。
+
 经典语言模型 RLHF 的 PPO 阶段常涉及：
 
 - Policy：正在优化、负责生成回答；

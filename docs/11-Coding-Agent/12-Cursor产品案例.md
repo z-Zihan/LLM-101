@@ -27,6 +27,12 @@ Cursor 把代码编辑器与 Coding Agent 放在同一产品里。用户可以�
 
 真正敏感的文件还应通过最小账户权限、独立工作区、系统隐私控制和不把密钥写入仓库来保护。对不受信任的仓库，要先审查其中的 Rules、脚本、依赖和文档，避免间接 Prompt Injection 诱导 Agent 读取或发送数据。
 
+把编辑器表面下叠加的 Agent 执行层，与“自然语言 Rule → 自动分类器 → `.cursorignore` 与沙箱 → 最小 OS 权限”四级安全边界梯度画在一起：
+
+![Cursor AI 编辑器叠加 Coding Agent 六层栈与四级安全边界对照图](../../assets/diagrams/11-coding-agent/cursor-ide-stack.png)
+
+
+
 ## Agent 怎样产生实际改动
 
 官方文档列出的 Agent 工具包括文件、终端、搜索、网页和 MCP。文件修改会写入工作区，终端命令则启动真实进程；如果开发服务器自动重载，尚未审查的文件改动甚至可能立即触发代码运行。

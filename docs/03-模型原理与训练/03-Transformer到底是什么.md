@@ -18,23 +18,11 @@ Transformer 是一种神经网络[架构](./02-模型架构是什么.md)。它�
 
 ## 一层 Transformer 不只有 Attention
 
-这张图想帮你建立一层内部的最小地图。为了零基础可读，它省略了多头细节、矩阵形状和不同变体中的先后差异。
+下面这张单层剖面图把现代 Decoder-only Transformer 内部的一条数据流摊开，能一眼看出 Attention、MLP、残差连接和位置编码各自站在什么位置：
 
-```text
-每个 Token 的当前表示 + 位置信息
-              ↓
-Self-Attention：从其他位置汇总相关信息
-              ↓
-残差连接与归一化
-              ↓
-前馈网络：每个位置各自继续变换
-              ↓
-残差连接与归一化
-              ↓
-交给下一层
-```
+![Decoder-only Transformer 单层内部解剖架构图](../../assets/diagrams/03-training/transformer-block-anatomy.png)
 
-读图时最重要的是两类计算交替出现：Attention 负责位置之间的信息交换，前馈网络负责对每个位置的表示继续加工。残差连接为原有信息提供短路径，归一化帮助控制训练中的数值行为。具体模型可能采用 Pre-Norm、Post-Norm、并行子层或其他变体，不能把这张简图当成所有 Transformer 的逐行代码。
+这张图帮你建立一层内部的最小地图：Attention 负责让不同 Token 横向交换信息，MLP 负责对每个位置的表示继续纵向加工，两条橙色虚线残差为原有信息提供短路径。具体模型可能采用 Pre-Norm、Post-Norm、并行子层或其他变体，不能把简图当成所有 Transformer 的逐行代码。
 
 [Attention](./05-Attention到底是什么.md)虽然出现在论文标题中，却只是架构的核心组件之一。把 Transformer 说成“就是注意力”会漏掉前馈网络、位置处理、残差、归一化、输出层以及大量具体配置。
 

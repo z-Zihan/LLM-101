@@ -10,6 +10,10 @@
 
 ## 一张图先把层次分开
 
+下面按时间顺序把 2017 年以来的四个关键节点串起来，帮你看清一个最初用于翻译的架构怎样演变成今天的通用聊天助手：
+
+![AI 演进时间轴（二）：从 2017 Transformer 论文到现代 Chat 产品的四步汇流](../assets/diagrams/history/02-transformer-to-chat.png)
+
 ```mermaid
 flowchart LR
     T["2017-06<br/>Transformer 论文<br/>Encoder–Decoder 机器翻译架构"]

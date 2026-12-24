@@ -8,35 +8,9 @@
 
 ## 先用一张图看完整过程
 
-```mermaid
-flowchart TD
-    Text["人类文本"] --> Tokenizer["Tokenizer"]
-    Tokenizer --> Token["Token"]
-    Token --> TokenID["Token ID"]
-    TokenID --> Embedding["Embedding"]
-    Embedding --> Transformer["Transformer 多层计算"]
-    Transformer --> Attention["Attention：位置间读取信息"]
-    Transformer --> MLP["MLP：逐位置加工表示"]
-    Attention --> Hidden["Hidden Representation"]
-    MLP --> Hidden
-    Hidden --> Logits["整个词表的 Logits"]
-    Logits --> Probability["Token 概率分布"]
+沿着贯穿五章的“中国的首都是北京”这一句，下面标出了每一章落在整条计算链的哪一步，以及“概率分布”之后训练与推理分叉的位置：
 
-    Probability --> TrainTarget["训练：读取真实下一 Token"]
-    TrainTarget --> NLL["NLL / Cross Entropy"]
-    NLL --> Loss["Loss"]
-    Loss --> Backprop["Backpropagation"]
-    Backprop --> Gradient["Gradient"]
-    Gradient --> Optimizer["Optimizer"]
-    Optimizer --> Parameter["Parameter Update"]
-
-    Probability --> Sampling["推理：Greedy / Sampling"]
-    Sampling --> NewToken["New Token"]
-    NewToken --> Context["追加到 Context"]
-    Context --> KV["更新 KV Cache"]
-    KV --> Decode["下一次 Decode"]
-    Decode --> Logits
-```
+![用“中国的首都是北京”贯通 LLM 最小原理 5 章闭环与前向分叉点图](../../assets/diagrams/13-panorama/07-llm-minimal-loop.png)
 
 读图时先抓住分叉点：到 Probability 为止，训练与生成都会用模型做前向计算。训练已经知道数据中的正确下一 Token，所以计算 Loss 并更新参数；推理不知道未来答案，只能选择一个 Token、接回上下文再算下一步。
 

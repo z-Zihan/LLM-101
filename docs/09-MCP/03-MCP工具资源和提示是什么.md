@@ -16,6 +16,10 @@ MCP Server 可以暴露三类用途明显不同的能力：Tool 用来请求操�
 
 ## Tool：可请求执行的动作
 
+MCP Server 向外提供的能力不只有会改写现实状态的 Tool，下面三张卡片按“谁主导触发”和“有无副作用”划清了三大原语的职责：
+
+![MCP 三大核心原语 Tools、Resources、Prompts 职责与控制权三分图](../../assets/diagrams/09-mcp/mcp-three-primitives.png)
+
 Tool 通常声明名称、描述和输入 Schema。模型可以提出调用，Host 校验权限和参数后，通过 Client 请求 Server 执行。
 
 ```text

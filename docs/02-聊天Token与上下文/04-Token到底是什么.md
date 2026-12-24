@@ -20,17 +20,11 @@
 
 神经网络的层主要接收固定形状的数值张量。若直接把 Unicode 编号当大小使用，编号接近不代表意思接近，编号更大也不代表文字更重要；若每次输入长度都不同，批量计算也需要额外约定。因此语言模型先用 Tokenizer 把文本按一套固定词表和规则编码，再用 Token ID 查到可训练向量。
 
-```text
-人类文本“中国的首都是北京”
-  ↓ 字符编码只负责存取
-计算机中的字节
-  ↓ Tokenizer 按自己的词表与规则切分
-Token
-  ↓ 查 Vocabulary
-Token ID
-  ↓ Embedding Lookup
-模型能计算的向量
-```
+下面用一句话把字符编码、Tokenizer 切分、词表索引和 Embedding 查表四道关口并排画在一起，同时顺手对照文中提到的 K / M / B / T 数量级换算：
+
+![“中国的首都是北京”从文本到 Token、ID、Embedding 向量及 K/M/B/T 换算图解](../../assets/diagrams/02-token-context/token-bpe-embedding.png)
+
+读图时最值得盯住第 3 步到第 4 步的跃迁：整数编号（Token ID）本身没有大小语义，只有从参数表里查出连续向量后，神经网络才能真正计算。
 
 这两层编码不能混为一谈。UTF-8 让不同程序知道哪些字节代表“你”；Tokenizer 决定目标模型把“你好”整体处理，还是拆成“你”“好”或更细的字节片段。
 
@@ -70,14 +64,9 @@ unbelievable → un | believ | able
 
 BPE（Byte Pair Encoding）最初是一种数据压缩方法，后来被用于构建子词词表。训练 Tokenizer 时，可以先把训练语料表示成较小单位，再反复统计相邻单位中最常出现的组合，把高频组合合并成新符号。
 
-下面只是为了展示过程的小语料：
+下面用一组演示语料把 BPE 的逐轮合并过程，以及“按字切 vs 按词切 vs 子词切分”的词表规模权衡并排画出来：
 
-```text
-初始：l o w   l o w e r   n e w e r
-发现 l + o 很常见       → 合并为 lo
-发现 lo + w 很常见      → 合并为 low
-继续统计并合并，直到达到词表预算或停止条件
-```
+![BPE 子词逐步合并演化与词表大小和序列长度权衡图](../../assets/diagrams/02-token-context/bpe-vocab-tradeoff.png)
 
 训练结束后会留下 Vocabulary（词表）和合并规则。真正编码新文本时，Tokenizer 使用这套固定结果切分，不会每收到一句话就重新训练 BPE。高频组合有机会成为一个 Token，低频或新词仍可由更小单位拼出，这就是它在“巨大整词词表”和“序列过长”之间的折中。
 
