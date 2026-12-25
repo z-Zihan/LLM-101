@@ -12,7 +12,7 @@ export function useParams(defaults, validate = () => {}) {
     validate(values)
   })
 
-  function change(patch) {
+  function change(patch, { preserveScroll = false } = {}) {
     Object.assign(values, patch)
     const url = new URL(location.href)
     for (const [key, value] of Object.entries(values)) {
@@ -20,6 +20,11 @@ export function useParams(defaults, validate = () => {}) {
       else url.searchParams.delete(key)
     }
     history.replaceState(history.state, '', url)
+    // On wide screens controls remain beside the scrolled list. Reset only
+    // when the result set changes, never on pagination or history restoration.
+    if (scrollY && !preserveScroll && matchMedia('(min-width: 60rem) and (min-height: 38rem)').matches) {
+      window.scrollTo(0, 0)
+    }
   }
 
   return [values, change, () => change(defaults)]

@@ -6,6 +6,9 @@ import { positionFor } from './model.js'
 const titleOf = (el) => el.textContent.replaceAll('\u200b', '').trim()
 const range = () => Math.max(0, document.documentElement.scrollHeight - innerHeight)
 const ratio = () => (range() ? Math.min(100, Math.max(0, Math.round((scrollY / range()) * 100))) : 100)
+// VitePress replaces the outgoing history state with just scrollPosition.
+// Retain the corresponding paragraph in this tab across layout changes.
+const previousPositions = new Map()
 function nearest(nodes, y) {
   let lo = 0,
     hi = nodes.length
@@ -32,6 +35,7 @@ export function useReading(article, routeId, temporary) {
     ready = false,
     dead = false
   let width,
+    textWidth,
     adjusting = false,
     downEvents = 0
   let last = 0,
@@ -46,7 +50,16 @@ export function useReading(article, routeId, temporary) {
     target.addEventListener(name, fn, { passive: true, signal: events.signal })
   function capture() {
     const p = nearest(poses, 110)
-    const heading = nearest(headings, 160)
+    let heading = nearest(headings, 160)
+    // At the end of a page the browser cannot align the last heading to
+    // the top. Keep the requested visible section for sharing and resuming.
+    if (scrollY > 0 && scrollY >= range() - 2) {
+      const requested = hashTarget()
+      heading =
+        requested && headings.includes(requested) && requested.getBoundingClientRect().top >= 0
+          ? requested
+          : headings.at(-1)
+    }
     return {
       route: routeId(),
       pos: scrollY > 0 ? p?.dataset.pos || '' : '',
@@ -57,9 +70,32 @@ export function useReading(article, routeId, temporary) {
       percent: ratio()
     }
   }
-  function flush() {
+  function hashTarget() {
+    try {
+      return location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)))
+    } catch {
+      return null
+    }
+  }
+  const historyKey = (y) => JSON.stringify([id, routeId(), y])
+  // Making a short window taller can force its old scroll offset past
+  // the new end. Browsers dispatch this scroll before or after resize.
+  function acceptClampedScroll() {
+    // A height breakpoint can also change the bottom padding in that frame.
+    if (scrollY >= last || last <= range()) return
+    last = scrollY
+    refreshPosition()
+  }
+  function flush(leaving) {
     clearTimeout(timer)
     if (!ready || dead) return
+    if (leaving === true) {
+      const key = historyKey(scrollY)
+      previousPositions.delete(key)
+      previousPositions.set(key, capture())
+      if (previousPositions.size > 48) previousPositions.delete(previousPositions.keys().next().value)
+    }
+    acceptClampedScroll()
     if (!stamp && last !== scrollY && !sheet.value) stamp = Date.now()
     if (!stamp) return
     const snapshot = capture()
@@ -68,6 +104,7 @@ export function useReading(article, routeId, temporary) {
   }
   function moved() {
     if (!ready || dead || sheet.value || adjusting || width !== innerWidth) return
+    acceptClampedScroll()
     if (scrollY !== last) stamp = Date.now()
     if (!frame)
       frame = requestAnimationFrame(() => {
@@ -86,21 +123,24 @@ export function useReading(article, routeId, temporary) {
         }
         last = scrollY
         if (location.hash && !restoring) {
-          let target
-          try {
-            target = document.getElementById(decodeURIComponent(location.hash.slice(1)))
-          } catch {}
-          if (!target || Math.abs(target.getBoundingClientRect().top - 80) > 100)
+          const target = hashTarget()
+          const y = target?.getBoundingClientRect().top
+          if (!target || y < -20 || (y > 180 && scrollY < range() - 2))
             history.replaceState(history.state, '', location.pathname + location.search)
         }
         update()
       })
   }
-  function update() {
-    stamp = Date.now()
+  // Layout changes also reach background tabs. Only reading actions should
+  // advance the timestamp or supersede another tab's more recent position.
+  function refreshPosition() {
     stable = capture()
     percent.value = stable.percent
     active.value = stable.anchor
+  }
+  function update() {
+    stamp = Date.now()
+    refreshPosition()
     clearTimeout(timer)
     timer = setTimeout(flush, 350)
   }
@@ -132,7 +172,9 @@ export function useReading(article, routeId, temporary) {
       anchor = decodeURIComponent(location.hash.slice(1))
     } catch {}
     if (!user) {
-      if (historyPosition != null) window.scrollTo(0, historyPosition)
+      const previous = historyPosition != null && previousPositions.get(historyKey(historyPosition))
+      if (previous && record) align(previous)
+      else if (historyPosition != null) window.scrollTo(0, historyPosition)
       else if (anchor && document.getElementById(anchor)) jump(anchor)
       else if (url.searchParams.has('start')) window.scrollTo(0, 0)
       else if (record) {
@@ -227,20 +269,27 @@ export function useReading(article, routeId, temporary) {
         cancelAnimationFrame(resizeFrame)
       })
     width = innerWidth
-    observer = new ResizeObserver(() => {
+    textWidth = root.clientWidth
+    function resize() {
+      width = innerWidth
+      const reflow = textWidth !== root.clientWidth
+      textWidth = root.clientWidth
       if (!ready || dead) return
-      if (width !== innerWidth) {
+      if (reflow) {
         adjusting = true
-        width = innerWidth
         const before = stable
         cancelAnimationFrame(resizeFrame)
         resizeFrame = requestAnimationFrame(() => {
           adjusting = false
-          align(before)
-          update()
+          if (before.pos) align(before)
+          refreshPosition()
         })
-      } else percent.value = ratio()
-    })
+      } else if (!adjusting && percent.value !== ratio()) refreshPosition()
+    }
+    // Resizing a wide window may leave a max-width article unchanged.
+    // ResizeObserver alone would then keep rejecting subsequent scrolls.
+    on(window, 'resize', resize)
+    observer = new ResizeObserver(resize)
     observer.observe(root)
     requestAnimationFrame(() => requestAnimationFrame(start))
   })
@@ -255,6 +304,7 @@ export function useReading(article, routeId, temporary) {
   })
   function restart() {
     history.replaceState(history.state, '', location.pathname + location.search)
+    document.querySelector('.reader')?.focus({ preventScroll: true })
     window.scrollTo(0, 0)
     hidden.value = false
     update()

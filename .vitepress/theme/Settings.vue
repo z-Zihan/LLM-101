@@ -1,6 +1,13 @@
 <script setup>
+import { nextTick } from 'vue'
 import { Sun, Moon, Contrast, Check } from '@lucide/vue'
 import { state, changePrefs } from './state.js'
+async function resizeText(delta, button) {
+  const keyboard = document.activeElement === button
+  changePrefs({ size: state.prefs.size + delta })
+  await nextTick()
+  if (keyboard && button.disabled) button.parentElement?.querySelector('button:enabled')?.focus()
+}
 const themes = [
   ['light', '浅色', Sun],
   ['dark', '深色', Moon],
@@ -15,7 +22,7 @@ const themes = [
         <button
           aria-label="A− 减小字号"
           :disabled="state.prefs.size <= 16"
-          @click="changePrefs({ size: state.prefs.size - 1 })"
+          @click="resizeText(-1, $event.currentTarget)"
         >
           A−
         </button>
@@ -23,7 +30,7 @@ const themes = [
         <button
           aria-label="A+ 增大字号"
           :disabled="state.prefs.size >= 22"
-          @click="changePrefs({ size: state.prefs.size + 1 })"
+          @click="resizeText(1, $event.currentTarget)"
         >
           A+
         </button>

@@ -1,5 +1,5 @@
 <script setup>
-import { computed, ref, onMounted, watchEffect } from 'vue'
+import { computed, ref, onMounted, onBeforeUnmount, watch, watchEffect } from 'vue'
 import {
   ArrowRight,
   ChevronLeft,
@@ -18,6 +18,7 @@ import { open, showPhoto, navigating } from './navigation.js'
 import { itinerary } from './model.js'
 import { useReading } from './reading.js'
 import Brand from './Brand.vue'
+import SearchButton from './SearchButton.vue'
 
 const props = defineProps({ article: Object })
 const article = props.article
@@ -41,10 +42,26 @@ const isSaved = computed(() => saved.value.includes(id))
 const to = (target) =>
   articleLink(target, plan.value.route?.id || (target === plan.value.next ? article.nextRoute : null))
 const routeUrl = computed(() => link('/routes.html?route=' + list.value.id))
+const grid = ref()
+let railObserver
+function revealCurrent() {
+  for (const list of grid.value.querySelectorAll('.rail .dir-list')) {
+    if (!list.clientHeight) continue
+    const item = list.querySelector('[aria-current]')
+    if (!item) continue
+    const y = item.offsetTop
+    const bottom = y + item.offsetHeight
+    if (y < list.scrollTop || bottom > list.scrollTop + list.clientHeight)
+      list.scrollTop = y - Math.max(0, (list.clientHeight - item.offsetHeight) / 2)
+  }
+}
+watch(active, revealCurrent, { flush: 'post' })
+onBeforeUnmount(() => railObserver?.disconnect())
 onMounted(() => {
   const params = new URLSearchParams(location.search)
   routeId.value = params.get('route') || ''
-  document.querySelector('.rail [aria-current]')?.scrollIntoView({ block: 'nearest' })
+  railObserver = new ResizeObserver(revealCurrent)
+  for (const el of grid.value.querySelectorAll('.rail .dir-list')) railObserver.observe(el)
   const origin = params.get('from')
   if (origin && origin.startsWith('/')) back.value = link('/' + origin.replace(/^[/\\]+/, ''))
 })
@@ -56,23 +73,32 @@ function goBack() {
   if (history.state?.inSite) history.back()
   else router.go(back.value || routeUrl.value)
 }
-function directory(tab) {
-  open('directory', {
-    tab,
-    id,
-    route: list.value,
-    outline: outline.value,
-    active: active.value,
-    jump,
-    restart,
-    copy
-  })
+function directory(tab, trigger) {
+  open(
+    'directory',
+    {
+      tab,
+      id,
+      route: list.value,
+      outline: outline.value,
+      active: active.value,
+      jump,
+      restart,
+      copy
+    },
+    trigger
+  )
 }
 async function inspect(e) {
   const img = e.target.closest('img')
   if (img) {
     if (!img.naturalWidth) {
-      img.src = img.src
+      if (!img.hasAttribute('data-failed') || !img.complete) return
+      // WebKit can reuse a failed image request when assigned the same URL.
+      // Keep the pathname so the offline worker can still serve a saved copy.
+      const retry = new URL(img.src)
+      retry.searchParams.set('retry', String(Date.now()))
+      img.src = retry.href
       notify('正在重新加载图片')
       return
     }
@@ -83,7 +109,7 @@ async function inspect(e) {
     try {
       const { default: terms } = await import('../../.site/data/terms.json')
       const info = terms.find((t) => t.id === term.dataset.term)
-      if (info && term.isConnected) open('term', info)
+      if (info && term.isConnected) open('term', info, term)
     } catch {
       notify('暂时无法查词，请联网重试')
     }
@@ -132,13 +158,34 @@ function complete() {
 }
 </script>
 <template>
-  <header :class="['mast', { 'bar-away': hidden }]">
+  <header :class="['mast', 'reader-mast', { 'bar-away': hidden }]">
     <div class="mast-inner">
       <button class="icon-btn back" title="返回" aria-label="返回" @click="goBack">
         <ChevronLeft :size="27" />
       </button>
       <Brand />
-      <button class="icon-btn aa" title="阅读设置" aria-label="阅读设置" @click="open('settings')">
+      <nav :class="['dock', 'turns', { 'bar-away': hidden }]" aria-label="文章导航">
+        <a
+          v-if="plan.previous"
+          data-turn
+          :href="to(plan.previous)"
+          :title="byId.get(plan.previous).title"
+          ><ChevronLeft :size="19" />上一篇</a
+        >
+        <a v-else :href="routeUrl"><ChevronLeft :size="19" />学习路线</a>
+        <button @click="directory(active ? 1 : 0, $event.currentTarget)"><List :size="21" />目录</button>
+        <a v-if="plan.next" data-turn :href="to(plan.next)" :title="byId.get(plan.next).title"
+          >下一篇<ChevronRight :size="19"
+        /></a>
+        <a v-else :href="routeUrl">回到路线<ChevronRight :size="19" /></a>
+      </nav>
+      <SearchButton />
+      <button
+        class="icon-btn aa"
+        title="阅读设置"
+        aria-label="阅读设置"
+        @click="open('settings', null, $event.currentTarget)"
+      >
         Aa
       </button>
       <button
@@ -155,8 +202,8 @@ function complete() {
       <span :style="{ width: percent + '%' }" />
     </div>
   </header>
-  <div class="reading-grid">
-    <aside class="rail">
+  <div ref="grid" class="reading-grid">
+    <aside class="rail" aria-label="课程列表">
       <a :href="routeUrl">{{ list.title }}</a>
       <div class="dir-list">
         <a
@@ -164,13 +211,13 @@ function complete() {
           :key="item"
           :href="articleLink(item, list.id)"
           :aria-current="id === item ? 'step' : null"
-          >{{ i + 1 }}. {{ byId.get(item).title }}</a
+          ><span class="step-index">{{ i + 1 }}.</span><span>{{ byId.get(item).title }}</span></a
         >
       </div>
     </aside>
     <main tabindex="-1" class="reader" :data-article="id">
       <div class="eyebrow">
-        <button title="打开课程目录" @click="directory(0)">
+        <button title="打开课程目录" @click="directory(0, $event.currentTarget)">
           {{ plan.route?.title || (article.topic ? '拓展阅读' : '全局导读') }}
         </button>
         <template v-if="plan.route"
@@ -224,8 +271,8 @@ function complete() {
         </div>
       </footer>
     </main>
-    <aside class="rail outline">
-      <button @click="directory(1)">本文大纲</button>
+    <aside class="rail outline" aria-label="小节列表">
+      <button @click="directory(1, $event.currentTarget)">本文大纲</button>
       <div class="dir-list">
         <button
           v-for="h in outline"
@@ -239,11 +286,4 @@ function complete() {
       </div>
     </aside>
   </div>
-  <nav :class="['dock', 'turns', { 'bar-away': hidden }]" aria-label="文章导航">
-    <a v-if="plan.previous" data-turn :href="to(plan.previous)"><ChevronLeft :size="19" />上一篇</a>
-    <a v-else :href="routeUrl"><ChevronLeft :size="19" />学习路线</a>
-    <button @click="directory(active ? 1 : 0)"><List :size="21" />目录</button>
-    <a v-if="plan.next" data-turn :href="to(plan.next)">下一篇<ChevronRight :size="19" /></a>
-    <a v-else :href="routeUrl">回到路线<ChevronRight :size="19" /></a>
-  </nav>
 </template>

@@ -152,3 +152,25 @@ html .lookup:has(input:focus-visible) input:focus-visible {
     text-decoration: underline;
   }
 }
+
+@media (min-width: 60rem) {
+  .tool-controls h1 {
+    font-size: 2rem;
+    margin-bottom: 24px;
+  }
+  .tool-controls .heading {
+    min-height: 0;
+    margin-bottom: 24px;
+  }
+  .tool-controls .heading h1 {
+    margin-bottom: 0;
+  }
+  .tool-content .entry:first-child {
+    border-top: 0;
+    padding-top: 4px;
+  }
+  .tool-content .expand {
+    max-width: 22rem;
+    margin: 24px auto;
+  }
+}

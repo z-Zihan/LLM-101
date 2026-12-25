@@ -5,6 +5,7 @@ import graph from '../../../.site/data/graph.json'
 import { articleLink, state } from '../state.js'
 import { namesOf, matchConcepts, neighborhood } from './concepts.js'
 import { useParams } from './params.js'
+import ToolPage from './ToolPage.vue'
 import Lookup from './Lookup.vue'
 
 const [params, change, clear] = useParams({ id: '', q: '', view: 'list' }, (data) => {
@@ -32,19 +33,25 @@ function pick(id) {
 </script>
 
 <template>
-  <div class="tools">
-    <div class="spread heading">
-      <h1>知识地图</h1>
-      <div class="switches" role="group" aria-label="知识地图视图">
-        <button :aria-pressed="!tree" @click="change({ view: 'list' })">
-          <List :size="16" aria-hidden="true" />列表
-        </button>
-        <button :aria-pressed="tree" @click="change({ view: 'tree' })">
-          <Network :size="16" aria-hidden="true" />图形
-        </button>
+  <ToolPage>
+    <template #controls>
+      <div class="spread heading">
+        <h1>知识地图</h1>
+        <div class="switches" role="group" aria-label="知识地图视图">
+          <button :aria-pressed="!tree" @click="change({ view: 'list' })">
+            <List :size="16" aria-hidden="true" />列表
+          </button>
+          <button :aria-pressed="tree" @click="change({ view: 'tree' })">
+            <Network :size="16" aria-hidden="true" />图形
+          </button>
+        </div>
       </div>
-    </div>
-    <Lookup label="搜索概念或别名" :model-value="params.q" @update:model-value="(q) => change({ q })" />
+      <Lookup
+        label="搜索概念或别名"
+        :model-value="params.q"
+        @update:model-value="(q) => change({ q })"
+      />
+    </template>
     <div ref="card" tabindex="-1" class="results">
       <template v-if="params.q.trim()">
         <div v-if="!matches.length" class="notice" role="status">
@@ -98,7 +105,7 @@ function pick(id) {
         </div>
       </div>
     </div>
-  </div>
+  </ToolPage>
 </template>
 
 <style scoped>
@@ -223,6 +230,21 @@ function pick(id) {
   .match:hover,
   .neighbor:hover {
     color: var(--blue);
+  }
+}
+
+@media (min-width: 60rem) {
+  .results {
+    margin: 0;
+  }
+  .focus-concept {
+    padding: 24px 24px 12px;
+  }
+  .switches button {
+    padding: 0 8px;
+  }
+  .tree .nodes {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 </style>

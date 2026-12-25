@@ -69,4 +69,21 @@ small {
   font-size: 13px;
   margin-top: 4px;
 }
+
+@media (min-width: 60rem) {
+  a {
+    font-size: 1.0625rem;
+    padding-inline: 8px;
+  }
+  .latest {
+    border-radius: 12px;
+    background: var(--soft);
+  }
+}
+@media (hover: hover) {
+  a:hover {
+    background: var(--soft);
+    border-radius: 12px;
+  }
+}
 </style>

@@ -353,6 +353,36 @@ test('图片失败后键盘重试可恢复查看器入口', async ({ page }) => 
   await expect(page.locator('.pswp')).toBeVisible()
 })
 
+test.describe('连续断图', () => {
+  // A newly activated worker can answer a retry without hitting page.route.
+  // Keep the worker enabled for the normal touch and keyboard tests above.
+  test.use({ serviceWorkers: 'block' })
+  test('图片连续失败后键盘重试可恢复查看器入口', async ({ page }) => {
+    const attempts = []
+    await page.route('**/token-bpe-embedding.png*', (route) => {
+      attempts.push(route.request().url())
+      return attempts.length < 3 ? route.abort() : route.continue()
+    })
+    await enter(page)
+    const image = page.locator('.prose img').first()
+    const prompt = page.getByText('图片加载失败，点按重试', { exact: true })
+    await image.scrollIntoViewIfNeeded()
+    await expect(prompt).toBeVisible()
+    await expect(image).toHaveAccessibleName(/^重试加载图片/)
+    await image.press('Enter')
+    await expect.poll(() => attempts.length).toBe(2)
+    await expect.poll(() => image.evaluate((img) => img.complete)).toBe(true)
+    await expect(prompt).toBeVisible()
+    await image.press('Enter')
+    await expect(prompt).toBeHidden()
+    expect(new Set(attempts).size).toBe(3)
+    await expect.poll(() => image.evaluate((img) => img.naturalWidth)).toBeGreaterThan(0)
+    await expect(image).toHaveAccessibleName(/^放大图片/)
+    await image.press('Enter')
+    await expect(page.locator('.pswp')).toBeVisible()
+  })
+})
+
 test('配额不足仍可调字号、读文和前进', async ({ page }) => {
   await page.addInitScript(() => {
     Storage.prototype.setItem = () => {

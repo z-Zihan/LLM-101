@@ -6,7 +6,7 @@
 
 ```bash
 npm ci
-npx playwright install chromium webkit
+npx playwright install chromium webkit firefox
 npm run docs:check
 npm test
 npm run docs:dev
@@ -20,11 +20,20 @@ npm run docs:dev
 npm run docs:build
 bash deploy/check.sh
 npm run test:e2e
+npm run test:desktop
 npx playwright test tests/offline.spec.mjs --project=chromium -g "主动保存带图文章"
 npm run docs:preview
 ```
 
 预览地址默认是 `http://127.0.0.1:4173/`。测试会自己启动预览，也可以复用同一端口的本站预览。生产服务器只需要 `.vitepress/dist/` 内的静态文件。不要把仓库根目录、生成输入、私钥或测试结果上传到 Web 目录。
+
+## 桌面和手机适配检查
+
+`test:e2e` 用 Chromium 与 WebKit 验证手机触控、离线与阅读流程。`test:desktop` 用 Chromium、Firefox 与 WebKit 验证键鼠、窄窗口、横屏、平板和桌面，视口宽度从 280 到 3840 CSS 像素。Linux 测试机需安装中文字体，例如 `fonts-noto-cjk`。两组测试会复用同一报告目录，需留存时在下一组开始前复制 `playwright-report/`。
+
+默认字体下，宽度达到 768px 显示顶部站点导航，阅读页从 960px 起显示左侧课程目录，1240px 起增加右侧大纲。放大浏览器默认字体时会推迟切换，保证正文宽度。用 Ctrl+K 或 ⌘K 打开搜索，用上下键选结果、Enter 打开、Esc 逐层关闭。在文中缩放窗口、切到下一课再返回，核对原段落仍可见。
+
+发布前用实际 iPhone Safari 与 Android Chrome 打开 HTTPS 站点。依次检查横竖屏和安全区、软键盘下首条搜索结果、返回手势与图片双指缩放。保存一篇带图课程，添加到主屏幕，退出后断网从图标重新进入，确认可打开课程与配图。模拟视口不能覆盖这些系统行为。
 
 ## 域名和两种路径
 
@@ -36,6 +45,7 @@ export SITE_BASE=/             # 子目录部署时改为 /llm-101/
 npm run docs:build
 bash deploy/check.sh
 npm run test:e2e
+npm run test:desktop
 ```
 
 `SITE_URL` 只写协议和主机名，用于规范链接与分享信息。部署到子目录后，预览入口改为 `http://127.0.0.1:4173/llm-101/`。改路径要重新构建，不能直接挪动旧包。

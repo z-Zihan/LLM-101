@@ -46,7 +46,12 @@ function observe(page) {
 async function open(page, article, query = '') {
   const response = await page.goto(article.path.slice(1) + query)
   expect(response.status(), article.title).toBe(200)
-  await page.locator('#app[data-ready] .reader[data-article="' + article.id + '"]').waitFor()
+  // Wait for the article's own restoration and service worker before the
+  // next full navigation. The layout can mount before either is ready.
+  await page.locator('#app[data-ready] .reader[data-ready][data-article="' + article.id + '"]').waitFor()
+  await page.evaluate(async () => {
+    if (navigator.serviceWorker) await navigator.serviceWorker.ready
+  })
 }
 
 async function checkPage(page, article, size) {
@@ -74,6 +79,13 @@ async function checkPage(page, article, size) {
         '.mast button,.mast .brand,.turns>*,.lesson-end button,.eyebrow button'
       )) {
         const r = el.getBoundingClientRect()
+        if (
+          el.matches('.reader-mast .site-search') &&
+          !matchMedia('(min-width: 768px) and (min-width: 48rem)').matches
+        ) {
+          if (r.width || r.height) issues.push('手机阅读页重复显示搜索')
+          continue
+        }
         if (r.width < 44 || r.height < 44)
           issues.push(el.outerHTML.slice(0, 100) + ' ' + '触控目标 ' + [r.width, r.height])
         if (

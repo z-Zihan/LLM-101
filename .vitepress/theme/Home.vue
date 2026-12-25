@@ -82,9 +82,9 @@ const completed = computed(() => main.ids.filter((id) => state.done.includes(id)
 </template>
 <style scoped>
 .home {
-  max-width: 1080px;
+  max-width: 1200px;
   margin: auto;
-  padding: 0 16px;
+  padding: 0 max(16px, var(--edge-right)) 0 max(16px, var(--edge-left));
 }
 .hero {
   height: clamp(170px, 50vw, 234px);
@@ -217,41 +217,110 @@ h1 span {
   font-size: 14px;
   margin: 32px 0;
 }
-@media (min-width: 740px) {
+@media (min-width: 768px) and (min-width: 48rem) {
   .home {
-    padding: 0 32px;
+    padding: 0 max(32px, var(--edge-right)) 0 max(32px, var(--edge-left));
   }
   .welcome {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: center;
     gap: 32px;
-    margin: 40px 0;
+    margin: clamp(32px, 5vh, 68px) 0;
   }
   .hero {
     margin: 0;
-    height: 268px;
+    height: clamp(228px, 23vw, 296px);
   }
   h1 {
-    font-size: clamp(32px, 4.4vw, 47px);
+    font-size: clamp(32px, 4vw, 52px);
     padding: 12px 0;
   }
   .resume {
     margin: 0;
-    padding: 24px 24px 8px;
+    padding: clamp(20px, 2.2vw, 32px) clamp(20px, 2.2vw, 32px) 8px;
   }
   .collections {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 32px;
   }
   .collections section + section {
     margin: 0;
   }
+  .section-top {
+    min-height: 44px;
+    margin-bottom: 8px;
+  }
+  .resume h2 {
+    font-size: clamp(23px, 2.1vw, 28px);
+  }
+  .source {
+    border-top: 1px solid var(--line);
+    padding-block: 18px;
+    margin: 40px 0 0;
+  }
+  .row-link {
+    text-wrap: pretty;
+    padding-inline: 5px;
+  }
+  .collections section:last-child {
+    grid-column: 1/-1;
+  }
 }
-@media (min-width: 1000px) {
+@media (min-width: 1008px) and (min-width: 63rem) {
   .collections {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(28px, 3vw, 48px);
+  }
+  .collections section:last-child {
+    grid-column: auto;
+  }
+  .welcome {
+    gap: clamp(44px, 5vw, 76px);
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  }
+}
+@media (max-height: 500px) and (min-width: 560px) {
+  .welcome {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 16px;
+    align-items: center;
+    margin: 12px 0;
+  }
+  .hero {
+    height: 158px;
+    margin: 0;
+  }
+  h1 {
+    font-size: clamp(23px, 4vw, 32px);
+    padding: 0;
+  }
+  .resume {
+    margin: 0;
+    padding: 10px 12px 2px;
+  }
+  .resume h2 {
+    font-size: 19px;
+    margin: 4px 0 10px;
+  }
+  .progress-label strong {
+    font-size: 14px;
+  }
+  .primary {
+    min-height: 44px;
+    font-size: 16px;
+    padding: 8px;
+  }
+}
+@media (max-height: 500px) and (max-width: 559px) {
+  .hero {
+    height: 106px;
+  }
+  h1 {
+    font-size: 24px;
+    padding-top: 10px;
   }
 }
 </style>

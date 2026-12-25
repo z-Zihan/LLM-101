@@ -27,17 +27,17 @@ export function courseOrigin() {
 export function registerFlush(callback) {
   flush = callback
 }
-export function flushPosition() {
-  flush?.()
+export function flushPosition(leaving = false) {
+  flush?.(leaving)
 }
 // A menu can open settings, and the chapter list can open search.
 // Keep exactly one temporary history entry for each visible layer.
 const layers = []
-export function open(name, value) {
+export function open(name, value, trigger = document.activeElement) {
   if (closing || sheet.value === name) return
   if (sheet.value) layers.push({ name: sheet.value, value: payload.value })
   else {
-    focus = document.activeElement
+    focus = trigger
     document.documentElement.classList.add('locked')
   }
   history.pushState({ ...history.state, overlay: layers.length + 1 }, '')
@@ -78,7 +78,7 @@ export function close(action) {
 }
 
 export async function showPhoto(img) {
-  open('photo', img)
+  open('photo', img, img)
   try {
     const [{ default: PhotoSwipe }] = await Promise.all([
       import('photoswipe'),
@@ -207,6 +207,7 @@ function setupRoutes() {
       return false
     }
     if (nextHref !== href) return false
+    flushPosition(true)
     historyPosition = undefined
   }
   router.onBeforePageLoad = () => {

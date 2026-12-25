@@ -7,6 +7,7 @@ import bank from '../../../.site/data/questions.json'
 import { state, articleLink, toggleQuestion } from '../state.js'
 import { useParams } from './params.js'
 import { indexQuestions, levels } from './questionIndex.js'
+import ToolPage from './ToolPage.vue'
 import Lookup from './Lookup.vue'
 
 const pageSize = 20
@@ -31,48 +32,54 @@ function shuffle() {
 </script>
 
 <template>
-  <div class="tools">
-    <div class="spread heading">
-      <h1>真实问题库</h1>
-      <button
-        class="text-link"
-        :disabled="matches.length === 0 || (matches.length === 1 && !!params.id)"
-        @click="shuffle"
-      >
-        <Shuffle :size="18" aria-hidden="true" />随机一题
-      </button>
-    </div>
-    <Lookup label="搜索问题或概念" :model-value="params.q" @update:model-value="(q) => filter({ q })" />
-    <div class="filters">
-      <label class="picker">
-        <select
-          aria-label="按难度筛选"
-          :value="params.level"
-          @change="filter({ level: $event.target.value })"
+  <ToolPage>
+    <template #controls>
+      <div class="spread heading">
+        <h1>真实问题库</h1>
+        <button
+          class="text-link"
+          :disabled="matches.length === 0 || (matches.length === 1 && !!params.id)"
+          @click="shuffle"
         >
-          <option value="">全部难度</option>
-          <option v-for="(label, id) of levels" :key="id" :value="id">{{ label }}</option>
-          <option value="interview">进阶与高阶</option>
-        </select>
-      </label>
-      <label class="picker">
-        <select
-          aria-label="按专题筛选"
-          :value="params.topic"
-          @change="filter({ topic: $event.target.value })"
-        >
-          <option value="">全部专题</option>
-          <option v-for="t of topicOptions" :key="t.id" :value="t.id">{{ t.title }}</option>
-        </select>
-      </label>
-    </div>
-    <div class="spread">
-      <button v-if="params.id" class="text-link" @click="change({ id: '' })">
-        返回 {{ matches.length }} 个问题
-      </button>
-      <span v-else class="hint" role="status">共 {{ matches.length }} 个问题</span>
-      <button v-if="filtersActive" class="text-link" @click="clear">清空条件</button>
-    </div>
+          <Shuffle :size="18" aria-hidden="true" />随机一题
+        </button>
+      </div>
+      <Lookup
+        label="搜索问题或概念"
+        :model-value="params.q"
+        @update:model-value="(q) => filter({ q })"
+      />
+      <div class="filters">
+        <label class="picker">
+          <select
+            aria-label="按难度筛选"
+            :value="params.level"
+            @change="filter({ level: $event.target.value })"
+          >
+            <option value="">全部难度</option>
+            <option v-for="(label, id) of levels" :key="id" :value="id">{{ label }}</option>
+            <option value="interview">进阶与高阶</option>
+          </select>
+        </label>
+        <label class="picker">
+          <select
+            aria-label="按专题筛选"
+            :value="params.topic"
+            @change="filter({ topic: $event.target.value })"
+          >
+            <option value="">全部专题</option>
+            <option v-for="t of topicOptions" :key="t.id" :value="t.id">{{ t.title }}</option>
+          </select>
+        </label>
+      </div>
+      <div class="spread">
+        <button v-if="params.id" class="text-link" @click="change({ id: '' })">
+          返回 {{ matches.length }} 个问题
+        </button>
+        <span v-else class="hint" role="status">共 {{ matches.length }} 个问题</span>
+        <button v-if="filtersActive" class="text-link" @click="clear">清空条件</button>
+      </div>
+    </template>
     <div v-if="!visible.length" class="notice" role="status">
       <p>{{ params.id ? '这个问题已更新或移除。' : '没有符合条件的问题，试试其他关键词。' }}</p>
       <button class="secondary" @click="clear">显示全部问题</button>
@@ -110,11 +117,11 @@ function shuffle() {
     <button
       v-if="!params.id && count < matches.length"
       class="secondary expand"
-      @click="change({ count: String(count + pageSize) })"
+      @click="change({ count: String(count + pageSize) }, { preserveScroll: true })"
     >
       显示更多问题
     </button>
-  </div>
+  </ToolPage>
 </template>
 
 <style scoped>
@@ -170,5 +177,45 @@ select {
   line-height: 1.55;
   color: var(--blue);
   font-weight: 600;
+}
+
+@media (min-width: 60rem) {
+  .filters {
+    margin-top: 16px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .filters select {
+    padding-left: 14px;
+  }
+  .tools .question {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto 44px;
+    align-items: center;
+    column-gap: 16px;
+  }
+  .meta {
+    padding-right: 0;
+  }
+  .question h2 {
+    margin: 6px 0 0;
+    grid-column: 1;
+    font-size: 1.125rem;
+  }
+  .question > .text-link,
+  .question > .hint {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+  .question .icon-btn {
+    position: static;
+    grid-column: 3;
+    grid-row: 1 / span 2;
+  }
+}
+@media (max-width: 22rem) {
+  .filters {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 </style>

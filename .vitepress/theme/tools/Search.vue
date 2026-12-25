@@ -1,6 +1,7 @@
 <script setup>
 import { computed, onMounted, ref, shallowRef, watch } from 'vue'
 import { link } from '../state.js'
+import { close } from '../navigation.js'
 import { loadIndex } from './localIndex.js'
 import Lookup from './Lookup.vue'
 import HitText from './HitText.vue'
@@ -43,6 +44,12 @@ function useExample(value) {
 }
 function navigate(event) {
   if (event.isComposing || event.keyCode === 229) return
+  // Some engines consume the first Escape to clear a nonempty search field.
+  if (event.key === 'Escape') {
+    event.preventDefault()
+    close()
+    return
+  }
   const items = [...results.value.querySelectorAll('a')]
   if (!items.length) return
   const i = items.indexOf(event.target)
@@ -159,5 +166,21 @@ function navigate(event) {
   font-size: 17px;
   line-height: 1.5;
   margin: 4px 0;
+}
+@media (max-height: 420px) {
+  .results > .hint {
+    margin: 2px 0 6px;
+  }
+  .entry {
+    padding: 8px 0;
+  }
+  .entry strong {
+    margin: 0;
+  }
+}
+@media (max-height: 320px) {
+  .results a.entry {
+    padding-block: 4px;
+  }
 }
 </style>

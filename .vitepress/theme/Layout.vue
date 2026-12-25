@@ -1,12 +1,13 @@
 <script setup>
 import { computed, onMounted, onUnmounted, ref, defineAsyncComponent } from 'vue'
 import { useData } from 'vitepress'
-import { House, Signpost, MessageSquareMore, Bookmark, Search, Menu } from '@lucide/vue'
+import { House, Signpost, MessageSquareMore, Bookmark, Menu } from '@lucide/vue'
 import { initState, link, byId, notify, message } from './state.js'
 import { sheet, open, retryHref, pageKey, flushPosition, restoreList } from './navigation.js'
 import { startOffline, visitedOffline, applyUpdate, updateReady } from './offline.js'
 import Reader from './Reader.vue'
 import Brand from './Brand.vue'
+import SearchButton from './SearchButton.vue'
 import Home from './Home.vue'
 import Library from './Library.vue'
 import Sheet from './Sheet.vue'
@@ -28,8 +29,25 @@ const nav = [
 ]
 const retry = ref('')
 let clean
+function searchShortcut(event) {
+  if (
+    event.defaultPrevented ||
+    event.isComposing ||
+    event.repeat ||
+    sheet.value ||
+    event.altKey ||
+    event.shiftKey ||
+    !(event.metaKey || event.ctrlKey) ||
+    event.key.toLowerCase() !== 'k' ||
+    event.target.closest?.('input, textarea, select, [contenteditable]')
+  )
+    return
+  event.preventDefault()
+  open('search')
+}
 onMounted(() => {
   clean = initState()
+  window.addEventListener('keydown', searchShortcut)
   document.getElementById('app').dataset.ready = 'true'
   startOffline()
   visitedOffline()
@@ -37,7 +55,10 @@ onMounted(() => {
   if (url?.startsWith(link('/')) && new URL(url, location.href).origin === location.origin)
     retry.value = url
 })
-onUnmounted(() => clean?.())
+onUnmounted(() => {
+  window.removeEventListener('keydown', searchShortcut)
+  clean?.()
+})
 async function update() {
   flushPosition()
   try {
@@ -50,7 +71,7 @@ async function update() {
 <template>
   <Reader v-if="kind === 'reader'" :key="frontmatter.id + pageKey" :article="byId.get(frontmatter.id)" />
   <template v-else>
-    <header class="mast">
+    <header class="mast site-mast">
       <div class="mast-inner">
         <Brand />
         <nav aria-label="主要导航" class="desktop-nav">
@@ -62,10 +83,13 @@ async function update() {
             >{{ name }}</a
           >
         </nav>
-        <button class="icon-btn" title="全站搜索" aria-label="全站搜索" @click="open('search')">
-          <Search />
-        </button>
-        <button class="icon-btn" title="菜单" aria-label="菜单" @click="open('menu')">
+        <SearchButton />
+        <button
+          class="icon-btn"
+          title="菜单"
+          aria-label="菜单"
+          @click="open('menu', null, $event.currentTarget)"
+        >
           <Menu :size="26" />
         </button>
       </div>
@@ -88,7 +112,7 @@ async function update() {
           ></template
         >
         <template v-else
-          ><button class="primary" @click="open('search')">全站搜索</button
+          ><button class="primary" @click="open('search', null, $event.currentTarget)">全站搜索</button
           ><a class="secondary" :href="link('/')">返回首页</a></template
         >
       </div>

@@ -1,5 +1,5 @@
 <script setup>
-import { ref, watch, nextTick } from 'vue'
+import { ref, watch, onMounted, onBeforeUnmount } from 'vue'
 import { Search, Link2, RotateCcw } from '@lucide/vue'
 import { articleLink, state, byId, link } from './state.js'
 import { close, open, payload } from './navigation.js'
@@ -9,14 +9,19 @@ const list = ref()
 watch(tab, (value) => {
   d.tab = value
 })
-watch(
-  tab,
-  async () => {
-    await nextTick()
-    list.value?.querySelector('[aria-current]')?.scrollIntoView({ block: 'center' })
-  },
-  { immediate: true, flush: 'post' }
-)
+function revealCurrent() {
+  const el = list.value
+  const current = el?.querySelector('[aria-current]')
+  if (!current) return
+  el.scrollTop = current.offsetTop - Math.max(0, (el.clientHeight - current.offsetHeight) / 2)
+}
+let observer
+onMounted(() => {
+  observer = new ResizeObserver(revealCurrent)
+  observer.observe(list.value)
+})
+onBeforeUnmount(() => observer?.disconnect())
+watch(tab, revealCurrent, { flush: 'post' })
 </script>
 <template>
   <div class="dir-actions">
@@ -83,8 +88,21 @@ watch(
   font-weight: 600;
 }
 .dir-list {
+  position: relative;
+  height: 48vh;
   height: 48dvh;
+  min-height: 48px;
+  padding-block: 4px;
   overflow: auto;
   overscroll-behavior: contain;
+}
+@media (max-width: 320px), (max-width: 20rem) {
+  .dir-actions .secondary {
+    padding: 0 4px;
+    font-size: 13px;
+  }
+  .dir-actions svg {
+    display: none;
+  }
 }
 </style>
