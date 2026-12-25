@@ -1,0 +1,38 @@
+{
+  "name": "llm-101-reader",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "docs:generate": "node site/content.mjs",
+    "docs:dev": "npm run docs:generate && vitepress dev",
+    "docs:check": "bash scripts/check_all.sh && npm run docs:generate",
+    "docs:build": "npm run docs:generate && vitepress build && node site/pwa.mjs && node site/audit.mjs",
+    "docs:preview": "node site/preview.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "test:e2e": "playwright test",
+    "test:perf": "node tests/perf.mjs",
+    "test:visual": "node tests/visual.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@lucide/vue": "^1.96.0",
+    "@playwright/test": "^1.61.1",
+    "image-size": "^2.4.0",
+    "markdown-it": "^14.4.0",
+    "parse5": "^8.1.1",
+    "photoswipe": "^5.4.4",
+    "prettier": "^3.10.3",
+    "sharp": "^0.35.6",
+    "vitepress": "^1.6.4",
+    "vue": "^3.5.48",
+    "yaml": "^2.9.1"
+  },
+  "overrides": {
+    "vite": "7.3.8",
+    "@vitejs/plugin-vue": "6.0.7",
+    "playwright-core": "1.61.1"
+  }
+}

@@ -61,7 +61,7 @@ def main() -> int:
     known_paths_by_fold = {item.casefold(): item for item in known_paths}
     files = sorted(ROOT.rglob("*.md"))
     for path in files:
-        if any(name in path.parts for name in {".git", ".tmp", ".research"}):
+        if any(name in path.parts for name in {".git", ".tmp", ".research", "node_modules", ".site", ".venv", "test-results", "playwright-report"}):
             continue
         if path.name == "文章模板.md":
             continue

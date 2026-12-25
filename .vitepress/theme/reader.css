@@ -1,0 +1,339 @@
+.reading-grid {
+  overflow-anchor: none;
+  max-width: 1380px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 776px);
+  justify-content: center;
+  padding-inline: max(18px, env(safe-area-inset-left)) max(18px, env(safe-area-inset-right));
+}
+.reader {
+  min-width: 0;
+  padding-top: 16px;
+}
+.back {
+  margin-left: -8px;
+}
+.aa {
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.6px;
+}
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+.eyebrow button,
+.return-link {
+  color: var(--blue);
+  font-weight: 600;
+  text-align: left;
+}
+.return-link {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+.prose {
+  font-size: var(--reading-size);
+  line-height: var(--leading);
+  overflow-wrap: anywhere;
+  letter-spacing: 0.002em;
+}
+.prose :is(h1, h2, h3, h4) {
+  line-height: 1.38;
+  letter-spacing: -0.015em;
+  position: relative;
+  font-weight: 700;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.prose h1 {
+  font-size: 1.65em;
+  margin: 6px 0 0.9em;
+  line-height: 1.32;
+}
+.prose h2 {
+  font-size: 1.29em;
+  margin: 1.68em 0 0.72em;
+}
+.prose h3 {
+  font-size: 1.12em;
+  margin: 1.45em 0 0.65em;
+}
+.prose :is(p, ol, ul, blockquote, pre, figure, details, table) {
+  margin: 0 0 1.08em;
+}
+.prose :is(ul, ol) {
+  padding-left: 1.42em;
+  list-style: disc;
+}
+.prose ol {
+  list-style: decimal;
+}
+.prose li + li {
+  margin-top: 0.52em;
+}
+.prose li > p {
+  margin: 0;
+}
+.prose li::marker {
+  color: var(--muted);
+}
+.prose strong {
+  font-weight: 650;
+}
+.prose a,
+.term-hint {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  text-decoration-color: color-mix(in srgb, currentColor 56%, transparent);
+}
+.term-hint {
+  font: inherit;
+  min-height: 0;
+  display: inline;
+  color: var(--blue);
+  text-decoration-style: dashed;
+  user-select: text;
+}
+.term-hint:disabled {
+  opacity: 1;
+  color: inherit;
+  text-decoration: none;
+}
+.prose .header-anchor {
+  display: none;
+}
+.prose img {
+  width: 100%;
+  height: auto;
+  cursor: zoom-in;
+  border-radius: 10px;
+  background: white;
+}
+.prose img[data-failed] {
+  min-height: 100px;
+  outline: 1px solid var(--line);
+  color: #151b2b;
+  cursor: pointer;
+}
+.prose blockquote {
+  margin-inline: 0;
+  color: var(--ink);
+  padding: 0.6em 1em;
+  border-left: 3px solid var(--blue);
+  background: var(--soft);
+  border-radius: 0 10px 10px 0;
+}
+.prose blockquote p:last-child {
+  margin: 0;
+}
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 2em 0;
+}
+.prose :not(pre) > code {
+  background: var(--surface);
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 0.89em;
+  padding: 0.14em 0.28em;
+  border-radius: 4px;
+  white-space: break-spaces;
+}
+.prose div[class*='language-'] {
+  position: relative;
+  border-radius: 12px;
+  background: var(--surface);
+}
+.prose pre {
+  padding: 44px 16px 16px;
+  overflow: auto;
+  line-height: 1.65;
+  font-size: 0.88em;
+  white-space: pre;
+  tab-size: 4;
+}
+.prose pre code {
+  font: inherit;
+  font-family: ui-monospace, Menlo, monospace;
+}
+.prose .lang,
+.prose button.copy {
+  position: absolute;
+  top: 0;
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  font-size: 14px;
+}
+.prose .lang {
+  left: 16px;
+  color: var(--muted);
+}
+.prose button.copy {
+  right: 4px;
+  color: var(--blue);
+  min-width: 52px;
+}
+.prose button.copy:after {
+  content: '复制';
+}
+.prose summary {
+  line-height: 2.6;
+  cursor: pointer;
+}
+.table-scroll {
+  overflow: auto;
+  max-width: 100%;
+  margin-bottom: 1.4em;
+}
+.table-tip {
+  color: var(--muted);
+  display: block;
+  margin-bottom: 6px;
+}
+.table-scroll table {
+  font-size: 0.9em;
+  margin: 0;
+  line-height: 1.6;
+}
+.table-scroll :is(th, td) {
+  min-width: 8em;
+  text-align: left;
+  vertical-align: top;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+}
+.table-scroll th {
+  background: var(--surface);
+}
+.lesson-end {
+  margin: 36px 0;
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+.lesson-end p {
+  color: var(--muted);
+  margin: 14px 0;
+  font-size: 15px;
+}
+.end-tools,
+.end-tools button {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.end-tools {
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.end-tools button,
+.lesson-end .undo {
+  font-size: 14px;
+  color: var(--blue);
+}
+.lesson-end .undo {
+  display: block;
+  margin: 10px auto;
+}
+.turns > * {
+  min-height: 56px;
+  gap: 8px;
+  font-size: 16px;
+  max-width: 260px;
+}
+.turns button {
+  position: relative;
+}
+.turns button:before,
+.turns button:after {
+  content: '';
+  position: absolute;
+  height: 22px;
+  width: 1px;
+  background: var(--line);
+}
+.turns button:before {
+  left: 0;
+}
+.turns button:after {
+  right: 0;
+}
+.turns a:last-child {
+  color: var(--blue);
+}
+.rail {
+  display: none;
+}
+.dir-list :is(button, a) {
+  display: block;
+  text-align: left;
+  width: 100%;
+  min-height: 44px;
+  padding: 12px 8px;
+}
+.dir-list .sub {
+  padding-left: 22px;
+  font-size: 0.95em;
+}
+.dir-list [aria-current] {
+  background: var(--soft);
+  border-radius: 9px;
+  font-weight: 600;
+}
+@media (min-width: 1040px) {
+  .reading-grid {
+    grid-template-columns: minmax(200px, 240px) minmax(0, 776px);
+    gap: 40px;
+    padding-inline: 32px;
+  }
+  .reader {
+    padding-top: 28px;
+  }
+  .rail {
+    display: block;
+    position: sticky;
+    top: 84px;
+    align-self: start;
+    max-height: calc(100dvh - 160px);
+    overflow: auto;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--muted);
+    padding: 6px;
+  }
+  .rail > a,
+  .rail > button {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 16px;
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .rail.outline {
+    display: none;
+  }
+}
+@media (min-width: 1240px) {
+  .reading-grid {
+    grid-template-columns: minmax(196px, 1fr) minmax(0, 752px) minmax(196px, 1fr);
+    gap: 32px;
+  }
+  .rail.outline {
+    display: block;
+  }
+}
+@media (max-height: 500px) {
+  .turns > * {
+    min-height: 44px;
+  }
+}

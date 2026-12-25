@@ -3,3 +3,15 @@
 
 # Local research provenance; never publish reader/question identities
 .research/
+
+# Generated site, browser tests and local environments
+node_modules/
+.site/
+.vitepress/cache/
+.vitepress/dist/
+.vitepress/.temp/
+test-results/
+playwright-report/
+__pycache__/
+.venv/
+.DS_Store

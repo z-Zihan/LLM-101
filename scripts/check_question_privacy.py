@@ -9,7 +9,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SKIP_DIRS = {".git", ".tmp", ".research"}
+SKIP_DIRS = {".git", ".tmp", ".research", "node_modules", ".site", ".venv", "test-results", "playwright-report"}
 PUBLIC_SUFFIXES = {".md", ".yml", ".yaml"}
 
 FORBIDDEN_FIELDS = re.compile(

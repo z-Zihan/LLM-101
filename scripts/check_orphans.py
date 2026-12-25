@@ -8,7 +8,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-EXCLUDED_PARTS = {".git", ".tmp", ".research"}
+EXCLUDED_PARTS = {".git", ".tmp", ".research", "node_modules", ".site", ".venv", "test-results", "playwright-report"}
 CONTENT_DIRS = ("docs", "history")
 REFERRER_SUFFIXES = (".md", ".yml")
 

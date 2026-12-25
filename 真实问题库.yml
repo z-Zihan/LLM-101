@@ -2379,8 +2379,6 @@ questions:
     status: answered
     answer_path: "docs/03-模型原理与训练/19-GPU显存和推理瓶颈.md"
     cluster: hierarchical-sparse-attention
-    answer_path: "docs/03-模型原理与训练/19-GPU显存和推理瓶颈.md"
-    cluster: hierarchical-sparse-attention
 
   - id: q-grpo-rlvr-001
     question: "深度求索训练报告里的 GRPO 到底是什么？它和 PPO 相比省掉了什么，为什么开源训练都爱用它？"

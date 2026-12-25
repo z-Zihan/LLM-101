@@ -1,0 +1,82 @@
+name: 学习网站
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  SITE_BASE: ${{ vars.SITE_BASE || '/' }}
+  SITE_URL: ${{ vars.SITE_URL }}
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci
+      - run: npm run docs:check
+      - run: git diff --exit-code -- 知识网络.md 真实问题矩阵.md
+      - run: npm test
+      - run: npm run docs:build
+      - run: bash deploy/check.sh
+      - run: npx playwright install --with-deps chromium webkit
+      - run: npm run test:e2e
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-debug
+          path: |
+            test-results/
+            playwright-report/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: .vitepress/dist/
+          if-no-files-found: error
+      - if: github.event_name == 'pull_request' || github.ref_name != github.event.repository.default_branch || vars.DEPLOY_ENABLED != 'true'
+        run: echo '本次只验证构建，已跳过发布（非默认分支、拉取请求或未启用生产配置）。' >> "$GITHUB_STEP_SUMMARY"
+
+  deploy:
+    needs: verify
+    if: github.event_name != 'pull_request' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch) && vars.DEPLOY_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    environment: production
+    timeout-minutes: 10
+    concurrency:
+      group: llm-101-production
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: .vitepress/dist/
+      - name: 检查生产凭据并发布
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          if [[ -z "$SITE_URL" || -z "$DEPLOY_HOST" || -z "$DEPLOY_USER" || -z "$DEPLOY_KEY" || -z "$DEPLOY_KNOWN_HOSTS" ]]; then
+            echo "缺少 SITE_URL 或 production 凭据，已跳过发布。" | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          bash deploy/publish.sh
