@@ -172,6 +172,7 @@ export function useReading(article, routeId, temporary) {
       img.style.aspectRatio = img.getAttribute('width') + ' / ' + img.getAttribute('height')
       img.setAttribute('aria-label', '放大图片 ' + img.alt)
       const alt = img.alt
+      let retry
       const reserve = () => {
         img.style.height =
           (img.getBoundingClientRect().width * Number(img.getAttribute('height'))) /
@@ -181,15 +182,26 @@ export function useReading(article, routeId, temporary) {
       const error = () => {
         img.dataset.failed = ''
         reserve()
+        if (!retry) {
+          retry = document.createElement('span')
+          retry.className = 'image-retry'
+          retry.setAttribute('aria-hidden', 'true')
+          retry.textContent = '图片加载失败，点按重试'
+          img.after(retry)
+        }
         img.alt = '图片加载失败，点按重试 · ' + alt
+        img.removeAttribute('aria-haspopup')
         img.setAttribute('aria-label', '重试加载图片 ' + alt)
       }
       if (img.complete && !img.naturalWidth) error()
       on(img, 'error', error)
       on(img, 'load', () => {
         delete img.dataset.failed
+        retry?.remove()
+        retry = null
         img.style.removeProperty('height')
         img.alt = alt
+        img.setAttribute('aria-haspopup', 'dialog')
         img.setAttribute('aria-label', '放大图片 ' + alt)
       })
       on(window, 'resize', () => {

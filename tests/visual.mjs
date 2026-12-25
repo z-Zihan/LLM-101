@@ -97,7 +97,14 @@ try {
   await shot('photo')
   await button('关闭图片').click()
   await page.locator('.pswp').waitFor({ state: 'detached' })
+  // Capture the continuous-reading state. A single jump to the bottom
+  // may leave the toolbar visible when the viewer restores focus.
+  await page.locator('html:not(.locked)').waitFor()
+  await settle()
+  await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight - innerHeight - 240))
+  await settle()
   await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight))
+  await page.locator('.turns.bar-away').waitFor({ state: 'attached' })
   await shot('end')
   await goto(token + '?start=1')
   await button('阅读设置').tap()

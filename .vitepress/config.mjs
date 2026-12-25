@@ -58,7 +58,7 @@ export default defineConfig({
   router: { prefetchLinks: false },
   vite: {
     plugins: [watchSources()],
-    optimizeDeps: { include: ['lucide-vue-next', 'photoswipe'] },
+    optimizeDeps: { include: ['@lucide/vue', 'photoswipe'] },
     // The source watcher emits exactly one reload after generation is complete.
     server: { watch: { ignored: ['**/.site/**/*.md', '**/.site/data/*.json'] } }
   },

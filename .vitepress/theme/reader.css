@@ -111,7 +111,12 @@
 .prose .header-anchor {
   display: none;
 }
+.prose .diagram {
+  display: block;
+  position: relative;
+}
 .prose img {
+  display: block;
   width: 100%;
   height: auto;
   cursor: zoom-in;
@@ -119,10 +124,19 @@
   background: white;
 }
 .prose img[data-failed] {
-  min-height: 100px;
-  outline: 1px solid var(--line);
-  color: #151b2b;
   cursor: pointer;
+}
+.prose .image-retry {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: var(--soft);
+  color: var(--blue);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 0.9em;
+  pointer-events: none;
 }
 .prose blockquote {
   margin-inline: 0;

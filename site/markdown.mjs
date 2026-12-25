@@ -248,6 +248,9 @@ export function installReader(md, index, images, catalog = { articles: [] }) {
       }
     }
   })
+  // WebKit can show only a broken-image icon even when alt is set.
+  const image = md.renderer.rules.image
+  md.renderer.rules.image = (...args) => '<span class="diagram">' + image(...args) + '</span>'
   md.renderer.rules.table_open = (tokens, i) =>
     '<small class="table-tip">左右滑动查看表格</small><div class="table-scroll" role="region" aria-label="左右滑动查看表格" tabindex="0" data-pos="' +
     tokens[i].attrGet('data-pos') +
