@@ -134,7 +134,7 @@
 bash scripts/check_all.sh
 ```
 
-[学习网站的本地运行、测试与部署](./deploy/README.md)
+[交给服务器 Agent 部署](./deploy/SERVER.md) · [本地运行、测试与自动发布](./deploy/README.md)
 
 项目范围与编辑规则放在二级入口：[内容地图](./内容地图.md) · [文章模板](./文章模板.md) · [排版规范](./排版规范.md) · [术语表](./术语表.md)。
 
