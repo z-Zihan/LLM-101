@@ -114,6 +114,7 @@ WikiTrace 的研究挑出无记忆时三次都成功、有记忆后却失败的�
 **原记录还对，但读法遗漏了信息。** 如果提炼条目说“优惠八折”，原文却附有“仅限 A 券”，先查原文和当前券种。DGMA 用结构化事实、局部对话和整段会话等不同方式读取同一份记录，根据结果决定是否进一步复核。在该研究的完整规模实验中，几种未经标注反馈的直接编辑方法反而让得分下降了 3.5 至 3.9 分。新条目可能挤掉原本有用的证据。
 
 两种读法一致也可能都错。要更改有后果的业务数据，仍要回到有权限的权威来源核实。
+即使用记忆的伤害也可以逐运行兜底。Memory in the Last Place（arXiv:2612.41406）的「末位记忆」规则：先不带记忆正常求解，全部尝试失败后才把一条记录放进干净上下文做最后一次尝试，通过了才保留；所有这类尝试共享一个预付损失账户，预算覆盖成本与最坏伤害。离线评估里每个失败问题净多解 0.461 个，注入错误补丁后逐运行净损失被预算压在界内——且**只描述故障、不含修法的记录没有显著收益**。加上 DGMA 的读法分层，记忆安全的两条免标注路线正好互补：读法分歧告诉你「何时要多看一眼」，损失账户保证「多看一眼的代价有上界」。
 
 ## 记忆系统的设计能自动搜索吗
 
@@ -147,6 +148,7 @@ WikiTrace 的研究挑出无记忆时三次都成功、有记忆后却失败的�
 - [ChatGPT Memory FAQ](https://help.openai.com/en/articles/8590148-memory-in-chatgpt-faq)、[Claude Code 记忆文档](https://code.claude.com/docs/en/memory) 和 [LangChain 长期记忆](https://docs.langchain.com/oss/python/langchain/long-term-memory) 说明产品控制、项目笔记与应用存储。具体选项按账户和版本而异。
 - [Mem0](https://arxiv.org/abs/2504.19413) 图 2 和第 4.3 节、[Generative Agents](https://arxiv.org/abs/2304.03442) 第 4.1 至 4.2 节、[MemT-1.0](https://arxiv.org/abs/2610.26825) 图 3 与原生记忆状态章节，分别讨论写入、排序和内部状态。
 - [WikiTrace](https://arxiv.org/abs/2611.14320) 第 3.2 节、[MemoryDojo](https://arxiv.org/abs/2611.09721) 表 1、[FGSE](https://arxiv.org/abs/2611.14326) 的三类测试，分别对应经验溯源、跨会话影响与写入前验证。
-- [When Knowledge Goes Stale](https://arxiv.org/abs/2612.11614) 的 WebArena-Drift 实验、[A Second Opinion for Memory](https://arxiv.org/abs/2612.21999) 的读取与编辑实验、[MAPE](https://arxiv.org/abs/2611.17068) 表 3 与查询路由附录。
+- [When Knowledge Goes Stale](https://arxiv.org/abs/2612.11614)
+- [Memory in the Last Place](https://arxiv.org/abs/2612.41406)——末位记忆与预付损失账户的逐运行兜底实验（2026-12-24，最后核验 2026-12-27） 的 WebArena-Drift 实验、[A Second Opinion for Memory](https://arxiv.org/abs/2612.21999) 的读取与编辑实验、[MAPE](https://arxiv.org/abs/2611.17068) 表 3 与查询路由附录。
 
 资料核对日期为 2026 年 12 月 26 日。以上研究数字按论文转述，未独立复现实验。
