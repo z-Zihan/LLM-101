@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="408" height="536" viewBox="0 0 408 536" role="img" aria-labelledby="title description">
+  <title id="title">一句话怎样变成一排向量</title>
+  <desc id="description">切分、编号和数值均为示意，词表共 50,000 项。</desc>
+  <rect width="408" height="536" fill="#f3f6fb" rx="14"/>
+  <g font-family="system-ui, sans-serif">
+  <text x="18" y="30" font-size="20" fill="#142d4b" font-weight="700">一句话怎样变成一排向量</text>
+  <text x="18" y="56" font-size="15" fill="#415574">切分、编号和数值均为示意，词表共 50,000 项。</text>
+  <rect x="12" y="73" width="384" height="90" fill="white" rx="10"/>
+  <text x="25" y="98" font-size="17" fill="#21549a" font-weight="700">1   切分文本</text>
+  <text x="25" y="125" font-size="16" fill="#3b4e68">中国的首都是北京。</text>
+  <text x="25" y="149" font-size="17" fill="#142d4b" font-weight="700">中国  /  的  /  首都  /  是  /  北京  /  。</text>
+  <rect x="12" y="172" width="384" height="90" fill="white" rx="10"/>
+  <text x="25" y="197" font-size="17" fill="#21549a" font-weight="700">2   按同一套词表查编号</text>
+  <text x="25" y="224" font-size="16" fill="#3b4e68">从 0 开始，最大编号为 49,999。</text>
+  <text x="25" y="248" font-size="17" fill="#142d4b" font-weight="700">789  /  12  /  630  /  26  /  420  /  9</text>
+  <rect x="12" y="271" width="384" height="90" fill="white" rx="10"/>
+  <text x="25" y="296" font-size="17" fill="#21549a" font-weight="700">3   以“北京”为例查表</text>
+  <text x="25" y="323" font-size="16" fill="#3b4e68">在模型的嵌入表里找到索引 420。</text>
+  <text x="25" y="347" font-size="17" fill="#142d4b" font-weight="700">420  →  [0.18, −0.42, 0.91, …]</text>
+  <rect x="12" y="370" width="384" height="90" fill="white" rx="10"/>
+  <text x="25" y="395" font-size="17" fill="#086652" font-weight="700">4   每个位置各取一行</text>
+  <text x="25" y="422" font-size="16" fill="#3b4e68">假设一行有 4,096 个数。</text>
+  <text x="25" y="446" font-size="17" fill="#142d4b" font-weight="700">6 个位置 × 每行 4,096 个数</text>
+  <text x="18" y="495" font-size="15" fill="#274569">把“北京”的编号改成 421，会查到另一行。</text>
+  <text x="18" y="519" font-size="15" fill="#274569">两行的编号相邻，含义未必接近。</text>
+  </g>
+</svg>

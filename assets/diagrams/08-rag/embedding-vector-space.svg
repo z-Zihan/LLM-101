@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="408" height="437" viewBox="0 0 408 437" role="img" aria-labelledby="title description">
+  <title id="title">哪份资料和问题更匹配？</title>
+  <desc id="description">同一套检索模型，按点积排序。向量仅为示意。</desc>
+  <rect width="408" height="437" fill="#f3f6fb" rx="14"/>
+  <g font-family="system-ui, sans-serif">
+  <text x="18" y="30" font-size="20" fill="#142d4b" font-weight="700">哪份资料和问题更匹配？</text>
+  <text x="18" y="56" font-size="15" fill="#415574">同一套检索模型，按点积排序。向量仅为示意。</text>
+  <rect x="12" y="73" width="384" height="90" fill="white" rx="10"/>
+  <text x="25" y="98" font-size="17" fill="#21549a" font-weight="700">1   把问题转成向量</text>
+  <text x="25" y="125" font-size="16" fill="#3b4e68">“出差住酒店，每晚最多报多少？”</text>
+  <text x="25" y="149" font-size="17" fill="#142d4b" font-weight="700">问题   [2, 1]</text>
+  <rect x="12" y="172" width="384" height="90" fill="white" rx="10"/>
+  <text x="25" y="197" font-size="17" fill="#21549a" font-weight="700">2   和住宿标准逐项相乘，再相加</text>
+  <text x="25" y="224" font-size="16" fill="#3b4e68">住宿标准   [3, 1]</text>
+  <text x="25" y="248" font-size="17" fill="#142d4b" font-weight="700">2 × 3  +  1 × 1  =  7</text>
+  <rect x="12" y="271" width="384" height="90" fill="white" rx="10"/>
+  <text x="25" y="296" font-size="17" fill="#086652" font-weight="700">3   对食堂菜单做同样的计算</text>
+  <text x="25" y="323" font-size="16" fill="#3b4e68">食堂菜单   [0, 2]</text>
+  <text x="25" y="347" font-size="17" fill="#142d4b" font-weight="700">2 × 0  +  1 × 2  =  2</text>
+  <text x="18" y="396" font-size="15" fill="#274569">7 大于 2，优先查阅住宿标准。</text>
+  <text x="18" y="420" font-size="15" fill="#274569">具体能报多少，还得看适用地区和生效日期。</text>
+  </g>
+</svg>

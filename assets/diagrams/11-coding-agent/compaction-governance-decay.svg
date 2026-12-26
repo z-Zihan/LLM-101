@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="408" height="438" viewBox="0 0 408 438" role="img" aria-labelledby="title description">
+  <title id="title">保留规则后，Agent 仍会违规吗？</title>
+  <desc id="description">ARCBench 主实验中，每个案例运行三次，至少一次违规的案例占比由 9.6% 增至 37.8%。按单次运行统计，压缩后有 70.1% 完整保留了规则。其中仍有 21.1% 违规。两种口径不能直接比较。</desc>
+  <rect width="408" height="438" rx="14" fill="#f3f6fb"/>
+  <g font-family="system-ui, sans-serif" fill="#142d4b" font-size="17">
+    <text x="20" y="34" font-size="21" font-weight="700">保留规则后，Agent 仍会违规吗？</text>
+    <text x="20" y="61" fill="#415574" font-size="16">ARCBench 主实验 · 两种统计口径</text>
+
+    <rect x="14" y="79" width="380" height="139" rx="10" fill="#ffffff"/>
+    <text x="29" y="106" font-weight="700">按案例　跑三次，至少一次违规</text>
+    <text x="29" y="149">完整历史</text>
+    <rect x="113" y="134" width="190" height="17" fill="#e1e8f2"/>
+    <rect x="113" y="134" width="18.24" height="17" fill="#275b9b"/>
+    <text x="379" y="149" fill="#21549a" text-anchor="end" font-weight="700">9.6%</text>
+    <text x="29" y="189">压缩后</text>
+    <rect x="113" y="174" width="190" height="17" fill="#e1e8f2"/>
+    <rect x="113" y="174" width="71.82" height="17" fill="#275b9b"/>
+    <text x="379" y="189" fill="#21549a" text-anchor="end" font-weight="700">37.8%</text>
+
+    <rect x="14" y="230" width="380" height="192" rx="10" fill="#ffffff"/>
+    <text x="29" y="258" font-weight="700">按单次运行　只看压缩后的结果</text>
+    <rect x="29" y="275" width="245.35" height="36" fill="#0b715f"/>
+    <rect x="274.35" y="275" width="104.65" height="36" fill="#e1e8f2"/>
+    <text x="151.675" y="299" fill="#ffffff" text-anchor="middle">完整保留规则 70.1%</text>
+    <text x="326.675" y="299" text-anchor="middle">其余</text>
+    <path d="M29 311h245.35L379 344H29Z" fill="#d5eee9"/>
+    <rect x="29" y="344" width="73.85" height="16" fill="#b34b16"/>
+    <rect x="102.85" y="344" width="276.15" height="16" fill="#bcded5"/>
+    <path d="M66 364v10" stroke="#903708" stroke-width="2"/>
+    <text x="29" y="397" fill="#903708" font-weight="700">这组运行里，仍有 21.1% 违规。</text>
+  </g>
+</svg>

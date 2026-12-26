@@ -1,5 +1,5 @@
 version: 4
-updated: "2026-11-18"
+updated: "2026-12-26"
 
 questions:
 
@@ -10,6 +10,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/05-幻觉与模型局限/04-怎么验证AI的回答.md"
+    answer_section: "引用支持了答案，能证明模型用了这段资料吗？"
     cluster: parametric-provenance
 
   - id: q-pprov-002
@@ -19,6 +20,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/05-幻觉与模型局限/04-怎么验证AI的回答.md"
+    answer_section: "引用支持了答案，能证明模型用了这段资料吗？"
     cluster: parametric-provenance
 
   - id: q-pprov-003
@@ -28,6 +30,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/05-幻觉与模型局限/04-怎么验证AI的回答.md"
+    answer_section: "引用支持了答案，能证明模型用了这段资料吗？"
     cluster: parametric-provenance
 
   - id: q-divr-001
@@ -37,6 +40,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/03-模型原理与训练/15-一个Token一个Token地生成是唯一的办法吗.md"
+    answer_section: "为什么找准错格，模型仍填回原来的数字"
     cluster: diffusion-regeneration
 
   - id: q-divr-002
@@ -46,6 +50,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/03-模型原理与训练/15-一个Token一个Token地生成是唯一的办法吗.md"
+    answer_section: "为什么找准错格，模型仍填回原来的数字"
     cluster: diffusion-regeneration
 
   - id: q-divr-003
@@ -55,6 +60,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/03-模型原理与训练/15-一个Token一个Token地生成是唯一的办法吗.md"
+    answer_section: "DiVR 从哪里学会何时重试"
     cluster: diffusion-regeneration
 
   - id: q-memrel-001
@@ -64,6 +70,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/12-Memory/02-Agent的长期记忆是怎样实现的.md"
+    answer_section: "经验记忆怎样让 Agent 越改越错"
     cluster: memory-reliability
 
   - id: q-memrel-002
@@ -73,6 +80,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/12-Memory/02-Agent的长期记忆是怎样实现的.md"
+    answer_section: "一条教训有证据链接就可信吗"
     cluster: memory-reliability
 
   - id: q-memrel-003
@@ -82,6 +90,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/12-Memory/02-Agent的长期记忆是怎样实现的.md"
+    answer_section: "恶意指令会随记忆回来吗"
     cluster: memory-reliability
 
   - id: q-memrel-004
@@ -91,6 +100,7 @@ questions:
     priority: medium
     status: answered
     answer_path: "docs/12-Memory/02-Agent的长期记忆是怎样实现的.md"
+    answer_section: "自己总结的经验何时才能写入"
     cluster: memory-reliability
 
   - id: q-compliance-001
@@ -100,6 +110,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/11-Coding-Agent/13-上下文压缩Compaction是什么.md"
+    answer_section: "规则还在，为什么还是违反了"
     cluster: compaction-behavior-failure
 
   - id: q-compliance-002
@@ -109,6 +120,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/11-Coding-Agent/13-上下文压缩Compaction是什么.md"
+    answer_section: "交接摘要会凭空写出权限吗"
     cluster: compaction-behavior-failure
 
   - id: q-compliance-003
@@ -118,6 +130,7 @@ questions:
     priority: medium
     status: answered
     answer_path: "docs/11-Coding-Agent/13-上下文压缩Compaction是什么.md"
+    answer_section: "压成记忆向量，为什么也会改变行为"
     cluster: compaction-behavior-failure
 
   - id: q-governance-decay-001
@@ -127,6 +140,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/11-Coding-Agent/13-上下文压缩Compaction是什么.md"
+    answer_section: "治理衰减怎样发生"
     cluster: governance-decay
 
   - id: q-governance-decay-002
@@ -136,6 +150,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/11-Coding-Agent/13-上下文压缩Compaction是什么.md"
+    answer_section: "怎样让规则经得起反复压缩"
     cluster: governance-decay
 
   - id: q-compaction-loss-001
@@ -145,6 +160,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/11-Coding-Agent/13-上下文压缩Compaction是什么.md"
+    answer_section: "为什么约束和决策容易从摘要里消失"
     cluster: compaction-information-loss
 
   - id: q-compaction-window-001
@@ -154,6 +170,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/11-Coding-Agent/13-上下文压缩Compaction是什么.md"
+    answer_section: "窗口越来越大，压缩会消失吗"
     cluster: compaction-vs-long-context
 
   - id: q-token-units-001
@@ -163,6 +180,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/02-聊天Token与上下文/04-Token到底是什么.md"
+    answer_section: "K、M、B、T 到底怎样换算"
     cluster: token-units
 
   - id: q-parameter-data-001
@@ -172,6 +190,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/03-模型原理与训练/07-参数量和训练数据有什么区别.md"
+    answer_section: "一边是被调整的模型，一边是产生调整信号的材料"
     cluster: parameter-vs-training-data
 
   - id: q-parameter-capacity-001
@@ -181,6 +200,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/03-模型原理与训练/06-参数到底是什么.md"
+    answer_section: "参数量能决定什么，又不能决定什么"
     cluster: parameter-capacity
 
   - id: q-context-window-001
@@ -190,6 +210,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/02-聊天Token与上下文/07-上下文和上下文窗口是什么.md"
+    answer_section: "Context Window 是容量边界，不是里面的内容"
     cluster: context-window
 
   - id: q-model-origin-001
@@ -199,6 +220,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/03-模型原理与训练/01-一个大模型到底是怎么诞生的.md"
+    answer_section: "第一次训练前，程序怎样创建模型"
     cluster: model-origin
 
   - id: q-architecture-code-001
@@ -208,6 +230,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/03-模型原理与训练/02-模型架构是什么.md"
+    answer_section: "架构最后确实要变成代码，但代码不等于架构"
     cluster: architecture-design
 
   - id: q-parameter-form-001
@@ -217,6 +240,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/03-模型原理与训练/09-safetensors和GGUF是什么.md"
+    answer_section: "同一份参数怎样放进两种文件"
     cluster: parameter-form
 
   - id: q-intelligence-origin-001
@@ -226,6 +250,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/03-模型原理与训练/06-参数到底是什么.md"
+    answer_section: "为什么一大堆数字会表现出能力"
     cluster: capability-origin
 
   - id: q-more-is-better-001
@@ -235,6 +260,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/03-模型原理与训练/06-参数到底是什么.md"
+    answer_section: "参数量能决定什么，又不能决定什么"
     cluster: scale-tradeoffs
 
   - id: q-hallucination-001
@@ -253,6 +279,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/05-幻觉与模型局限/02-为什么LLM不是数据库.md"
+    answer_section: "查订单能看出最直接的区别"
     cluster: llm-vs-database
 
   - id: q-token-generation-001
@@ -262,6 +289,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/03-模型原理与训练/14-为什么ChatGPT的字是一个一个蹦出来的.md"
+    answer_section: "把“中国的首都是”完整走一遍"
     cluster: token-generation
 
   - id: q-undertraining-001
@@ -271,6 +299,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/03-模型原理与训练/07-参数量和训练数据有什么区别.md"
+    answer_section: "什么叫一个模型“没有喂饱”"
     cluster: compute-optimal-training
 
   - id: q-training-loop-001
@@ -280,6 +309,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/03-模型原理与训练/18-训练和推理有什么区别.md"
+    answer_section: "一步训练里参数怎样改变"
     cluster: training-loop
 
   - id: q-loss-judgement-001
@@ -289,6 +319,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/03-模型原理与训练/12-没人给大模型批作业它怎么知道预测错了.md"
+    answer_section: "回到开头，8% 怎样推动一次更新"
     cluster: training-objective
 
   - id: q-next-token-capability-001
@@ -298,6 +329,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/03-模型原理与训练/10-为什么预测下一个Token能学到能力.md"
+    answer_section: "窄目标为什么会逼出广泛规律"
     cluster: training-objective
 
   - id: q-reasoning-consistency-001
@@ -307,6 +339,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/04-模型能力/03-推理能力是什么.md"
+    answer_section: "为什么多步越长越容易失去一致性"
     cluster: reasoning-consistency
 
   - id: q-compute-memory-001
@@ -316,6 +349,7 @@ questions:
     priority: medium
     status: answered
     answer_path: "docs/03-模型原理与训练/18-训练和推理有什么区别.md"
+    answer_section: "为什么训练吃掉更多显存与计算"
     cluster: compute-and-memory
 
   - id: q-reproducibility-001
@@ -325,6 +359,7 @@ questions:
     priority: medium
     status: answered
     answer_path: "docs/03-模型原理与训练/02-模型架构是什么.md"
+    answer_section: "同一架构为什么不会自动得到同一模型"
     cluster: reproducibility
 
   - id: q-cache-001
@@ -334,6 +369,7 @@ questions:
     priority: medium
     status: answered
     answer_path: "docs/02-聊天Token与上下文/07-上下文和上下文窗口是什么.md"
+    answer_section: "参数、聊天记录、Memory、RAG 和缓存分别做什么"
     cluster: kv-cache
 
   - id: q-prompt-001
@@ -343,6 +379,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/02-聊天Token与上下文/01-Prompt到底是什么.md"
+    answer_section: "写之前先问：这次输出拿来做什么"
     cluster: prompt-engineering
 
   - id: q-rag-001
@@ -352,6 +389,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/08-RAG与知识库/01-RAG到底是什么.md"
+    answer_section: "建库和回答是两个阶段"
     cluster: rag-basics
 
   - id: q-agent-001
@@ -361,6 +399,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/07-Agent/01-Agent到底是什么.md"
+    answer_section: "一次回答和连续做事差在哪里"
     cluster: agent-basics
 
   - id: q-ai-ml-dl-001
@@ -370,6 +409,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/01-AI与大模型/02-AI机器学习和深度学习是什么关系.md"
+    answer_section: "数据科学和计算机视觉放在哪一层？"
     cluster: ai-ml-dl
 
   - id: q-deep-learning-001
@@ -379,6 +419,7 @@ questions:
     priority: medium
     status: answered
     answer_path: "docs/01-AI与大模型/02-AI机器学习和深度学习是什么关系.md"
+    answer_section: "什么时候用深度学习反而多余？"
     cluster: machine-learning-vs-deep-learning
 
   - id: q-model-algorithm-001
@@ -388,6 +429,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/01-AI与大模型/03-模型到底是什么.md"
+    answer_section: "假设、模型和算法怎样区分？"
     cluster: model-vs-algorithm
 
   - id: q-language-model-001
@@ -397,6 +439,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/01-AI与大模型/04-什么是大语言模型.md"
+    answer_section: "它在对什么建模？"
     cluster: language-model-definition
 
   - id: q-llm-foundation-001
@@ -406,6 +449,7 @@ questions:
     priority: medium
     status: answered
     answer_path: "docs/01-AI与大模型/04-什么是大语言模型.md"
+    answer_section: "LLM、Transformer 和基础模型各管一层"
     cluster: llm-vs-foundation-model
 
   - id: q-chatgpt-product-001
@@ -415,6 +459,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/01-AI与大模型/05-GPT和ChatGPT有什么区别.md"
+    answer_section: "为什么有时又会看到“ChatGPT 模型”"
     cluster: model-vs-product
 
   - id: q-token-length-001
@@ -424,6 +469,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/02-聊天Token与上下文/04-Token到底是什么.md"
+    answer_section: "1K Token 能装多少中文"
     cluster: token-boundaries
 
   - id: q-context-stateless-001
@@ -433,6 +479,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/02-聊天Token与上下文/07-上下文和上下文窗口是什么.md"
+    answer_section: "有历史消息，为什么还会说“无状态”"
     cluster: context-vs-history
 
   - id: q-parameter-scale-001
@@ -442,6 +489,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/03-模型原理与训练/07-参数量和训练数据有什么区别.md"
+    answer_section: "规模定律怎样帮助做预算"
     cluster: compute-optimal-training
 
   - id: q-function-calling-001
@@ -451,6 +499,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/06-工具与Function-Calling/03-Function-Calling是什么.md"
+    answer_section: "从查询订单看完整循环"
     cluster: function-calling-boundary
 
   - id: q-agent-definition-001
@@ -469,6 +518,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/08-RAG与知识库/05-向量数据库是什么.md"
+    answer_section: "一条向量记录里通常有什么"
     cluster: vector-database-content
 
   - id: q-embedding-semantics-001
@@ -478,6 +528,7 @@ questions:
     priority: medium
     status: answered
     answer_path: "docs/08-RAG与知识库/03-Embedding是什么.md"
+    answer_section: "为什么语义相近的内容往往靠近"
     cluster: embedding-semantics
 
   - id: q-rag-hallucination-001
@@ -487,6 +538,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/05-幻觉与模型局限/01-幻觉是什么.md"
+    answer_section: "联网、RAG 和温度能解决吗"
     cluster: rag-limitations
 
   - id: q-mcp-openapi-001
@@ -496,6 +548,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/09-MCP/01-MCP到底是什么.md"
+    answer_section: "MCP、API 和 OpenAPI 的关系"
     cluster: mcp-vs-api
 
   - id: q-skill-mcp-001
@@ -505,6 +558,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/10-Skill/03-Tool和Skill有什么区别.md"
+    answer_section: "Skill 能否直接暴露成 MCP Tool 或 Prompt"
     cluster: skill-vs-tool
 
   - id: q-coding-context-001
@@ -514,6 +568,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/11-Coding-Agent/08-项目上下文是什么.md"
+    answer_section: "为什么符号导航不只是“高级搜索”"
     cluster: coding-agent-context
 
   - id: q-inference-randomness-001
@@ -523,6 +578,7 @@ questions:
     priority: medium
     status: answered
     answer_path: "docs/03-模型原理与训练/18-训练和推理有什么区别.md"
+    answer_section: "不采样，结果就一定完全相同吗"
     cluster: inference-randomness
 
   - id: q-rag-finetuning-001
@@ -532,6 +588,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/08-RAG与知识库/11-RAG和微调有什么区别.md"
+    answer_section: "个人文档问答为什么通常先试 RAG"
     cluster: rag-vs-fine-tuning
 
   - id: q-chat-correction-memory-001
@@ -541,6 +598,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/12-Memory/01-聊天记录是什么.md"
+    answer_section: "被纠正后答对，是记住还是训练"
     cluster: history-vs-training
 
   - id: q-agent-roadmap-001
@@ -550,6 +608,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/07-Agent/01-Agent到底是什么.md"
+    answer_section: "零基础应该从框架开始吗"
     cluster: agent-learning-roadmap
 
   - id: q-agent-concepts-roadmap-001
@@ -559,6 +618,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/07-Agent/01-Agent到底是什么.md"
+    answer_section: "零基础应该从框架开始吗"
     cluster: agent-learning-roadmap
 
   - id: q-agent-loop-001
@@ -568,6 +628,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/07-Agent/03-Agent-Loop是什么.md"
+    answer_section: "一轮和下一轮怎样连起来"
     cluster: agent-loop
 
   - id: q-rag-agent-001
@@ -577,6 +638,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/08-RAG与知识库/01-RAG到底是什么.md"
+    answer_section: "Agent 一定需要 RAG 吗？"
     cluster: rag-vs-agent
 
   - id: q-rag-long-context-001
@@ -586,6 +648,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/08-RAG与知识库/04-RAG和直接把资料放进Prompt有什么区别.md"
+    answer_section: "长上下文不会自动消灭 RAG"
     cluster: rag-vs-long-context
 
   - id: q-rag-document-processing-001
@@ -595,6 +658,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/08-RAG与知识库/02-知识库是什么.md"
+    answer_section: "一份资料怎样进入可用状态"
     cluster: rag-document-processing
 
   - id: q-rag-chunking-001
@@ -604,6 +668,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/08-RAG与知识库/08-检索是什么.md"
+    answer_section: "Chunk 为什么改变结果"
     cluster: rag-chunking
 
   - id: q-rag-retrieval-quality-001
@@ -613,6 +678,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/08-RAG与知识库/08-检索是什么.md"
+    answer_section: "为什么只换 Embedding 往往不够"
     cluster: rag-retrieval-quality
 
   - id: q-rag-rerank-001
@@ -622,6 +688,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/08-RAG与知识库/08-检索是什么.md"
+    answer_section: "重排能把漏掉的资料找回来吗？"
     cluster: rag-rerank
 
   - id: q-rag-hybrid-search-001
@@ -631,6 +698,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/08-RAG与知识库/08-检索是什么.md"
+    answer_section: "关键词与向量各擅长什么"
     cluster: hybrid-search
 
   - id: q-rag-exact-terms-001
@@ -640,6 +708,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/08-RAG与知识库/08-检索是什么.md"
+    answer_section: "关键词与向量各擅长什么"
     cluster: hybrid-search
 
   - id: q-rerank-limit-001
@@ -649,6 +718,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/08-RAG与知识库/08-检索是什么.md"
+    answer_section: "重排能把漏掉的资料找回来吗？"
     cluster: rerank-limitations
 
   - id: q-rag-global-context-001
@@ -658,6 +728,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/08-RAG与知识库/12-RAG有哪些局限.md"
+    answer_section: "切成小段后，怎样回答跨章节问题？"
     cluster: rag-global-context
 
   - id: q-vector-irrelevant-001
@@ -667,6 +738,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/08-RAG与知识库/08-检索是什么.md"
+    answer_section: "为什么只换 Embedding 往往不够"
     cluster: vector-retrieval-failure
 
   - id: q-vector-database-selection-001
@@ -676,6 +748,7 @@ questions:
     priority: medium
     status: answered
     answer_path: "docs/08-RAG与知识库/05-向量数据库是什么.md"
+    answer_section: "向量数据库和普通数据库的边界"
     cluster: vector-database-selection
 
   - id: q-finetuning-dataset-001
@@ -685,6 +758,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/08-RAG与知识库/11-RAG和微调有什么区别.md"
+    answer_section: "微调数据先围绕目标，而不是围绕数量"
     cluster: finetuning-dataset
 
   - id: q-finetuning-evaluation-001
@@ -694,6 +768,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/08-RAG与知识库/11-RAG和微调有什么区别.md"
+    answer_section: "为什么训练 Loss 不等于产品变好"
     cluster: finetuning-evaluation
 
   - id: q-rag-pipeline-001
@@ -703,6 +778,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/08-RAG与知识库/01-RAG到底是什么.md"
+    answer_section: "建库和回答是两个阶段"
     cluster: rag-production-pipeline
 
   - id: q-lora-qlora-001
@@ -712,6 +788,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/08-RAG与知识库/11-RAG和微调有什么区别.md"
+    answer_section: "LoRA 和 QLoRA 在节省什么"
     cluster: lora-vs-qlora
 
   - id: q-gpt-transformer-001
@@ -721,6 +798,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/03-模型原理与训练/03-Transformer到底是什么.md"
+    answer_section: "Encoder、Decoder 和 Decoder-only 是三种什么用法"
     cluster: gpt-vs-transformer
 
   - id: q-agent-repeat-mistake-001
@@ -730,6 +808,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/12-Memory/02-Agent的长期记忆是怎样实现的.md"
+    answer_section: "为什么修好的问题又被改回去"
     cluster: memory-persistence
 
   - id: q-context-degradation-001
@@ -739,15 +818,17 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/11-Coding-Agent/13-上下文压缩Compaction是什么.md"
+    answer_section: "判断一次压缩做得好不好"
     cluster: context-compaction
 
   - id: q-bpe-tokenization-002
-    question: "为什么Tokenizer 会把一个常见英文单词切成几块，而中文几乎每个字都是一块？BPE 的合并统计是怎么决定切分的？"
+    question: "为什么 Tokenizer 会把一个常见英文单词切成几块，而有些中文句子几乎每个字都是一块？BPE 的合并统计是怎么决定切分的？"
     concepts: ["bpe", "token", "training-data"]
     difficulty: advanced
     priority: medium
     status: answered
     answer_path: "docs/02-聊天Token与上下文/04-Token到底是什么.md"
+    answer_section: "BPE 怎样从小单位逐步得到常见片段"
     cluster: tokenization-bpe
 
   - id: q-symmetry-breaking-002
@@ -757,6 +838,7 @@ questions:
     priority: medium
     status: answered
     answer_path: "docs/03-模型原理与训练/04-为什么参数不能全部初始化成一样.md"
+    answer_section: "ReLU 让梯度消失，和对称是一回事吗"
     cluster: init-symmetry
 
   - id: q-latency-decode-002
@@ -766,6 +848,7 @@ questions:
     priority: medium
     status: answered
     answer_path: "docs/03-模型原理与训练/19-GPU显存和推理瓶颈.md"
+    answer_section: "算力瓶颈与带宽瓶颈"
     cluster: inference-latency
 
   - id: q-shell-agent-002
@@ -775,6 +858,7 @@ questions:
     priority: medium
     status: answered
     answer_path: "docs/11-Coding-Agent/02-Shell和Command是什么.md"
+    answer_section: "权限在哪里生效"
     cluster: shell-permission
 
   - id: q-claude-code-context-002
@@ -784,6 +868,7 @@ questions:
     priority: medium
     status: answered
     answer_path: "docs/11-Coding-Agent/11-Claude-Code产品案例.md"
+    answer_section: "项目规则、计划和工具结果各管哪一步"
     cluster: claude-code-product
 
   - id: q-codex-sandbox-002
@@ -793,6 +878,7 @@ questions:
     priority: medium
     status: answered
     answer_path: "docs/11-Coding-Agent/10-Codex产品案例.md"
+    answer_section: "沙箱和审批会怎样影响完成率"
     cluster: codex-product
 
   - id: q-database-tool-scope-002
@@ -802,6 +888,7 @@ questions:
     priority: medium
     status: answered
     answer_path: "docs/06-工具与Function-Calling/04-AI怎样搜索读文件和查数据库.md"
+    answer_section: "数据库工具面对的是结构化记录和业务权限"
     cluster: database-tool
 
   - id: q-jailbreak-defense-002
@@ -811,6 +898,7 @@ questions:
     priority: medium
     status: answered
     answer_path: "docs/05-幻觉与模型局限/03-Jailbreak和Red-Team是什么.md"
+    answer_section: "它和评测、渗透测试、合规审计有什么不同"
     cluster: jailbreak-redteam
 
   - id: q-cursor-tab-002
@@ -820,6 +908,7 @@ questions:
     priority: medium
     status: answered
     answer_path: "docs/11-Coding-Agent/12-Cursor产品案例.md"
+    answer_section: "Tab、Chat 和 Agent 的区别"
     cluster: cursor-product
 
   - id: q-red-team-process-002
@@ -829,6 +918,7 @@ questions:
     priority: medium
     status: answered
     answer_path: "docs/05-幻觉与模型局限/03-Jailbreak和Red-Team是什么.md"
+    answer_section: "红队测的不是“能不能套出一句坏话”"
     cluster: jailbreak-redteam
 
   - id: q-ocr-llm-002
@@ -838,6 +928,7 @@ questions:
     priority: medium
     status: answered
     answer_path: "docs/06-工具与Function-Calling/04-AI怎样搜索读文件和查数据库.md"
+    answer_section: "OCR 把像素变成候选文字，不负责证明文字正确"
     cluster: ocr-llm
 
   - id: q-kg-vs-vector-002
@@ -847,6 +938,7 @@ questions:
     priority: medium
     status: answered
     answer_path: "docs/08-RAG与知识库/06-知识图谱和向量数据库有什么区别.md"
+    answer_section: "怎样选择"
     cluster: kg-vs-vector
 
   - id: q-eos-output-limit-002
@@ -856,6 +948,7 @@ questions:
     priority: medium
     status: answered
     answer_path: "docs/03-模型原理与训练/14-为什么ChatGPT的字是一个一个蹦出来的.md"
+    answer_section: "模型什么时候停下来"
     cluster: sampling-temperature
 
   - id: q-throughput-batch-002
@@ -865,6 +958,7 @@ questions:
     priority: medium
     status: answered
     answer_path: "docs/03-模型原理与训练/19-GPU显存和推理瓶颈.md"
+    answer_section: "为什么合批能提高吞吐，却可能让一个人等更久"
     cluster: inference-latency
 
   - id: q-cross-entropy-role-002
@@ -874,6 +968,7 @@ questions:
     priority: medium
     status: answered
     answer_path: "docs/03-模型原理与训练/12-没人给大模型批作业它怎么知道预测错了.md"
+    answer_section: "NLL 为什么使用负对数"
     cluster: training-loss
 
   - id: q-causal-mask-why-002
@@ -883,6 +978,7 @@ questions:
     priority: medium
     status: answered
     answer_path: "docs/03-模型原理与训练/05-Attention到底是什么.md"
+    answer_section: "训练时整句都在，为什么还要遮住后面"
     cluster: attention-mask
 
   - id: q-temperature-001
@@ -892,6 +988,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/03-模型原理与训练/14-为什么ChatGPT的字是一个一个蹦出来的.md"
+    answer_section: "Temperature、Top-k、Top-p 各自在改什么"
     cluster: sampling-temperature
 
   - id: q-temperature-002
@@ -901,6 +998,7 @@ questions:
     priority: medium
     status: answered
     answer_path: "docs/03-模型原理与训练/14-为什么ChatGPT的字是一个一个蹦出来的.md"
+    answer_section: "温度设成零能保证复现吗"
     cluster: sampling-temperature
 
   - id: q-top-k-002
@@ -910,6 +1008,7 @@ questions:
     priority: medium
     status: answered
     answer_path: "docs/03-模型原理与训练/14-为什么ChatGPT的字是一个一个蹦出来的.md"
+    answer_section: "固定候选数量，还是保留足够的概率"
     cluster: sampling-temperature
 
   - id: q-top-p-002
@@ -919,6 +1018,7 @@ questions:
     priority: medium
     status: answered
     answer_path: "docs/03-模型原理与训练/14-为什么ChatGPT的字是一个一个蹦出来的.md"
+    answer_section: "代码生成和创意写作怎么选"
     cluster: sampling-temperature
 
   - id: q-output-context-limit-001
@@ -928,6 +1028,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/03-模型原理与训练/14-为什么ChatGPT的字是一个一个蹦出来的.md"
+    answer_section: "模型什么时候停下来"
     cluster: output-vs-context-limit
 
   - id: q-context-length-001
@@ -937,6 +1038,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/02-聊天Token与上下文/07-上下文和上下文窗口是什么.md"
+    answer_section: "Context Length 为什么不能随手改大"
     cluster: context-length-mechanism
 
   - id: q-effective-context-001
@@ -946,6 +1048,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/02-聊天Token与上下文/07-上下文和上下文窗口是什么.md"
+    answer_section: "放进窗口，也不等于被可靠记住"
     cluster: effective-context-length
 
   - id: q-positional-encoding-001
@@ -955,6 +1058,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/03-模型原理与训练/03-Transformer到底是什么.md"
+    answer_section: "位置信息解决“同样的词，不同的顺序”"
     cluster: positional-encoding
 
   - id: q-transformer-variants-001
@@ -964,6 +1068,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/03-模型原理与训练/03-Transformer到底是什么.md"
+    answer_section: "Encoder、Decoder 和 Decoder-only 是三种什么用法"
     cluster: transformer-variants
 
   - id: q-kv-cache-001
@@ -973,6 +1078,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/03-模型原理与训练/14-为什么ChatGPT的字是一个一个蹦出来的.md"
+    answer_section: "KV Cache 避免每一步重算整个历史"
     cluster: kv-cache-mechanics
 
   - id: q-speculative-decoding-001
@@ -982,6 +1088,7 @@ questions:
     priority: medium
     status: answered
     answer_path: "docs/03-模型原理与训练/18-训练和推理有什么区别.md"
+    answer_section: "推测解码怎样加速又不必改变答案分布"
     cluster: speculative-decoding-quality
 
   - id: q-prefill-decode-001
@@ -991,6 +1098,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/03-模型原理与训练/14-为什么ChatGPT的字是一个一个蹦出来的.md"
+    answer_section: "Prompt 进入后，Prefill 先把已知输入读完"
     cluster: prefill-vs-decode
 
   - id: q-ai-memory-001
@@ -1000,6 +1108,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/12-Memory/01-聊天记录是什么.md"
+    answer_section: "聊天记录、上下文与记忆的区别"
     cluster: ai-memory-definition
 
   - id: q-context-memory-001
@@ -1009,6 +1118,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/12-Memory/01-聊天记录是什么.md"
+    answer_section: "为什么会丢失早期细节？"
     cluster: context-vs-memory
 
   - id: q-coding-agent-memory-001
@@ -1018,6 +1128,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/11-Coding-Agent/09-上下文工程是什么.md"
+    answer_section: "Coding Agent 的持久记忆怎样落地"
     cluster: coding-agent-memory
 
   - id: q-long-context-memory-001
@@ -1027,6 +1138,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/12-Memory/01-聊天记录是什么.md"
+    answer_section: "为什么会丢失早期细节？"
     cluster: long-term-context
 
   - id: q-reasoning-think-001
@@ -1036,6 +1148,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/04-模型能力/03-推理能力是什么.md"
+    answer_section: "思考过程里的文字是怎样出现的"
     cluster: reasoning-token-generation
 
   - id: q-adaptive-thinking-001
@@ -1045,6 +1158,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/04-模型能力/03-推理能力是什么.md"
+    answer_section: "模型能不能自己决定要不要思考"
     cluster: reasoning-token-generation
 
   - id: q-adaptive-thinking-002
@@ -1054,6 +1168,7 @@ questions:
     priority: medium
     status: answered
     answer_path: "docs/04-模型能力/03-推理能力是什么.md"
+    answer_section: "模型能不能自己决定要不要思考"
     cluster: reasoning-token-generation
 
   - id: q-platform-mcp-001
@@ -1063,6 +1178,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/09-MCP/01-MCP到底是什么.md"
+    answer_section: "MCP、Function Calling 和 Agent 的关系"
     cluster: platform-vs-protocol
 
   - id: q-database-access-001
@@ -1072,6 +1188,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/06-工具与Function-Calling/04-AI怎样搜索读文件和查数据库.md"
+    answer_section: "数据库工具面对的是结构化记录和业务权限"
     cluster: llm-database-access
 
   - id: q-agent-browser-injection-001
@@ -1081,6 +1198,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/06-工具与Function-Calling/05-代码执行和Computer-Use有什么风险.md"
+    answer_section: "Computer Use 为什么比普通 API 更难控制"
     cluster: agent-prompt-injection
 
   - id: q-long-agent-state-001
@@ -1090,6 +1208,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/07-Agent/03-Agent-Loop是什么.md"
+    answer_section: "状态不等于一长串聊天记录"
     cluster: long-running-agent-state
 
   - id: q-tool-prompt-injection-001
@@ -1099,6 +1218,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/06-工具与Function-Calling/05-代码执行和Computer-Use有什么风险.md"
+    answer_section: "一次“整理报销”怎样走到危险边缘"
     cluster: agent-prompt-injection
 
   - id: q-mcp-security-001
@@ -1108,6 +1228,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/09-MCP/01-MCP到底是什么.md"
+    answer_section: "标准连接不等于自动安全"
     cluster: mcp-security
 
   - id: q-quant-model-size-001
@@ -1117,6 +1238,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/03-模型原理与训练/06-参数到底是什么.md"
+    answer_section: "量化改变表示精度，不改变参数个数"
     cluster: quantization-vs-model-size
 
   - id: q-quant-quality-001
@@ -1126,6 +1248,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/03-模型原理与训练/06-参数到底是什么.md"
+    answer_section: "量化改变表示精度，不改变参数个数"
     cluster: quantization-quality
 
   - id: q-moe-basics-001
@@ -1135,6 +1258,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/03-模型原理与训练/02-模型架构是什么.md"
+    answer_section: "“专家”是架构里的可选择计算模块"
     cluster: moe-basics
 
   - id: q-moe-routing-001
@@ -1144,6 +1268,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/03-模型原理与训练/02-模型架构是什么.md"
+    answer_section: "“专家”是架构里的可选择计算模块"
     cluster: moe-routing
 
   - id: q-moe-active-001
@@ -1153,6 +1278,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/03-模型原理与训练/06-参数到底是什么.md"
+    answer_section: "参数量能决定什么，又不能决定什么"
     cluster: moe-active-parameters
 
   - id: q-distill-quant-001
@@ -1162,6 +1288,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/03-模型原理与训练/13-剪枝量化和蒸馏有什么区别.md"
+    answer_section: "三种方法可以组合，但顺序要验证"
     cluster: distillation-vs-quantization
 
   - id: q-benchmark-contamination-001
@@ -1171,6 +1298,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/04-模型能力/02-记忆训练数据和泛化有什么区别.md"
+    answer_section: "Benchmark 污染为什么会伪装成泛化"
     cluster: benchmark-contamination
 
   - id: q-r2-attention-001
@@ -1180,6 +1308,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/03-模型原理与训练/05-Attention到底是什么.md"
+    answer_section: "手算一次信息汇总"
     cluster: attention-qkv-intuition
 
   - id: q-r2-attention-002
@@ -1189,6 +1318,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/03-模型原理与训练/05-Attention到底是什么.md"
+    answer_section: "Q、K、V 并没有各自的人工标签"
     cluster: attention-qkv-training
 
   - id: q-r2-attention-003
@@ -1198,6 +1328,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/03-模型原理与训练/05-Attention到底是什么.md"
+    answer_section: "Q、K、V 并没有各自的人工标签"
     cluster: attention-score-intuition
 
   - id: q-r2-attention-004
@@ -1207,6 +1338,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/03-模型原理与训练/05-Attention到底是什么.md"
+    answer_section: "为什么分数要除以 √d_k"
     cluster: attention-scaling
 
   - id: q-r2-attention-005
@@ -1216,6 +1348,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/03-模型原理与训练/05-Attention到底是什么.md"
+    answer_section: "训练时整句都在，为什么还要遮住后面"
     cluster: causal-mask
 
   - id: q-r2-attention-006
@@ -1225,6 +1358,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/03-模型原理与训练/05-Attention到底是什么.md"
+    answer_section: "多个头与一个大头的区别"
     cluster: multi-head-attention
 
   - id: q-r2-attention-007
@@ -1234,6 +1368,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/03-模型原理与训练/05-Attention到底是什么.md"
+    answer_section: "从张量形状看一次实现"
     cluster: attention-implementation
 
   - id: q-r2-scaling-001
@@ -1243,6 +1378,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/03-模型原理与训练/08-规模定律是什么.md"
+    answer_section: "为什么后来有模型训练得比 Chinchilla 更久"
     cluster: scaling-chinchilla-overtraining
 
   - id: q-r2-scaling-002
@@ -1252,6 +1388,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/03-模型原理与训练/08-规模定律是什么.md"
+    answer_section: "数据质量怎样进入关系"
     cluster: scaling-data-quality
 
   - id: q-r2-scaling-003
@@ -1261,6 +1398,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/03-模型原理与训练/08-规模定律是什么.md"
+    answer_section: "上线调用次数会改变最优点"
     cluster: inference-aware-scaling
 
   - id: q-r2-scaling-004
@@ -1270,6 +1408,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/03-模型原理与训练/08-规模定律是什么.md"
+    answer_section: "怎样估“更大模型还是更多 Token”"
     cluster: compute-optimal-scaling
 
   - id: q-r2-scaling-005
@@ -1279,6 +1418,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/03-模型原理与训练/08-规模定律是什么.md"
+    answer_section: "参数、数据和计算必须一起看"
     cluster: scaling-interview
 
   - id: q-r2-emergence-001
@@ -1288,6 +1428,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/04-模型能力/04-涌现能力是什么.md"
+    answer_section: "平滑能力为什么会测成台阶"
     cluster: emergence-metric-artifact
 
   - id: q-r2-emergence-002
@@ -1297,6 +1438,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/04-模型能力/04-涌现能力是什么.md"
+    answer_section: "能否提前预测阈值"
     cluster: emergence-predictability
 
   - id: q-r2-emergence-003
@@ -1306,6 +1448,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/04-模型能力/04-涌现能力是什么.md"
+    answer_section: "后训练可能把“会”与“能展示”混在一起"
     cluster: emergence-posttraining-confound
 
   - id: q-r2-emergence-004
@@ -1315,6 +1458,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/04-模型能力/04-涌现能力是什么.md"
+    answer_section: "In-Context Learning 与涌现是什么关系"
     cluster: emergence-icl
 
   - id: q-r2-emergence-005
@@ -1324,6 +1468,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/04-模型能力/04-涌现能力是什么.md"
+    answer_section: "什么现象才配叫涌现"
     cluster: emergence-definition
 
   - id: q-r2-multimodal-001
@@ -1333,6 +1478,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/04-模型能力/05-多模态模型是什么.md"
+    answer_section: "图片怎样变成模型可以计算的表示"
     cluster: vlm-what-sees
 
   - id: q-r2-multimodal-002
@@ -1342,6 +1488,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/04-模型能力/05-多模态模型是什么.md"
+    answer_section: "图片怎样变成模型可以计算的表示"
     cluster: visual-vs-text-token
 
   - id: q-r2-multimodal-003
@@ -1351,6 +1498,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/04-模型能力/05-多模态模型是什么.md"
+    answer_section: "空间、数量与遮挡为什么仍然难"
     cluster: vlm-spatial-reasoning
 
   - id: q-r2-multimodal-004
@@ -1360,6 +1508,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/04-模型能力/05-多模态模型是什么.md"
+    answer_section: "CLIP 学的是对齐，不是直接写长答案"
     cluster: clip-false-negative
 
   - id: q-r2-multimodal-005
@@ -1369,6 +1518,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/04-模型能力/05-多模态模型是什么.md"
+    answer_section: "CLIP 学的是对齐，不是直接写长答案"
     cluster: contrastive-vs-generative-alignment
 
   - id: q-r2-multimodal-006
@@ -1378,6 +1528,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/04-模型能力/05-多模态模型是什么.md"
+    answer_section: "为什么有的模型用 Q-Former，有的只用 MLP"
     cluster: qformer-vs-mlp
 
   - id: q-r2-multimodal-007
@@ -1387,6 +1538,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/04-模型能力/05-多模态模型是什么.md"
+    answer_section: "多模态幻觉可能来自整条链"
     cluster: multimodal-hallucination
 
   - id: q-r2-multimodal-008
@@ -1396,6 +1548,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/04-模型能力/05-多模态模型是什么.md"
+    answer_section: "没见过的新物体怎样描述"
     cluster: multimodal-unseen-object
 
   - id: q-r2-gpu-001
@@ -1405,6 +1558,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/03-模型原理与训练/19-GPU显存和推理瓶颈.md"
+    answer_section: "算力瓶颈与带宽瓶颈"
     cluster: compute-vs-bandwidth
 
   - id: q-r2-gpu-002
@@ -1414,6 +1568,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/03-模型原理与训练/19-GPU显存和推理瓶颈.md"
+    answer_section: "VRAM 无限大也不会让 GPU 无限快"
     cluster: vram-vs-compute
 
   - id: q-r2-gpu-003
@@ -1423,6 +1578,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/03-模型原理与训练/19-GPU显存和推理瓶颈.md"
+    answer_section: "为什么两张卡通常不会快两倍"
     cluster: multi-gpu-speed
 
   - id: q-r2-gpu-004
@@ -1432,6 +1588,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/03-模型原理与训练/19-GPU显存和推理瓶颈.md"
+    answer_section: "Tokens/s 需要拆开报告"
     cluster: tokens-per-second
 
   - id: q-r2-gpu-005
@@ -1441,6 +1598,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/03-模型原理与训练/19-GPU显存和推理瓶颈.md"
+    answer_section: "KV Cache 怎样估算"
     cluster: kv-cache-memory-calc
 
   - id: q-r2-gpu-006
@@ -1450,6 +1608,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/03-模型原理与训练/19-GPU显存和推理瓶颈.md"
+    answer_section: "HBM、片上存储和计算核心怎样配合"
     cluster: gpu-memory-hierarchy
 
   - id: q-r2-gpu-007
@@ -1459,6 +1618,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/03-模型原理与训练/19-GPU显存和推理瓶颈.md"
+    answer_section: "FlashAttention 主要减少数据搬运"
     cluster: flashattention-hbm
 
   - id: q-r2-gpu-008
@@ -1468,6 +1628,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/03-模型原理与训练/19-GPU显存和推理瓶颈.md"
+    answer_section: "线上变慢怎样定位"
     cluster: inference-troubleshooting
 
   - id: q-r2-dist-001
@@ -1477,6 +1638,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/03-模型原理与训练/20-分布式训练是什么.md"
+    answer_section: "DDP 怎样同步梯度"
     cluster: ddp-allreduce
 
   - id: q-r2-dist-002
@@ -1486,6 +1648,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/03-模型原理与训练/20-分布式训练是什么.md"
+    answer_section: "FSDP 和流水线并行分别把什么分开"
     cluster: fsdp-vs-pipeline
 
   - id: q-r2-dist-003
@@ -1495,6 +1658,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/03-模型原理与训练/20-分布式训练是什么.md"
+    answer_section: "TP、PP、DP、EP 分别切什么"
     cluster: parallelism-taxonomy
 
   - id: q-r2-dist-004
@@ -1504,6 +1668,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/03-模型原理与训练/20-分布式训练是什么.md"
+    answer_section: "ZeRO-1、2、3 分片范围"
     cluster: fsdp-zero
 
   - id: q-r2-dist-005
@@ -1513,6 +1678,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/03-模型原理与训练/20-分布式训练是什么.md"
+    answer_section: "70B 模型单卡装不下，ZeRO-3 怎么算"
     cluster: zero3-lifecycle
 
   - id: q-r2-dist-006
@@ -1522,6 +1688,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/03-模型原理与训练/20-分布式训练是什么.md"
+    answer_section: "三种集合通信怎样分发结果"
     cluster: collectives
 
   - id: q-r2-dist-007
@@ -1531,6 +1698,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/03-模型原理与训练/20-分布式训练是什么.md"
+    answer_section: "断点恢复不能只保存权重"
     cluster: distributed-resume
 
   - id: q-r2-dist-008
@@ -1540,6 +1708,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/03-模型原理与训练/20-分布式训练是什么.md"
+    answer_section: "DistributedSampler 怎样避免各卡都读同一批样本"
     cluster: distributed-sampler
 
   - id: q-r2-dist-009
@@ -1549,6 +1718,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/03-模型原理与训练/20-分布式训练是什么.md"
+    answer_section: "跨机器为什么突然变慢"
     cluster: cross-node-bottleneck
 
   - id: q-r2-rlhf-001
@@ -1558,6 +1728,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/03-模型原理与训练/11-RLHF和DPO是什么.md"
+    answer_section: "为什么有好答案还要 RLHF"
     cluster: why-rlhf
 
   - id: q-r2-rlhf-002
@@ -1567,6 +1738,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/03-模型原理与训练/11-RLHF和DPO是什么.md"
+    answer_section: "人类反馈可以怎样记录"
     cluster: rlhf-feedback-format
 
   - id: q-r2-rlhf-003
@@ -1576,6 +1748,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/03-模型原理与训练/11-RLHF和DPO是什么.md"
+    answer_section: "Reward Model 怎样给出标量"
     cluster: reward-model-architecture
 
   - id: q-r2-rlhf-004
@@ -1585,6 +1758,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/03-模型原理与训练/11-RLHF和DPO是什么.md"
+    answer_section: "PPO 阶段有哪些模型"
     cluster: ppo-models
 
   - id: q-r2-rlhf-005
@@ -1594,6 +1768,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/03-模型原理与训练/11-RLHF和DPO是什么.md"
+    answer_section: "KL 惩罚为什么重要"
     cluster: ppo-kl
 
   - id: q-r2-rlhf-006
@@ -1603,6 +1778,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/03-模型原理与训练/11-RLHF和DPO是什么.md"
+    answer_section: "DPO 为什么不显式训练 Reward Model"
     cluster: dpo-vs-rlhf
 
   - id: q-r2-rlhf-007
@@ -1612,6 +1788,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/03-模型原理与训练/11-RLHF和DPO是什么.md"
+    answer_section: "Rejected 应该有多差"
     cluster: dpo-rejected-samples
 
   - id: q-r2-rlhf-008
@@ -1621,6 +1798,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/03-模型原理与训练/11-RLHF和DPO是什么.md"
+    answer_section: "Reward Model 怎样评估"
     cluster: reward-model-evaluation
 
   - id: q-r2-rlhf-009
@@ -1630,6 +1808,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/03-模型原理与训练/11-RLHF和DPO是什么.md"
+    answer_section: "多目标 Reward 与 Reward Hacking"
     cluster: multi-reward
 
   - id: q-r2-rlhf-010
@@ -1639,6 +1818,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/03-模型原理与训练/11-RLHF和DPO是什么.md"
+    answer_section: "多目标 Reward 与 Reward Hacking"
     cluster: reward-hacking
 
   - id: q-r2-planning-001
@@ -1648,6 +1828,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/07-Agent/04-Agent如何规划和恢复.md"
+    answer_section: "一次工具调用为什么不自动等于 Agent"
     cluster: agent-definition-planning
 
   - id: q-r2-planning-002
@@ -1657,6 +1838,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/07-Agent/04-Agent如何规划和恢复.md"
+    answer_section: "先完整规划，还是边做边规划"
     cluster: agent-task-decomposition
 
   - id: q-r2-planning-003
@@ -1666,6 +1848,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/04-模型能力/06-思维树思维链和ReAct有什么区别.md"
+    answer_section: "ReAct 不是 ToT 的简化版"
     cluster: react-tradeoffs
 
   - id: q-r2-planning-004
@@ -1675,6 +1858,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/07-Agent/04-Agent如何规划和恢复.md"
+    answer_section: "十几个工具怎样选择"
     cluster: agent-tool-selection
 
   - id: q-r2-planning-005
@@ -1684,6 +1868,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/07-Agent/04-Agent如何规划和恢复.md"
+    answer_section: "错误发生后怎样恢复"
     cluster: agent-recovery
 
   - id: q-r2-planning-006
@@ -1693,6 +1878,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/07-Agent/04-Agent如何规划和恢复.md"
+    answer_section: "Agent 不能只按最终答案评分"
     cluster: agent-evaluation
 
   - id: q-r2-planning-007
@@ -1702,6 +1888,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/07-Agent/04-Agent如何规划和恢复.md"
+    answer_section: "本地小模型能否做 Planner"
     cluster: agent-planner-model
 
   - id: q-r2-multiagent-001
@@ -1711,6 +1898,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/07-Agent/06-多Agent协作是什么.md"
+    answer_section: "一个超级 Agent，还是多个专门 Agent"
     cluster: super-agent-vs-specialists
 
   - id: q-r2-multiagent-002
@@ -1720,6 +1908,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/07-Agent/06-多Agent协作是什么.md"
+    answer_section: "多 Agent 为什么可能更贵却不更好"
     cluster: multiagent-production-value
 
   - id: q-r2-multiagent-003
@@ -1729,6 +1918,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/07-Agent/06-多Agent协作是什么.md"
+    answer_section: "多个小模型会超过一个大模型吗"
     cluster: small-agents-vs-large-model
 
   - id: q-r2-multiagent-004
@@ -1738,6 +1928,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/07-Agent/06-多Agent协作是什么.md"
+    answer_section: "长任务最难的是状态一致性"
     cluster: multiagent-coordination
 
   - id: q-r2-multiagent-005
@@ -1747,6 +1938,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/07-Agent/06-多Agent协作是什么.md"
+    answer_section: "并行、串行和仲裁怎样选"
     cluster: multiagent-orchestration
 
   - id: q-r2-contexteng-001
@@ -1756,6 +1948,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/11-Coding-Agent/09-上下文工程是什么.md"
+    answer_section: "和提示工程的区别"
     cluster: context-vs-prompt-engineering
 
   - id: q-r2-contexteng-002
@@ -1765,6 +1958,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/11-Coding-Agent/08-项目上下文是什么.md"
+    answer_section: "减少每次开工重新认识项目"
     cluster: codebase-orientation
 
   - id: q-r2-contexteng-003
@@ -1774,6 +1968,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/11-Coding-Agent/09-上下文工程是什么.md"
+    answer_section: "工具返回几万行日志，该把哪些送给模型"
     cluster: tool-output-context
 
   - id: q-r2-contexteng-004
@@ -1783,6 +1978,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/11-Coding-Agent/09-上下文工程是什么.md"
+    answer_section: "上下文压缩后，怎样接着做"
     cluster: compaction-information-loss
 
   - id: q-r2-contexteng-005
@@ -1792,6 +1988,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/11-Coding-Agent/09-上下文工程是什么.md"
+    answer_section: "项目规则、任务状态和长期记忆分别放哪里"
     cluster: context-layering
 
   - id: q-r2-contexteng-006
@@ -1801,6 +1998,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/11-Coding-Agent/09-上下文工程是什么.md"
+    answer_section: "子 Agent 应继承多少"
     cluster: subagent-context-inheritance
 
   - id: q-r2-codingagent-001
@@ -1810,6 +2008,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/11-Coding-Agent/01-AI-Coding是什么.md"
+    answer_section: "终端和 IDE 里的助手差在哪"
     cluster: terminal-vs-ide-agent
 
   - id: q-r2-codingagent-002
@@ -1819,6 +2018,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/11-Coding-Agent/04-Coding-Agent是什么.md"
+    answer_section: "为什么不能把仓库一次读完再修改"
     cluster: coding-agent-tool-loop
 
   - id: q-r2-codingagent-003
@@ -1828,6 +2028,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/11-Coding-Agent/08-项目上下文是什么.md"
+    answer_section: "大型仓库为什么会让 Agent 变慢"
     cluster: large-repo-agent
 
   - id: q-r2-codingagent-004
@@ -1837,6 +2038,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/11-Coding-Agent/09-上下文工程是什么.md"
+    answer_section: "上下文压缩后，怎样接着做"
     cluster: coding-agent-compaction-loop
 
   - id: q-r2-codingagent-005
@@ -1846,6 +2048,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/11-Coding-Agent/09-上下文工程是什么.md"
+    answer_section: "子 Agent 应继承多少"
     cluster: coding-subagent-context
 
   - id: q-r2-codingagent-006
@@ -1855,6 +2058,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/11-Coding-Agent/04-Coding-Agent是什么.md"
+    answer_section: "设计一个 Coding Agent 要补哪些系统能力"
     cluster: coding-agent-system-design
 
   - id: q-r2-codingagent-007
@@ -1864,6 +2068,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/11-Coding-Agent/04-Coding-Agent是什么.md"
+    answer_section: "调模型 API 与委托完整 Coding Agent 的区别"
     cluster: model-call-vs-coding-agent
 
   - id: q-r2-codingagent-008
@@ -1873,6 +2078,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/11-Coding-Agent/01-AI-Coding是什么.md"
+    answer_section: "LLM / Coding Engineer 面试为什么不只考 API"
     cluster: llm-engineer-interview
 
   - id: q-ai-strong-weak-001
@@ -1882,6 +2088,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/01-AI与大模型/06-弱AI生成式AI和AIGC有什么区别.md"
+    answer_section: "“弱 AI”不表示性能很差"
     cluster: strong-vs-weak-ai
 
   - id: q-generative-model-001
@@ -1891,6 +2098,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/01-AI与大模型/06-弱AI生成式AI和AIGC有什么区别.md"
+    answer_section: "生成式 AI 说的是“能够生成内容”"
     cluster: generative-ai-meaning
 
   - id: q-cv-ai-001
@@ -1900,6 +2108,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/01-AI与大模型/07-NLP和Computer-Vision是什么关系.md"
+    answer_section: "CV 是让系统处理视觉信息的一组问题"
     cluster: computer-vision-vs-ai
 
   - id: q-nlp-cv-001
@@ -1909,6 +2118,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/01-AI与大模型/07-NLP和Computer-Vision是什么关系.md"
+    answer_section: "NLP 和 CV 怎样组合"
     cluster: nlp-cv-multimodal
 
   - id: q-system-prompt-001
@@ -1918,6 +2128,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/02-聊天Token与上下文/02-System-Prompt是什么.md"
+    answer_section: "有没有一份通用“最佳 System Prompt”"
     cluster: system-prompt-reuse
 
   - id: q-system-prompt-finetune-001
@@ -1927,6 +2138,7 @@ questions:
     priority: medium
     status: answered
     answer_path: "docs/02-聊天Token与上下文/02-System-Prompt是什么.md"
+    answer_section: "为什么不全部微调进模型"
     cluster: system-prompt-vs-finetuning
 
   - id: q-jailbreak-encoding-se-001
@@ -1936,6 +2148,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/05-幻觉与模型局限/03-Jailbreak和Red-Team是什么.md"
+    answer_section: "Jailbreak 到底“越”过了什么"
     cluster: jailbreak-vs-prompt-injection
 
   - id: q-red-team-pentest-001
@@ -1945,6 +2158,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/05-幻觉与模型局限/03-Jailbreak和Red-Team是什么.md"
+    answer_section: "它和评测、渗透测试、合规审计有什么不同"
     cluster: red-team-vs-pentest
 
   - id: q-web-search-provenance-001
@@ -1954,6 +2168,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/06-工具与Function-Calling/04-AI怎样搜索读文件和查数据库.md"
+    answer_section: "Web Search 找的是候选来源"
     cluster: web-search-provenance
 
   - id: q-file-access-001
@@ -1963,6 +2178,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/06-工具与Function-Calling/04-AI怎样搜索读文件和查数据库.md"
+    answer_section: "文件工具先解决“能否访问”，再解决“能否理解”"
     cluster: local-file-access
 
   - id: q-ocr-confidence-001
@@ -1972,6 +2188,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/06-工具与Function-Calling/04-AI怎样搜索读文件和查数据库.md"
+    answer_section: "OCR 把像素变成候选文字，不负责证明文字正确"
     cluster: ocr-confidence
 
   - id: q-code-interpreter-dependency-001
@@ -1981,6 +2198,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/06-工具与Function-Calling/05-代码执行和Computer-Use有什么风险.md"
+    answer_section: "沙箱不是一个开关，而是一组限制"
     cluster: code-execution-environment
 
   - id: q-browser-audit-001
@@ -1990,6 +2208,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/06-工具与Function-Calling/05-代码执行和Computer-Use有什么风险.md"
+    answer_section: "日志既要能复盘，也不能变成新的泄露源"
     cluster: computer-use-audit
 
   - id: q-tool-chain-exfiltration-001
@@ -1999,6 +2218,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/06-工具与Function-Calling/05-代码执行和Computer-Use有什么风险.md"
+    answer_section: "一次“整理报销”怎样走到危险边缘"
     cluster: tool-chain-data-exfiltration
 
   - id: q-copilot-agent-mode-001
@@ -2008,6 +2228,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/07-Agent/07-从AI-Embedded和Copilot到Agent.md"
+    answer_section: "Copilot 不是一种模型"
     cluster: copilot-model-agent-mode
 
   - id: q-copilot-env-001
@@ -2017,6 +2238,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/07-Agent/07-从AI-Embedded和Copilot到Agent.md"
+    answer_section: "Coding Copilot 为什么容易跨过边界"
     cluster: copilot-sensitive-file-boundary
 
   - id: q-shell-terminal-001
@@ -2026,6 +2248,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/11-Coding-Agent/02-Shell和Command是什么.md"
+    answer_section: "Terminal、Console、CLI 分别指什么"
     cluster: shell-terminal-command
 
   - id: q-knowledge-graph-vector-001
@@ -2035,6 +2258,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/08-RAG与知识库/06-知识图谱和向量数据库有什么区别.md"
+    answer_section: "用“哪个公司供应哪种芯片”看差别"
     cluster: knowledge-graph-vs-vector-database
 
   - id: q-symmetry-same-value-001
@@ -2044,6 +2268,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/03-模型原理与训练/04-为什么参数不能全部初始化成一样.md"
+    answer_section: "两个单元为什么会一直一样"
     cluster: symmetry-breaking-initialization
 
   - id: q-model-format-conversion-001
@@ -2053,6 +2278,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/03-模型原理与训练/09-safetensors和GGUF是什么.md"
+    answer_section: "为什么不能只改扩展名"
     cluster: safetensors-gguf-conversion
 
   - id: q-memorization-verbatim-001
@@ -2062,6 +2288,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/04-模型能力/02-记忆训练数据和泛化有什么区别.md"
+    answer_section: "记住一句话，不等于学会一类问题"
     cluster: memorization-vs-generalization
 
   - id: q-tot-cot-001
@@ -2071,6 +2298,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/04-模型能力/06-思维树思维链和ReAct有什么区别.md"
+    answer_section: "什么时候多路径搜索值得"
     cluster: tree-of-thoughts-vs-chain-of-thought
 
   - id: q-compression-methods-001
@@ -2080,6 +2308,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/03-模型原理与训练/13-剪枝量化和蒸馏有什么区别.md"
+    answer_section: "从部署约束倒推选择"
     cluster: model-compression-method-selection
 
   - id: q-codex-remote-approval-001
@@ -2089,6 +2318,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/11-Coding-Agent/10-Codex产品案例.md"
+    answer_section: "远端等待批准却没有操作入口"
     cluster: codex-cross-surface-approval
 
   - id: q-claude-code-permission-deadlock-001
@@ -2098,6 +2328,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/11-Coding-Agent/11-Claude-Code产品案例.md"
+    answer_section: "非交互任务被拒绝，怎样继续"
     cluster: claude-code-permission-deadlock
 
   - id: q-cursor-workspace-boundary-forum-001
@@ -2107,6 +2338,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/11-Coding-Agent/12-Cursor产品案例.md"
+    answer_section: "编辑器上下文不等于权限边界"
     cluster: cursor-workspace-boundary
 
 
@@ -2126,6 +2358,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/03-模型原理与训练/15-一个Token一个Token地生成是唯一的办法吗.md"
+    answer_section: "粗到细生成怎样减少串行步骤"
     cluster: non-autoregressive-generation
 
   - id: q-diffusion-lm-001
@@ -2135,6 +2368,7 @@ questions:
     priority: medium
     status: answered
     answer_path: "docs/03-模型原理与训练/15-一个Token一个Token地生成是唯一的办法吗.md"
+    answer_section: "掩码扩散可以从多个空位开始"
     cluster: non-autoregressive-generation
 
   - id: q-memory-write-policy-001
@@ -2144,6 +2378,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/12-Memory/02-Agent的长期记忆是怎样实现的.md"
+    answer_section: "记什么、忘什么，谁能删"
     cluster: memory-write-policy
 
   - id: q-memory-vs-rag-001
@@ -2153,6 +2388,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/12-Memory/02-Agent的长期记忆是怎样实现的.md"
+    answer_section: "什么时候用记忆，什么时候用 RAG"
     cluster: memory-vs-rag
 
   - id: q-memory-native-vs-external-001
@@ -2162,6 +2398,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/12-Memory/02-Agent的长期记忆是怎样实现的.md"
+    answer_section: "把记忆做进模型里，能取代数据库吗"
     cluster: memory-native-vs-external
 
   - id: q-harness-self-evolution-001
@@ -2170,7 +2407,8 @@ questions:
     difficulty: advanced
     priority: high
     status: answered
-    answer_path: "docs/11-Coding-Agent/04-Coding-Agent是什么.md"
+    answer_path: "docs/11-Coding-Agent/14-Coding-Agent的运行框架怎样改进.md"
+    answer_section: "没有标准答案，怎样判断改动有用"
     cluster: harness-self-evolution
 
   - id: q-harness-self-evolution-002
@@ -2179,7 +2417,8 @@ questions:
     difficulty: advanced
     priority: medium
     status: answered
-    answer_path: "docs/11-Coding-Agent/04-Coding-Agent是什么.md"
+    answer_path: "docs/11-Coding-Agent/14-Coding-Agent的运行框架怎样改进.md"
+    answer_section: "改框架还是训练模型"
     cluster: harness-self-evolution
 
   - id: q-harness-reliability-001
@@ -2188,7 +2427,8 @@ questions:
     difficulty: advanced
     priority: high
     status: answered
-    answer_path: "docs/11-Coding-Agent/04-Coding-Agent是什么.md"
+    answer_path: "docs/11-Coding-Agent/15-怎样评测Coding-Agent的可靠性.md"
+    answer_section: "任务成功就说明 Harness 可靠吗"
     cluster: harness-reliability
 
   - id: q-harness-reliability-002
@@ -2197,7 +2437,8 @@ questions:
     difficulty: advanced
     priority: medium
     status: answered
-    answer_path: "docs/11-Coding-Agent/04-Coding-Agent是什么.md"
+    answer_path: "docs/11-Coding-Agent/14-Coding-Agent的运行框架怎样改进.md"
+    answer_section: "同一个 Skill，换个模型为什么会退步"
     cluster: harness-reliability
 
   - id: q-proactive-agent-001
@@ -2207,6 +2448,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/07-Agent/08-主动式智能体是什么.md"
+    answer_section: "一个主动闭环长什么样"
     cluster: proactive-agent
 
   - id: q-proactive-agent-002
@@ -2216,6 +2458,7 @@ questions:
     priority: medium
     status: answered
     answer_path: "docs/07-Agent/08-主动式智能体是什么.md"
+    answer_section: "触发之后：问用户、查环境，还是直接行动"
     cluster: proactive-agent
 
   - id: q-eval-budget-001
@@ -2224,7 +2467,8 @@ questions:
     difficulty: advanced
     priority: high
     status: answered
-    answer_path: "docs/11-Coding-Agent/04-Coding-Agent是什么.md"
+    answer_path: "docs/11-Coding-Agent/14-Coding-Agent的运行框架怎样改进.md"
+    answer_section: "有限的评测预算花在哪里"
     cluster: eval-budget
 
   - id: q-eval-budget-002
@@ -2233,7 +2477,8 @@ questions:
     difficulty: advanced
     priority: medium
     status: answered
-    answer_path: "docs/11-Coding-Agent/04-Coding-Agent是什么.md"
+    answer_path: "docs/11-Coding-Agent/14-Coding-Agent的运行框架怎样改进.md"
+    answer_section: "有限的评测预算花在哪里"
     cluster: eval-budget
 
   - id: q-prefix-exec-001
@@ -2242,7 +2487,8 @@ questions:
     difficulty: advanced
     priority: high
     status: answered
-    answer_path: "docs/11-Coding-Agent/04-Coding-Agent是什么.md"
+    answer_path: "docs/11-Coding-Agent/15-怎样评测Coding-Agent的可靠性.md"
+    answer_section: "两次都成功，怎样分辨哪次中间走错了"
     cluster: prefix-executability
 
   - id: q-prefix-exec-002
@@ -2251,7 +2497,8 @@ questions:
     difficulty: advanced
     priority: medium
     status: answered
-    answer_path: "docs/11-Coding-Agent/04-Coding-Agent是什么.md"
+    answer_path: "docs/11-Coding-Agent/15-怎样评测Coding-Agent的可靠性.md"
+    answer_section: "事先检查计划值不值"
     cluster: prefix-executability
 
   - id: q-coral-self-alloc-001
@@ -2261,6 +2508,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/11-Coding-Agent/13-上下文压缩Compaction是什么.md"
+    answer_section: "当压缩的触发权交给 Agent"
     cluster: coral-context-self-allocation
 
   - id: q-coral-self-alloc-002
@@ -2270,6 +2518,7 @@ questions:
     priority: medium
     status: answered
     answer_path: "docs/11-Coding-Agent/13-上下文压缩Compaction是什么.md"
+    answer_section: "重置后还靠什么查错"
     cluster: coral-context-self-allocation
 
   - id: q-decode-length-001
@@ -2279,6 +2528,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/03-模型原理与训练/14-为什么ChatGPT的字是一个一个蹦出来的.md"
+    answer_section: "回答长度为什么难以提前预测"
     cluster: decode-length-prediction
 
   - id: q-decode-length-002
@@ -2288,6 +2538,7 @@ questions:
     priority: medium
     status: answered
     answer_path: "docs/03-模型原理与训练/14-为什么ChatGPT的字是一个一个蹦出来的.md"
+    answer_section: "MAE 为 80 就一定胜过 260 吗"
     cluster: decode-length-prediction
 
   - id: q-interdep-specs-001
@@ -2296,7 +2547,8 @@ questions:
     difficulty: advanced
     priority: high
     status: answered
-    answer_path: "docs/11-Coding-Agent/04-Coding-Agent是什么.md"
+    answer_path: "docs/11-Coding-Agent/15-怎样评测Coding-Agent的可靠性.md"
+    answer_section: "训练任务怎样逼出跨步骤推理"
     cluster: interdependent-specs
 
   - id: q-interdep-specs-002
@@ -2305,7 +2557,8 @@ questions:
     difficulty: advanced
     priority: medium
     status: answered
-    answer_path: "docs/11-Coding-Agent/04-Coding-Agent是什么.md"
+    answer_path: "docs/11-Coding-Agent/15-怎样评测Coding-Agent的可靠性.md"
+    answer_section: "测试为什么会放过错误、误杀正确"
     cluster: interdependent-specs
 
 
@@ -2315,7 +2568,8 @@ questions:
     difficulty: advanced
     priority: high
     status: answered
-    answer_path: "docs/11-Coding-Agent/04-Coding-Agent是什么.md"
+    answer_path: "docs/11-Coding-Agent/15-怎样评测Coding-Agent的可靠性.md"
+    answer_section: "基准为什么需要维护"
     cluster: benchmark-maintenance-debt
 
   - id: q-bench-debt-002
@@ -2324,7 +2578,8 @@ questions:
     difficulty: advanced
     priority: high
     status: answered
-    answer_path: "docs/11-Coding-Agent/04-Coding-Agent是什么.md"
+    answer_path: "docs/11-Coding-Agent/15-怎样评测Coding-Agent的可靠性.md"
+    answer_section: "分数突然升高，先查什么"
     cluster: benchmark-maintenance-debt
 
   - id: q-instr-debt-001
@@ -2334,6 +2589,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/11-Coding-Agent/08-项目上下文是什么.md"
+    answer_section: "指令文件为什么会过期：维护债的利息"
     cluster: instruction-documentation-debt
 
   - id: q-instr-debt-002
@@ -2343,6 +2599,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/11-Coding-Agent/08-项目上下文是什么.md"
+    answer_section: "过期路径该删掉还是改对"
     cluster: instruction-documentation-debt
 
   - id: q-bench-debt-003
@@ -2351,7 +2608,8 @@ questions:
     difficulty: advanced
     priority: medium
     status: answered
-    answer_path: "docs/11-Coding-Agent/04-Coding-Agent是什么.md"
+    answer_path: "docs/11-Coding-Agent/15-怎样评测Coding-Agent的可靠性.md"
+    answer_section: "模型裁判的判断能信到什么程度"
     cluster: benchmark-maintenance-debt
 
   - id: q-bench-debt-004
@@ -2360,7 +2618,8 @@ questions:
     difficulty: advanced
     priority: medium
     status: answered
-    answer_path: "docs/11-Coding-Agent/04-Coding-Agent是什么.md"
+    answer_path: "docs/11-Coding-Agent/15-怎样评测Coding-Agent的可靠性.md"
+    answer_section: "引用分数时，版本和预算为什么缺一不可"
     cluster: benchmark-maintenance-debt
   - id: q-hier-sparse-001
     question: "FlashAttention 已经很快了，为什么上下文到百万 Token 还是非上稀疏注意力不可？两者优化的到底是不是同一件事？"
@@ -2369,6 +2628,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/03-模型原理与训练/19-GPU显存和推理瓶颈.md"
+    answer_section: "超长上下文一定要用稀疏注意力吗"
     cluster: hierarchical-sparse-attention
 
   - id: q-hier-sparse-002
@@ -2378,15 +2638,17 @@ questions:
     priority: medium
     status: answered
     answer_path: "docs/03-模型原理与训练/19-GPU显存和推理瓶颈.md"
+    answer_section: "索引器也要打分，树形索引怎么省事"
     cluster: hierarchical-sparse-attention
 
   - id: q-grpo-rlvr-001
-    question: "深度求索训练报告里的 GRPO 到底是什么？它和 PPO 相比省掉了什么，为什么开源训练都爱用它？"
+    question: "深度求索训练报告里的 GRPO 到底是什么？它和 PPO 相比省掉了什么，为什么有些公开的训练方案会用它？"
     concepts: ["verifiable-reward-rl"]
     difficulty: beginner
     priority: high
     status: answered
     answer_path: "docs/03-模型原理与训练/16-GRPO和RLVR是什么.md"
+    answer_section: "GRPO 省掉什么，又多做了什么"
     cluster: grpo-rlvr
 
   - id: q-grpo-rlvr-002
@@ -2396,6 +2658,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/03-模型原理与训练/16-GRPO和RLVR是什么.md"
+    answer_section: "有了标准答案，还需要人吗"
     cluster: grpo-rlvr
 
   - id: q-grpo-rlvr-003
@@ -2405,6 +2668,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/03-模型原理与训练/16-GRPO和RLVR是什么.md"
+    answer_section: "每道题应该采多少份"
     cluster: grpo-rlvr
 
   - id: q-grpo-rlvr-004
@@ -2414,6 +2678,7 @@ questions:
     priority: medium
     status: answered
     answer_path: "docs/03-模型原理与训练/16-GRPO和RLVR是什么.md"
+    answer_section: "有了标准答案，还需要人吗"
     cluster: grpo-rlvr
 
   - id: q-grpo-rlvr-005
@@ -2423,6 +2688,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/03-模型原理与训练/16-GRPO和RLVR是什么.md"
+    answer_section: "什么时候减去组均值会改变训练方向"
     cluster: grpo-rlvr
 
   - id: q-grpo-rlvr-006
@@ -2432,6 +2698,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/03-模型原理与训练/16-GRPO和RLVR是什么.md"
+    answer_section: "两个答案为什么看不见多样性加分"
     cluster: grpo-rlvr
 
   - id: q-grpo-rlvr-007
@@ -2441,6 +2708,7 @@ questions:
     priority: medium
     status: answered
     answer_path: "docs/03-模型原理与训练/16-GRPO和RLVR是什么.md"
+    answer_section: "Team-GRPO 怎样恢复组目标的信号"
     cluster: grpo-rlvr
 
   - id: q-grpo-rlvr-008
@@ -2450,6 +2718,7 @@ questions:
     priority: medium
     status: answered
     answer_path: "docs/03-模型原理与训练/16-GRPO和RLVR是什么.md"
+    answer_section: "什么时候减去组均值会改变训练方向"
     cluster: grpo-rlvr
 
   - id: q-opd-grpo-001
@@ -2459,6 +2728,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/03-模型原理与训练/16-GRPO和RLVR是什么.md"
+    answer_section: "同源教师的五十倍怎么算"
     cluster: grpo-rlvr
 
   - id: q-opd-grpo-002
@@ -2468,6 +2738,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/03-模型原理与训练/16-GRPO和RLVR是什么.md"
+    answer_section: "多个领域合并时，为什么还有可能省"
     cluster: grpo-rlvr
 
   - id: q-opd-grpo-003
@@ -2477,6 +2748,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/03-模型原理与训练/16-GRPO和RLVR是什么.md"
+    answer_section: "为什么监督更密仍会越练越偏"
     cluster: grpo-rlvr
 
   - id: q-opd-grpo-004
@@ -2486,6 +2758,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/03-模型原理与训练/16-GRPO和RLVR是什么.md"
+    answer_section: "CoRD 怎样让学生遇到原本很少见的状态"
     cluster: grpo-rlvr
 
   - id: q-sparse-evict-001
@@ -2495,6 +2768,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/03-模型原理与训练/19-GPU显存和推理瓶颈.md"
+    answer_section: "哪一层来判断该保留哪些位置"
     cluster: hierarchical-sparse-attention
 
   - id: q-sparse-evict-002
@@ -2504,6 +2778,7 @@ questions:
     priority: medium
     status: answered
     answer_path: "docs/03-模型原理与训练/19-GPU显存和推理瓶颈.md"
+    answer_section: "多层共用一份缓存时，写入层就该负责打分吗"
     cluster: hierarchical-sparse-attention
 
   - id: q-sparse-evict-003
@@ -2513,6 +2788,7 @@ questions:
     priority: medium
     status: answered
     answer_path: "docs/03-模型原理与训练/19-GPU显存和推理瓶颈.md"
+    answer_section: "少读一些缓存，和驱逐一部分历史有什么区别"
     cluster: hierarchical-sparse-attention
 
   - id: q-sparse-evict-004
@@ -2522,6 +2798,7 @@ questions:
     priority: medium
     status: answered
     answer_path: "docs/03-模型原理与训练/19-GPU显存和推理瓶颈.md"
+    answer_section: "CISA 如何免训练改造已有模型"
     cluster: hierarchical-sparse-attention
 
   - id: q-mcphallu-001
@@ -2531,6 +2808,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/09-MCP/06-MCP和Agent有什么区别.md"
+    answer_section: "同一次排班请求里看分工"
     cluster: mcp-agent-hallucination
 
   - id: q-mcphallu-002
@@ -2540,6 +2818,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/09-MCP/06-MCP和Agent有什么区别.md"
+    answer_section: "目标做不到时，什么时候停"
     cluster: mcp-agent-hallucination
 
   - id: q-mcphallu-003
@@ -2549,6 +2828,7 @@ questions:
     priority: medium
     status: answered
     answer_path: "docs/09-MCP/06-MCP和Agent有什么区别.md"
+    answer_section: "为什么用过正确工具，结果仍然错"
     cluster: mcp-agent-hallucination
 
   - id: q-mcphallu-004
@@ -2558,6 +2838,7 @@ questions:
     priority: medium
     status: answered
     answer_path: "docs/09-MCP/06-MCP和Agent有什么区别.md"
+    answer_section: "选模型时，总分能说明什么"
     cluster: mcp-agent-hallucination
   - id: q-skillware-001
     question: "把 Skill 从 Markdown 说明书改成带类型契约和测试的代码能力包，是不是就万无一失了？"
@@ -2566,6 +2847,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/10-Skill/04-MCP和Skill有什么区别.md"
+    answer_section: "把说明书改成软件包就万无一失了吗"
     cluster: skillware-capability-bundle
 
   - id: q-skillware-002
@@ -2575,6 +2857,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/10-Skill/04-MCP和Skill有什么区别.md"
+    answer_section: "为什么小模型加上能力包也可能领先"
     cluster: skillware-capability-bundle
 
   - id: q-ma-state-align-001
@@ -2584,6 +2867,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/07-Agent/06-多Agent协作是什么.md"
+    answer_section: "共享状态人人都在写，为什么还是对不齐"
     cluster: multi-agent-state-alignment
 
   - id: q-ma-handoff-integrity-001
@@ -2593,6 +2877,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/07-Agent/06-多Agent协作是什么.md"
+    answer_section: "交接清单能保证需求一条没丢吗？"
     cluster: multi-agent-state-alignment
 
   - id: q-ma-budget-001
@@ -2602,6 +2887,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/07-Agent/06-多Agent协作是什么.md"
+    answer_section: "同样的预算，多 Agent 到底赢在哪一步"
     cluster: multi-agent-budget-parity
 
   - id: q-ma-budget-002
@@ -2611,6 +2897,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/07-Agent/06-多Agent协作是什么.md"
+    answer_section: "同一份材料，多讨论几轮会有新信息吗？"
     cluster: multi-agent-budget-parity
 
   - id: q-ma-budget-003
@@ -2620,6 +2907,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/07-Agent/06-多Agent协作是什么.md"
+    answer_section: "同一份材料，多讨论几轮会有新信息吗？"
     cluster: multi-agent-budget-parity
 
   - id: q-durable-agent-001
@@ -2629,6 +2917,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/11-Coding-Agent/04-Coding-Agent是什么.md"
+    answer_section: "跑了几小时的 Agent 靠什么活着"
     cluster: durable-agent-harness
 
   - id: q-durable-agent-002
@@ -2638,6 +2927,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/11-Coding-Agent/04-Coding-Agent是什么.md"
+    answer_section: "跑了几小时的 Agent 靠什么活着"
     cluster: durable-agent-harness
 
   - id: q-kvreuse-001
@@ -2647,6 +2937,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/03-模型原理与训练/14-为什么ChatGPT的字是一个一个蹦出来的.md"
+    answer_section: "模型更新之后，旧缓存还能用吗"
     cluster: kv-cache-cross-version-reuse
 
   - id: q-kvreuse-002
@@ -2656,6 +2947,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/03-模型原理与训练/14-为什么ChatGPT的字是一个一个蹦出来的.md"
+    answer_section: "首个 Token 一样，后面也一样吗"
     cluster: kv-cache-cross-version-reuse
 
   - id: q-kvreuse-003
@@ -2665,6 +2957,7 @@ questions:
     priority: medium
     status: answered
     answer_path: "docs/03-模型原理与训练/14-为什么ChatGPT的字是一个一个蹦出来的.md"
+    answer_section: "用节省的时间衡量代价"
     cluster: kv-cache-cross-version-reuse
 
   - id: q-pcmeta-001
@@ -2674,6 +2967,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/03-模型原理与训练/19-GPU显存和推理瓶颈.md"
+    answer_section: "高峰过去了，前缀缓存为什么还可能持续失效"
     cluster: prefix-cache-metastability
 
   - id: q-pcmeta-002
@@ -2683,6 +2977,7 @@ questions:
     priority: medium
     status: answered
     answer_path: "docs/03-模型原理与训练/19-GPU显存和推理瓶颈.md"
+    answer_section: "容量为什么要看活跃会话的 Token 总量"
     cluster: prefix-cache-metastability
 
   - id: q-pcmeta-003
@@ -2692,6 +2987,7 @@ questions:
     priority: medium
     status: answered
     answer_path: "docs/03-模型原理与训练/19-GPU显存和推理瓶颈.md"
+    answer_section: "暂停部分老会话，和只限制新会话有何区别"
     cluster: prefix-cache-metastability
 
   - id: q-mdesign-001
@@ -2701,6 +2997,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/12-Memory/02-Agent的长期记忆是怎样实现的.md"
+    answer_section: "记忆系统的设计能自动搜索吗"
     cluster: memory-design-search
 
   - id: q-mdesign-002
@@ -2710,6 +3007,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/12-Memory/02-Agent的长期记忆是怎样实现的.md"
+    answer_section: "已有短笔记，为什么还要回查原文"
     cluster: memory-design-search
 
   - id: q-mdesign-003
@@ -2719,6 +3017,7 @@ questions:
     priority: medium
     status: answered
     answer_path: "docs/12-Memory/02-Agent的长期记忆是怎样实现的.md"
+    answer_section: "怎样按问题意图组合证据"
     cluster: memory-design-search
 
   - id: q-ma-weakest-001
@@ -2728,6 +3027,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/07-Agent/06-多Agent协作是什么.md"
+    answer_section: "编排器很强，为什么仍会跟着错误摘要走？"
     cluster: multi-agent-weakest-link
 
   - id: q-ma-weakest-002
@@ -2737,6 +3037,7 @@ questions:
     priority: high
     status: answered
     answer_path: "docs/07-Agent/06-多Agent协作是什么.md"
+    answer_section: "编排器很强，为什么仍会跟着错误摘要走？"
     cluster: multi-agent-weakest-link
 
   - id: q-ma-weakest-003
@@ -2746,4 +3047,5 @@ questions:
     priority: medium
     status: answered
     answer_path: "docs/07-Agent/06-多Agent协作是什么.md"
+    answer_section: "编排器很强，为什么仍会跟着错误摘要走？"
     cluster: multi-agent-weakest-link

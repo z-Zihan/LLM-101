@@ -142,23 +142,33 @@ export function publicGraph(graph, article) {
   return { concepts, relations }
 }
 
-export function publicQuestions(rows, article, concepts) {
+export function publicQuestions(rows, article, concepts, headings = new Map()) {
   lookup(rows, (q) => q.id, '问题 ID')
-  return rows.map(({ id, question, difficulty, concepts: refs, status, answer_path }) => {
-    const from = '真实问题库.yml ' + id
-    if (
-      ![id, question, difficulty, status].every((v) => typeof v === 'string' && v.trim()) ||
-      !Array.isArray(refs) ||
-      !refs.length ||
-      refs.some((ref) => typeof ref !== 'string')
-    ) {
-      throw Error(from + ' 公开字段类型有误')
+  return rows.map(
+    ({ id, question, difficulty, concepts: refs, status, answer_path, answer_section }) => {
+      const from = '真实问题库.yml ' + id
+      if (
+        ![id, question, difficulty, status].every((v) => typeof v === 'string' && v.trim()) ||
+        !Array.isArray(refs) ||
+        !refs.length ||
+        refs.some((ref) => typeof ref !== 'string')
+      ) {
+        throw Error(from + ' 公开字段类型有误')
+      }
+      for (const ref of refs) concepts(ref, from)
+      if (status !== 'planned' && !answer_path) throw Error(from + ' 缺少答案')
+      const answer = answer_path ? article(answer_path, from).id : null
+      const record = { id, question, difficulty, concepts: refs, status, answer }
+      if (answer_section != null && answer_section !== '') {
+        const anchor = headings.get(answer)?.get(answer_section)
+        const source = from + ' ' + answer_path + ' → ' + answer_section
+        if (anchor === null) throw Error(source + ' 有多个同名小节')
+        if (!anchor) throw Error(source + ' 未找到有效的二级或三级标题')
+        record.anchor = anchor
+      }
+      return record
     }
-    for (const ref of refs) concepts(ref, from)
-    if (status !== 'planned' && !answer_path) throw Error(from + ' 缺少答案')
-    const answer = answer_path ? article(answer_path, from).id : null
-    return { id, question, difficulty, concepts: refs, status, answer }
-  })
+  )
 }
 
 // Some concepts are intentionally broad (e.g. compression includes pruning,

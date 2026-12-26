@@ -317,7 +317,7 @@ test('目录跳转后继续下滑，刷新优先最近段落，旧链接仍可�
 })
 
 test('加载失败保留图位，重试放大，浏览器返回只关闭图片', async ({ page }) => {
-  await page.route('**/token-bpe-embedding.png', (route) => route.abort(), { times: 1 })
+  await page.route('**/token-bpe-embedding.svg', (route) => route.abort(), { times: 1 })
   await enter(page)
   const image = page.locator('.prose img').first()
   await expect(image).toHaveAttribute('data-failed', '')
@@ -338,7 +338,7 @@ test('加载失败保留图位，重试放大，浏览器返回只关闭图片',
 })
 
 test('图片失败后键盘重试可恢复查看器入口', async ({ page }) => {
-  await page.route('**/token-bpe-embedding.png', (route) => route.abort(), { times: 1 })
+  await page.route('**/token-bpe-embedding.svg', (route) => route.abort(), { times: 1 })
   await enter(page)
   const image = page.locator('.prose img').first()
   const prompt = page.getByText('图片加载失败，点按重试', { exact: true })
@@ -359,7 +359,7 @@ test.describe('连续断图', () => {
   test.use({ serviceWorkers: 'block' })
   test('图片连续失败后键盘重试可恢复查看器入口', async ({ page }) => {
     const attempts = []
-    await page.route('**/token-bpe-embedding.png*', (route) => {
+    await page.route('**/token-bpe-embedding.svg*', (route) => {
       attempts.push(route.request().url())
       return attempts.length < 3 ? route.abort() : route.continue()
     })

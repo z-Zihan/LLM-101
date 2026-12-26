@@ -8,7 +8,7 @@ from collections import defaultdict
 from pathlib import Path
 
 from knowledge_graph_lib import load_graph
-from question_lib import load_questions
+from question_lib import answer_url, load_questions
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -43,8 +43,12 @@ def mermaid_id(concept_id: str) -> str:
 
 
 def page_title(path: str) -> str:
-    """从文件名得到标题，如 05-Attention到底是什么.md → Attention到底是什么。"""
-    return re.sub(r"^\d+-", "", Path(path).stem)
+    """与阅读站一样取正文一级标题，避免文件名与课程导航不一致。"""
+    source = (ROOT / path).read_text(encoding="utf-8")
+    heading = re.search(r"^# (.+)$", source, re.MULTILINE)
+    if not heading:
+        raise ValueError(f"{path} 缺少一级标题")
+    return heading.group(1).strip()
 
 
 def grouped_outline(paths: list[str]) -> list[str]:
@@ -85,11 +89,13 @@ def main() -> None:
         "> 本页由 [`知识网络.yml`](./知识网络.yml) 自动生成，请勿手工编辑。",
         "> 重新生成：`python3 scripts/build_knowledge_graph.py`",
         "",
-        "这里适合已经知道自己想学什么的读者。第一次接触 AI，请先从 README 的默认学习路线开始。",
+        f"这里收录 {len(concepts)} 个概念和 {len(graph['relations'])} 条关系。"
+        "初次阅读可以从 [README](./README.md) 选择入口。",
         "",
         "## 主学习路线",
         "",
-        "适合第一次从头学习。路线只保留会明显影响后续理解的概念。下面先给整条链的速览，再给出按阶段分组的逐篇清单——迷路时回到这里就能恢复位置。",
+        f"主线有 {len(graph['main_path'])} 个概念，同篇合并后共 "
+        f"{len({by_id[cid]['path'] for cid in graph['main_path']})} 篇。下方按阅读顺序列出正文。",
         "",
         " → ".join(link(by_id[item]) for item in graph["main_path"]),
         "",
@@ -115,7 +121,7 @@ def main() -> None:
         cid = node["id"]
         prerequisites = "、".join(link(by_id[item]) for item in node.get("prerequisites", [])) or "—"
         relations = []
-        for item in outgoing[cid][:3]:
+        for item in outgoing[cid]:
             relations.append(f"{item['relation']} {link(by_id[item['to']])}")
         for item in incoming[cid][:2]:
             relations.append(f"{link(by_id[item['from']])} {item['relation']}它")
@@ -123,8 +129,9 @@ def main() -> None:
         questions = []
         for question_id in node.get("questions", [])[:3]:
             question = by_question[question_id]
-            if question.get("answer_path"):
-                questions.append(f"[{question['question']}](./{question['answer_path']})")
+            url = answer_url(question, ROOT)
+            if url:
+                questions.append(f"[{question['question']}]({url})")
             else:
                 questions.append(question["question"])
         question_text = "<br>".join(questions) or "—"
@@ -138,6 +145,7 @@ def main() -> None:
     group_order = [
         "AI与模型",
         "模型训练",
+        "模型局限",
         "推理与Token",
         "RAG与知识",
         "Tool与Agent",
@@ -146,6 +154,7 @@ def main() -> None:
         "Memory",
         "硬件",
     ]
+    group_order.extend(group for group in groups if group not in group_order)
     lines.extend(["", "## 按专题探索", ""])
     for index, group in enumerate(group_order, 1):
         member_ids = groups.get(group, [])

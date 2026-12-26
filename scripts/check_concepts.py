@@ -13,6 +13,28 @@ from knowledge_graph_lib import load_graph
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def check_dependencies(by_id: dict, errors: list[str]) -> None:
+    """只检查必须先学的关系。普通推荐允许双向链接。"""
+    done = set()
+    visiting = []
+
+    def visit(cid: str) -> None:
+        if cid not in by_id or cid in done:
+            return
+        if cid in visiting:
+            cycle = visiting[visiting.index(cid):] + [cid]
+            errors.append("前置知识循环：" + " → ".join(cycle))
+            return
+        visiting.append(cid)
+        for dependency in by_id[cid].get("prerequisites", []):
+            visit(dependency)
+        visiting.pop()
+        done.add(cid)
+
+    for cid in by_id:
+        visit(cid)
+
+
 def main() -> int:
     graph = load_graph(ROOT / "知识网络.yml")
     concepts = graph["concepts"]
@@ -71,6 +93,13 @@ def main() -> int:
         duplicates = [key for key, count in Counter(route).items() if count > 1]
         if duplicates:
             errors.append(f"{route_name} 有重复概念：{', '.join(duplicates)}")
+
+    check_dependencies(by_id, errors)
+    for route_name, category in (("main_path", "Main"), ("extended_path", "Extended")):
+        route_ids = set(graph[route_name])
+        tagged = {node["id"] for node in concepts if node.get("path_type") == category}
+        for cid in sorted(route_ids ^ tagged):
+            errors.append(f"{route_name} 和 path_type={category} 标记不一致：{cid}")
 
     main_position = {concept_id: index for index, concept_id in enumerate(graph["main_path"])}
     for concept_id in graph["main_path"]:

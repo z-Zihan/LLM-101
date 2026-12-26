@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="408" height="350" viewBox="0 0 408 350" role="img" aria-labelledby="title description">
+  <title id="title">压缩后，窗口里多了多少空间？</title>
+  <desc id="description">示例中同一个窗口的占用比例从 92% 降至 22%。空闲比例从 8% 增至 78%，新增 70 个百分点。把长日志换成可回查的位置，同时保留原始约束和决策理由。</desc>
+  <rect width="408" height="350" rx="14" fill="#f3f6fb"/>
+  <g font-family="system-ui, sans-serif" fill="#142d4b" font-size="17">
+    <text x="20" y="34" font-size="21" font-weight="700">压缩后，窗口里多了多少空间？</text>
+    <text x="20" y="61" fill="#415574" font-size="16">假设窗口大小不变，整条代表 100%。</text>
+
+    <text x="29" y="99" font-weight="700">压缩前</text>
+    <text x="120" y="99" fill="#21549a">已用 92%</text>
+    <text x="379" y="99" text-anchor="end">空闲 8%</text>
+    <rect x="29" y="110" width="322" height="19" fill="#275b9b"/>
+    <rect x="351" y="110" width="28" height="19" fill="#ccd6e5"/>
+
+    <text x="29" y="164" font-weight="700">压缩后</text>
+    <text x="120" y="164" fill="#21549a">已用 22%</text>
+    <text x="379" y="164" text-anchor="end">空闲 78%</text>
+    <rect x="29" y="175" width="77" height="19" fill="#275b9b"/>
+    <rect x="106" y="175" width="245" height="19" fill="#13806a"/>
+    <rect x="351" y="175" width="28" height="19" fill="#ccd6e5"/>
+    <path d="M106 200v7h245v-7" fill="none" stroke="#086652" stroke-width="1.5"/>
+    <text x="228.5" y="231" text-anchor="middle" fill="#086652" font-weight="700">新增可用空间 70 个百分点</text>
+
+    <rect x="16" y="250" width="376" height="85" rx="9" fill="#ffffff"/>
+    <text x="29" y="278" fill="#21549a" font-weight="700">保留</text>
+    <text x="88" y="278">原话“生产环境只支持 v1”</text>
+    <text x="29" y="311" fill="#086652" font-weight="700">精简</text>
+    <text x="88" y="311">长日志换成测试结果和文件位置</text>
+  </g>
+</svg>

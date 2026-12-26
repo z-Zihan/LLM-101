@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="408" height="932" viewBox="0 0 408 932" role="img" aria-labelledby="title description">
+  <title id="title">主学习路线 · 32 篇</title>
+  <desc id="description">按课次阅读，文件名中的数字只用于整理专题。</desc>
+  <rect width="408" height="932" fill="#f3f6fb" rx="14"/>
+  <g font-family="system-ui, sans-serif">
+  <text x="18" y="30" font-size="20" fill="#142d4b" font-weight="700">主学习路线 · 32 篇</text>
+  <text x="18" y="56" font-size="15" fill="#415574">按课次阅读，文件名中的数字只用于整理专题。</text>
+  <rect x="12" y="73" width="384" height="90" fill="white" rx="10"/>
+  <text x="25" y="98" font-size="17" fill="#21549a" font-weight="700">1   第 1–6 篇  ·  模型</text>
+  <text x="25" y="125" font-size="16" fill="#3b4e68">垃圾邮件是怎样被挑出来的？</text>
+  <text x="25" y="149" font-size="17" fill="#142d4b" font-weight="700">AI 与机器学习 → 模型 → GPT → 参数</text>
+  <rect x="12" y="172" width="384" height="90" fill="white" rx="10"/>
+  <text x="25" y="197" font-size="17" fill="#21549a" font-weight="700">2   第 7–10 篇  ·  输入</text>
+  <text x="25" y="224" font-size="16" fill="#3b4e68">同一句话怎样变成模型能算的数？</text>
+  <text x="25" y="248" font-size="17" fill="#142d4b" font-weight="700">提示 → Token → 向量 → 上下文</text>
+  <rect x="12" y="271" width="384" height="90" fill="white" rx="10"/>
+  <text x="25" y="296" font-size="17" fill="#21549a" font-weight="700">3   第 11–14 篇  ·  结构</text>
+  <text x="25" y="323" font-size="16" fill="#3b4e68">一个位置怎样用到前面的词？</text>
+  <text x="25" y="347" font-size="17" fill="#142d4b" font-weight="700">模型的诞生 → 架构 → 注意力</text>
+  <rect x="12" y="370" width="384" height="90" fill="white" rx="10"/>
+  <text x="25" y="395" font-size="17" fill="#21549a" font-weight="700">4   第 15–18 篇  ·  训练与生成</text>
+  <text x="25" y="422" font-size="16" fill="#3b4e68">同一个预测，接下来有哪两种用法？</text>
+  <text x="25" y="446" font-size="17" fill="#142d4b" font-weight="700">下一个词元 → 损失 → 训练、推理与生成</text>
+  <rect x="12" y="469" width="384" height="90" fill="white" rx="10"/>
+  <text x="25" y="494" font-size="17" fill="#21549a" font-weight="700">5   第 19–23 篇  ·  能力与验证</text>
+  <text x="25" y="521" font-size="16" fill="#3b4e68">答对一次，换个问法还行吗？</text>
+  <text x="25" y="545" font-size="17" fill="#142d4b" font-weight="700">泛化 → 推理能力 → 幻觉 → 查证</text>
+  <rect x="12" y="568" width="384" height="90" fill="white" rx="10"/>
+  <text x="25" y="593" font-size="17" fill="#21549a" font-weight="700">6   第 24–26 篇  ·  行动</text>
+  <text x="25" y="620" font-size="16" fill="#3b4e68">谁真正执行了操作？</text>
+  <text x="25" y="644" font-size="17" fill="#142d4b" font-weight="700">API → 工具 → Agent</text>
+  <rect x="12" y="667" width="384" height="90" fill="white" rx="10"/>
+  <text x="25" y="692" font-size="17" fill="#21549a" font-weight="700">7   第 27–30 篇  ·  资料和连接</text>
+  <text x="25" y="719" font-size="16" fill="#3b4e68">怎样找到资料，接入工具，复用做法？</text>
+  <text x="25" y="743" font-size="17" fill="#142d4b" font-weight="700">RAG → 知识库 → MCP → Skill</text>
+  <rect x="12" y="766" width="384" height="90" fill="white" rx="10"/>
+  <text x="25" y="791" font-size="17" fill="#086652" font-weight="700">8   第 31–32 篇  ·  编程与记忆</text>
+  <text x="25" y="818" font-size="16" fill="#3b4e68">改动怎样验收？旧消息怎样重新起作用？</text>
+  <text x="25" y="842" font-size="17" fill="#142d4b" font-weight="700">Coding Agent → 聊天记录</text>
+  <text x="18" y="891" font-size="15" fill="#274569">只看内部原理，可选第 8、15、14、16、18 篇。</text>
+  <text x="18" y="915" font-size="15" fill="#274569">硬件、评测和历史专题都可以按需选读。</text>
+  </g>
+</svg>

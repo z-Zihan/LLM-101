@@ -37,8 +37,35 @@ test('全站搜索按别名定位文章、按题面定位问题，支持中文�
   await input.press('Enter')
   await expect(page).toHaveURL(/questions\.html\?id=q-parameter-data-001$/)
   await expect(page.locator('.question h2')).toHaveText('参数量就是训练数据吗？')
-  await page.getByRole('link', { name: '查看答案' }).click()
+  const answer = page.getByRole('link', { name: '查看答案' })
+  const href = new URL(await answer.getAttribute('href'), page.url())
+  await answer.click()
   await expect(page.locator('.prose h1')).toHaveText('参数量和训练数据有什么区别？')
+  expect(href.hash).toBeTruthy()
+  await expect.poll(() => readable(new URL(page.url()).hash)).toBe(readable(href.hash))
+  const heading = page.locator('.prose :is(h2,h3)[id="' + readable(href.hash.slice(1)) + '"]')
+  await expect(heading).toBeInViewport()
+})
+
+test('答案位于开篇时，即使以前读到文末也从开头显示', async ({ page }) => {
+  const path = './questions.html?id=q-hallucination-001'
+  const answer = page.locator('.question a')
+  await open(page, path)
+  await expect(page.locator('.question h2')).toHaveText(['幻觉是啥意思？'])
+  await expect(answer).toHaveAttribute('href', /\?start=1$/)
+  const article = new URL(await answer.getAttribute('href'), page.url())
+  article.search = ''
+  await page.goto(article.href)
+  await page.locator('.reader[data-ready]').waitFor()
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight))
+  await expect(page.locator('.prose h1')).not.toBeInViewport()
+  await expect.poll(() => page.evaluate(() => localStorage.getItem('llm101:v2:records'))).toBeTruthy()
+  await open(page, path)
+  await expect(page.locator('.question h2')).toHaveText(['幻觉是啥意思？'])
+  await answer.click()
+  await page.locator('.reader[data-ready]').waitFor()
+  await expect(page.locator('.prose h1')).toHaveText('幻觉是什么？')
+  await expect(page.locator('.prose h1')).toBeInViewport()
 })
 
 test('搜索无结果可清除，点击小节优先定位对应标题', async ({ page }) => {

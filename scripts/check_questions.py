@@ -8,7 +8,7 @@ from collections import Counter
 from pathlib import Path
 
 from knowledge_graph_lib import load_graph
-from question_lib import load_questions
+from question_lib import answer_url, load_questions
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -25,7 +25,7 @@ def main() -> int:
     required = {
         "id", "question", "concepts", "difficulty", "priority", "status", "answer_path", "cluster",
     }
-    allowed = required
+    allowed = required | {"answer_section"}
     for question_id, count in Counter(item.get("id") for item in questions).items():
         if count > 1:
             errors.append(f"问题 ID 重复：{question_id}")
@@ -53,12 +53,15 @@ def main() -> int:
                 continue
             if qid not in by_concept[concept_id].get("questions", []):
                 errors.append(f"问题 {qid} 没有反向写入节点 {concept_id}")
-        if item["answer_path"]:
-            answer = ROOT / item["answer_path"]
-            if not answer.is_file():
-                errors.append(f"问题 {qid} 的答案页面不存在：{item['answer_path']}")
-        elif item["status"] != "planned":
+        if item["answer_path"] and not (ROOT / item["answer_path"]).is_file():
+            errors.append(f"问题 {qid} 的答案页面不存在：{item['answer_path']}")
+        elif not item["answer_path"] and item["status"] != "planned":
             errors.append(f"问题 {qid} 状态为 {item['status']}，但没有 answer_path")
+        else:
+            try:
+                answer_url(item, ROOT)
+            except ValueError as exc:
+                errors.append(str(exc))
         if item["priority"] == "high" and item["status"] != "answered":
             warnings.append(f"高优先级问题仍待完成：{qid}")
 

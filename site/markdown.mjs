@@ -26,7 +26,7 @@ function labelMapLink(token) {
   }
 }
 
-export function articleSections(article, tokens) {
+export function articleSections(article, tokens, answerHeadings = new Map()) {
   const used = new Set()
   const sections = []
   for (const [i, t] of tokens.entries()) {
@@ -40,6 +40,12 @@ export function articleSections(article, tokens) {
         anchor = base
       while (used.has(anchor)) anchor = base + '-' + n++
       used.add(anchor)
+      // Match the source heading exactly, but link to the same rendered id as
+      // reader search. Two identical source headings cannot be disambiguated.
+      if (t.tag === 'h2' || t.tag === 'h3') {
+        const source = tokens[i + 1].content
+        answerHeadings.set(source, answerHeadings.has(source) ? null : anchor)
+      }
       sections.push({ article, title, anchor, text: '' })
     } else if (sections.length && t.type === 'inline' && tokens[i - 1]?.type !== 'heading_open') {
       labelMapLink(t)
@@ -93,6 +99,32 @@ function escapeRE(word) {
   return word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 }
 
+// These labels also have ordinary meanings in the course (weather, function
+// arguments, search ranking, etc.). Keep them searchable, but only annotate
+// more specific terms such as 模型参数, Top-k 采样 or 采样温度 in prose.
+const searchOnly = new Set([
+  '查询',
+  '编码器',
+  '参数',
+  '权重',
+  '架构',
+  '推理',
+  '提示',
+  '温度',
+  '嵌入',
+  '原始分数',
+  '生成策略',
+  '能力包',
+  '验证',
+  '核验',
+  '注意力',
+  'ai 助手',
+  'top-k',
+  'top-p',
+  'zero',
+  'command'
+])
+
 // Prefer the longest alias, excluding ambiguous labels and generic one-letter names.
 // Latin aliases may touch Chinese punctuation/text, but never split an identifier.
 export function termIndex(terms) {
@@ -100,7 +132,7 @@ export function termIndex(terms) {
   for (const { id, name, aliases: names } of terms) {
     for (const alias of [name, ...names]) {
       const key = alias.trim().toLowerCase()
-      if (key.length < 2) continue
+      if (key.length < 2 || searchOnly.has(key)) continue
       aliases.set(key, aliases.has(key) && aliases.get(key) !== id ? null : id)
     }
   }
@@ -151,7 +183,7 @@ function annotate(state, tokens, index, seen) {
   return output
 }
 
-// The repository's four Mermaid diagrams use flowchart arrows. Preserve
+// The course's Mermaid diagrams use flowchart arrows. Preserve
 // branching and order in a text graph that fits the reading column, with
 // the original source available for tools that render the full diagram.
 function flowchart(source, escape) {

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="408" height="524" viewBox="0 0 408 524" role="img" aria-labelledby="title description">
+  <title id="title">三个应用要接三个服务</title>
+  <desc id="description">逐对开发需要九套适配。理想情况下，共用协议需要三份客户端和三份服务端实现。</desc>
+  <rect x="0" y="0" width="408" height="524" fill="#f3f6fb" rx="14"/>
+  <g font-family="system-ui, sans-serif">
+    <text x="20" y="34" font-size="20" text-anchor="start" fill="#142d4b" font-weight="700">三个应用都要接入三个服务</text>
+    <rect x="12" y="50" width="384" height="198" rx="10" fill="white"/>
+    <text x="26" y="79" font-size="17" text-anchor="start" fill="#142d4b" font-weight="700">逐对开发　3 × 3 = 9 套适配</text>
+    <rect x="12" y="260" width="384" height="198" rx="10" fill="white"/>
+    <text x="26" y="289" font-size="17" text-anchor="start" fill="#142d4b" font-weight="700">共用协议　3 + 3 = 6 份实现</text>
+    <path d="M86 134 L86 192" stroke="#6983a9" stroke-width="1.7"/>
+    <path d="M86 134 L204 192" stroke="#6983a9" stroke-width="1.7"/>
+    <path d="M86 134 L322 192" stroke="#6983a9" stroke-width="1.7"/>
+    <path d="M86 344 V402" stroke="#086652" stroke-width="2" stroke-dasharray="4 3"/>
+    <rect x="33" y="96" width="106" height="38" rx="8" fill="#e7effe"/>
+    <text x="86" y="121" font-size="16" text-anchor="middle" fill="#21549a" font-weight="700">应用 1</text>
+    <rect x="33" y="192" width="106" height="38" rx="8" fill="#e2f5ef"/>
+    <text x="86" y="217" font-size="16" text-anchor="middle" fill="#086652" font-weight="700">服务 1</text>
+    <rect x="33" y="306" width="106" height="38" rx="8" fill="#e7effe"/>
+    <text x="86" y="331" font-size="16" text-anchor="middle" fill="#21549a" font-weight="700">客户端 1</text>
+    <rect x="33" y="402" width="106" height="38" rx="8" fill="#e2f5ef"/>
+    <text x="86" y="427" font-size="16" text-anchor="middle" fill="#086652" font-weight="700">服务端 1</text>
+    <path d="M204 134 L86 192" stroke="#6983a9" stroke-width="1.7"/>
+    <path d="M204 134 L204 192" stroke="#6983a9" stroke-width="1.7"/>
+    <path d="M204 134 L322 192" stroke="#6983a9" stroke-width="1.7"/>
+    <path d="M204 344 V402" stroke="#086652" stroke-width="2" stroke-dasharray="4 3"/>
+    <rect x="151" y="96" width="106" height="38" rx="8" fill="#e7effe"/>
+    <text x="204" y="121" font-size="16" text-anchor="middle" fill="#21549a" font-weight="700">应用 2</text>
+    <rect x="151" y="192" width="106" height="38" rx="8" fill="#e2f5ef"/>
+    <text x="204" y="217" font-size="16" text-anchor="middle" fill="#086652" font-weight="700">服务 2</text>
+    <rect x="151" y="306" width="106" height="38" rx="8" fill="#e7effe"/>
+    <text x="204" y="331" font-size="16" text-anchor="middle" fill="#21549a" font-weight="700">客户端 2</text>
+    <rect x="151" y="402" width="106" height="38" rx="8" fill="#e2f5ef"/>
+    <text x="204" y="427" font-size="16" text-anchor="middle" fill="#086652" font-weight="700">服务端 2</text>
+    <path d="M322 134 L86 192" stroke="#6983a9" stroke-width="1.7"/>
+    <path d="M322 134 L204 192" stroke="#6983a9" stroke-width="1.7"/>
+    <path d="M322 134 L322 192" stroke="#6983a9" stroke-width="1.7"/>
+    <path d="M322 344 V402" stroke="#086652" stroke-width="2" stroke-dasharray="4 3"/>
+    <rect x="269" y="96" width="106" height="38" rx="8" fill="#e7effe"/>
+    <text x="322" y="121" font-size="16" text-anchor="middle" fill="#21549a" font-weight="700">应用 3</text>
+    <rect x="269" y="192" width="106" height="38" rx="8" fill="#e2f5ef"/>
+    <text x="322" y="217" font-size="16" text-anchor="middle" fill="#086652" font-weight="700">服务 3</text>
+    <rect x="269" y="306" width="106" height="38" rx="8" fill="#e7effe"/>
+    <text x="322" y="331" font-size="16" text-anchor="middle" fill="#21549a" font-weight="700">客户端 3</text>
+    <rect x="269" y="402" width="106" height="38" rx="8" fill="#e2f5ef"/>
+    <text x="322" y="427" font-size="16" text-anchor="middle" fill="#086652" font-weight="700">服务端 3</text>
+    <rect x="33" y="357" width="342" height="32" fill="#f3f6fb" rx="7"/>
+    <text x="204" y="379" font-size="16" text-anchor="middle" fill="#086652" font-weight="700">MCP 约定消息格式和交互方法</text>
+    <text x="19" y="483" font-size="15" text-anchor="start" fill="#465e78">虚线表示遵守相同约定，未画出实际连接。</text>
+    <text x="19" y="507" font-size="15" text-anchor="start" fill="#465e78">每个应用仍可能需要连接三个服务端。</text>
+  </g>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="408" height="536" viewBox="0 0 408 536" role="img" aria-labelledby="title description">
+  <title id="title">预测之后，训练和生成在哪里分开？</title>
+  <desc id="description">示意切分把“北京”看作一个 Token。</desc>
+  <rect width="408" height="536" fill="#f3f6fb" rx="14"/>
+  <g font-family="system-ui, sans-serif">
+  <text x="18" y="30" font-size="20" fill="#142d4b" font-weight="700">预测之后，训练和生成在哪里分开？</text>
+  <text x="18" y="56" font-size="15" fill="#415574">示意切分把“北京”看作一个 Token。</text>
+  <rect x="12" y="73" width="384" height="90" fill="white" rx="10"/>
+  <text x="25" y="98" font-size="17" fill="#21549a" font-weight="700">1   把前缀送进模型</text>
+  <text x="25" y="125" font-size="16" fill="#3b4e68">“中国的首都是”不含待预测的“北京”。</text>
+  <text x="25" y="149" font-size="17" fill="#142d4b" font-weight="700">文字  →  编号  →  各位置的向量</text>
+  <rect x="12" y="172" width="384" height="90" fill="white" rx="10"/>
+  <text x="25" y="197" font-size="17" fill="#21549a" font-weight="700">2   计算下一个位置的候选分数</text>
+  <text x="25" y="224" font-size="16" fill="#3b4e68">用“是”所在位置的最后一层表示打分。</text>
+  <text x="25" y="248" font-size="17" fill="#142d4b" font-weight="700">假设换算后“北京”的概率为 8%</text>
+  <rect x="12" y="271" width="384" height="90" fill="white" rx="10"/>
+  <text x="25" y="296" font-size="17" fill="#21549a" font-weight="700">3   训练时，拿原文作对照</text>
+  <text x="25" y="323" font-size="16" fill="#3b4e68">如果下一个词元就是“北京”，这个位置</text>
+  <text x="25" y="347" font-size="17" fill="#142d4b" font-weight="700">损失为 −ln(0.08) ≈ 2.53</text>
+  <rect x="12" y="370" width="384" height="90" fill="white" rx="10"/>
+  <text x="25" y="395" font-size="17" fill="#086652" font-weight="700">4   生成时，按选择规则继续写</text>
+  <text x="25" y="422" font-size="16" fill="#3b4e68">这里没有拿来对照的标准答案。</text>
+  <text x="25" y="446" font-size="17" fill="#142d4b" font-weight="700">若选中“北京”，就把它接到前缀后</text>
+  <text x="18" y="495" font-size="15" fill="#274569">第 3 和第 4 项是两条分支。</text>
+  <text x="18" y="519" font-size="15" fill="#274569">训练用损失更新参数，普通生成保留原参数。</text>
+  </g>
+</svg>

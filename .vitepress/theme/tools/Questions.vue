@@ -94,7 +94,7 @@ function shuffle() {
         <a
           v-if="item.answer && item.status === 'answered'"
           class="text-link"
-          :href="articleLink(item.answer)"
+          :href="articleLink(item.answer) + (item.anchor ? '#' + item.anchor : '?start=1')"
         >
           查看答案 <ArrowRight :size="17" aria-hidden="true" />
         </a>

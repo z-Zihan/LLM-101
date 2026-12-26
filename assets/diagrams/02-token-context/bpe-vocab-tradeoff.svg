@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="408" height="437" viewBox="0 0 408 437" role="img" aria-labelledby="title description">
+  <title id="title">BPE 每次只合并一对相邻符号</title>
+  <desc id="description">示意语料含 low 三次、lot 两次，词间不合并。</desc>
+  <rect width="408" height="437" fill="#f3f6fb" rx="14"/>
+  <g font-family="system-ui, sans-serif">
+  <text x="18" y="30" font-size="20" fill="#142d4b" font-weight="700">BPE 每次只合并一对相邻符号</text>
+  <text x="18" y="56" font-size="15" fill="#415574">示意语料含 low 三次、lot 两次，词间不合并。</text>
+  <rect x="12" y="73" width="384" height="90" fill="white" rx="10"/>
+  <text x="25" y="98" font-size="17" fill="#21549a" font-weight="700">1   先把词拆成字母</text>
+  <text x="25" y="125" font-size="16" fill="#3b4e68">l 和 o 相邻 5 次，o 和 w 相邻 3 次。</text>
+  <text x="25" y="149" font-size="17" fill="#142d4b" font-weight="700">l / o / w   × 3　　　l / o / t   × 2</text>
+  <rect x="12" y="172" width="384" height="90" fill="white" rx="10"/>
+  <text x="25" y="197" font-size="17" fill="#21549a" font-weight="700">2   第一轮合并 l 和 o</text>
+  <text x="25" y="224" font-size="16" fill="#3b4e68">重新统计，lo 和 w 相邻 3 次。</text>
+  <text x="25" y="248" font-size="17" fill="#142d4b" font-weight="700">lo / w   × 3　　　  lo / t   × 2</text>
+  <rect x="12" y="271" width="384" height="90" fill="white" rx="10"/>
+  <text x="25" y="296" font-size="17" fill="#086652" font-weight="700">3   第二轮合并 lo 和 w</text>
+  <text x="25" y="323" font-size="16" fill="#3b4e68">假设训练在这里停止。</text>
+  <text x="25" y="347" font-size="17" fill="#142d4b" font-weight="700">low   × 3　　　　  lo / t   × 2</text>
+  <text x="18" y="396" font-size="15" fill="#274569">编码新词时沿用这两条规则。</text>
+  <text x="18" y="420" font-size="15" fill="#274569">例如 log 会切成 lo 和 g（假设已有 g）。</text>
+  </g>
+</svg>

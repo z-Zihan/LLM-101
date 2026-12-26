@@ -1,5 +1,5 @@
 version: 3
-updated: 2026-11-18
+updated: "2026-12-26"
 
 main_path:
   - ai
@@ -53,6 +53,9 @@ extended_path:
   - causal-mask
   - multi-head-attention
   - mlp
+  - logits
+  - softmax
+  - probability
   - nll
   - cross-entropy
   - teacher-forcing
@@ -69,6 +72,9 @@ extended_path:
   - latency
   - throughput
   - function-calling
+  - agent-loop
+  - context-engineering
+  - context-compaction
   - vector-database
   - retrieval
 
@@ -116,7 +122,7 @@ concepts:
     level: Core
     path_type: Main
     group: AI与模型
-    summary: 经过训练后，用来把输入转换为预测、分数或生成结果的计算关系。
+    summary: 从输入算出预测、分数或生成结果的计算关系。初始化后的模型就能计算，训练会改变其中的参数。
     prerequisites: ["machine-learning"]
     related: ["parameter", "training", "inference", "llm"]
     questions: ["q-parameter-data-001", "q-model-origin-001", "q-parameter-form-001", "q-intelligence-origin-001", "q-reproducibility-001", "q-agent-001", "q-model-algorithm-001", "q-chatgpt-product-001", "q-distill-quant-001"]
@@ -140,7 +146,7 @@ concepts:
     level: Core
     path_type: Main
     group: AI与模型
-    summary: 在大量数据和计算资源上训练、能够处理和生成语言的大规模语言模型。
+    summary: 在大量数据上训练、规模较大的语言模型，常用于理解或生成文本。
     prerequisites: ["language-model", "deep-learning"]
     related: ["transformer", "prompt", "context", "hallucination"]
     questions: ["q-hallucination-001", "q-language-model-001", "q-llm-foundation-001", "q-chatgpt-product-001", "q-neural-soft-database-001", "q-gpt-transformer-001", "q-transformer-variants-001", "q-generative-model-001"]
@@ -172,7 +178,7 @@ concepts:
   - id: parameter
     name: 参数
     path: docs/03-模型原理与训练/06-参数到底是什么.md
-    aliases: ["Parameter", "Parameters", "参数", "权重"]
+    aliases: ["Parameter", "Parameters", "参数", "权重", "模型参数", "模型权重"]
     level: Core
     path_type: Main
     group: 模型训练
@@ -258,7 +264,7 @@ concepts:
     path: docs/02-聊天Token与上下文/04-Token到底是什么.md
     aliases: ["Text", "Raw Text", "原始文本", "人类文本"]
     level: Core
-    path_type: Extended
+    path_type: Main
     group: 推理与Token
     summary: 人类书写的字符序列；计算机可以编码存储它，但神经网络仍需把它转换成数值张量。
     prerequisites: []
@@ -268,7 +274,7 @@ concepts:
   - id: tokenizer
     name: Tokenizer
     path: docs/02-聊天Token与上下文/04-Token到底是什么.md
-    aliases: ["Tokenizer", "分词器", "编码器"]
+    aliases: ["Tokenizer", "分词器"]
     level: Core
     path_type: Main
     group: 推理与Token
@@ -308,7 +314,7 @@ concepts:
     level: Core
     path_type: Main
     group: 推理与Token
-    summary: Token 在特定 Vocabulary 中的整数索引；编号大小没有语义顺序，需要查 Embedding 表才能进入神经网络。
+    summary: 特定词表中一个单元的整数编号，常用来查找对应的初始向量。编号大小不代表含义远近。
     prerequisites: ["token", "vocabulary"]
     related: ["embedding", "tokenizer"]
     questions: ["q-token-generation-001"]
@@ -332,7 +338,7 @@ concepts:
     level: Advanced
     path_type: Optional
     group: 模型训练
-    summary: 把文本表示成由粗到细的离散码层级，生成时逐层并行预测码、逐步细化，最后还原为 Token 的非自回归生成范式；代表工作为 2026 年 10 月的 Next-Concept Modeling（NCM）。
+    summary: 先生成粗略表示，再逐步补充细节。以 NCM 为例，同一层的多个位置可以并行预测。
     prerequisites: ["autoregressive-language-model", "transformer", "tokenizer"]
     related: ["decode", "inference", "kv-cache"]
     questions: ["q-nar-generation-001", "q-ncm-speed-001", "q-diffusion-lm-001"]
@@ -344,7 +350,7 @@ concepts:
     level: Advanced
     path_type: Optional
     group: 模型训练
-    summary: 扩散语言模型的错误修复需要整块重生成而非定位修补：错误信息可从隐藏状态读出（线性探针 AUROC 0.838 对置信度 0.685），但保留上下文只重填错位会把原错误填回去（重填后原错误概率 0.869，逐格重开仅修 6/77）；DiVR 用共享主干的结果监督验证器在每个块边界决定是否重采样，35.3%→43.4%（1.9–3.5 倍成本）。
+    summary: 在扩散语言模型中重新生成部分内容来纠错。只填回出错位置可能复现旧错误，重算更大的片段则有额外成本。
     prerequisites: ["coarse-to-fine-generation", "decode", "verification"]
     related: ["hallucination", "inference"]
     questions: ["q-divr-001", "q-divr-002", "q-divr-003"]
@@ -355,7 +361,7 @@ concepts:
     level: Advanced
     path_type: Optional
     group: Memory
-    summary: 把记忆系统的构建、检索、组合三个阶段开放为可编程接口，用程序进化从最简种子自动搜索设计：LoCoMo 上最高绝对提升 12 分且 serving 成本仅为人工设计的 35%；进化反复再发现两个模式——原始对话留档保住提炼丢失的细节（消融掉 12 分），按查询意图路由组合证据（消融掉 4.4 分，移植进五个人工系统全部提升 2.75–9.25 分）；搜索目标还决定计算投向写入期还是查询期。
+    summary: 在记忆写入、检索与组合的多种方案中搜索，按任务表现、查询成本和写入成本选择设计。
     prerequisites: ["agent-memory-system", "retrieval"]
     related: ["memory-reliability", "eval-budget", "rag", "context-engineering"]
     questions: ["q-mdesign-001", "q-mdesign-002", "q-mdesign-003"]
@@ -474,7 +480,7 @@ concepts:
     level: Core
     path_type: Main
     group: 模型训练
-    summary: 让 Token 依据当前需要读取并汇总其他允许位置的信息，是 Transformer 中的位置间消息传递机制。
+    summary: 根据当前位置与可见位置的匹配程度计算权重，再按权重汇总信息。
     prerequisites: ["token", "transformer"]
     related: ["context", "llm"]
     questions: ["q-architecture-code-001", "q-more-is-better-001", "q-token-generation-001", "q-positional-encoding-001", "q-kv-cache-001", "q-prefill-decode-001", "q-r2-attention-001", "q-r2-attention-002", "q-r2-attention-003", "q-r2-attention-004", "q-r2-attention-005", "q-r2-attention-006", "q-r2-attention-007", "q-hier-sparse-001", "q-hier-sparse-002", "q-sparse-evict-001", "q-causal-mask-why-002"]
@@ -498,7 +504,7 @@ concepts:
     level: Core
     path_type: Extended
     group: 模型训练
-    summary: Attention 中分别承担发出匹配需求、提供可匹配特征和携带待汇总内容的三组可训练投影表示。
+    summary: 注意力计算中用来发起匹配、参与匹配和提供汇总内容的三组表示，通常由输入经过学得的投影得到。
     prerequisites: ["attention"]
     related: ["self-attention", "multi-head-attention"]
     questions: ["q-r2-attention-001", "q-r2-attention-002", "q-r2-attention-003", "q-r2-attention-007", "q-kv-cache-001"]
@@ -631,8 +637,8 @@ concepts:
     path_type: Main
     group: 模型训练
     summary: 利用数据和目标函数调整模型参数的过程。
-    prerequisites: ["model", "parameter", "training-data"]
-    related: ["loss", "backpropagation", "gradient", "optimizer", "inference", "model-lifecycle"]
+    prerequisites: ["model", "parameter", "model-lifecycle"]
+    related: ["training-data", "loss", "backpropagation", "gradient", "optimizer", "inference"]
     questions: ["q-model-origin-001", "q-intelligence-origin-001", "q-undertraining-001", "q-training-loop-001", "q-loss-judgement-001", "q-compute-memory-001", "q-reproducibility-001", "q-parameter-scale-001", "q-next-token-capability-001", "q-rag-finetuning-001", "q-chat-correction-memory-001", "q-finetuning-dataset-001", "q-finetuning-evaluation-001", "q-lora-qlora-001", "q-context-length-001", "q-moe-routing-001", "q-distill-quant-001", "q-system-prompt-finetune-001", "q-symmetry-same-value-001", "q-interdep-specs-001", "q-symmetry-breaking-002", "q-cross-entropy-role-002", "q-causal-mask-why-002"]
 
   - id: inference
@@ -678,7 +684,7 @@ concepts:
     level: Core
     path_type: Extended
     group: 推理与Token
-    summary: 从经过温度与候选过滤处理的 Token 概率分布中选择下一项的生成策略。
+    summary: 按候选 Token 的概率随机选取下一项。可以先调整温度或筛选候选项。
     prerequisites: ["probability", "inference"]
     related: ["temperature", "top-k", "top-p", "decode"]
     questions: ["q-token-generation-001", "q-inference-randomness-001", "q-temperature-001", "q-speculative-decoding-001", "q-decode-length-001", "q-ma-budget-003", "q-ma-weakest-002", "q-temperature-002", "q-top-k-002", "q-top-p-002"]
@@ -738,7 +744,7 @@ concepts:
     level: Core
     path_type: Optional
     group: 推理与Token
-    summary: 推理调度器在解码开始前估计请求输出长度的原语；停机的随机性给所有只看输入的预测器留下不可消除的误差下限。
+    summary: 为调度资源估计回答会生成多少个 Token。相同输入也可能产生不同长度，估计时应考虑误差。
     prerequisites: ["decode", "sampling", "prefill"]
     related: ["eos", "kv-cache", "inference"]
     questions: ["q-decode-length-001", "q-decode-length-002"]
@@ -758,11 +764,11 @@ concepts:
   - id: prefix-cache-metastability
     name: 前缀缓存亚稳态
     path: docs/03-模型原理与训练/19-GPU显存和推理瓶颈.md
-    aliases: ["Prefix Cache Metastability", "亚稳态失效", "Metastable Failure", "缓存抖动", "KV 池抖动"]
+    aliases: ["Prefix Cache Metastability", "前缀缓存亚稳态失效"]
     level: Advanced
     path_type: Optional
     group: 硬件
-    summary: Agent 闭环会话让前缀缓存的 KV 池出现自锁劣化：命中率下降拖慢服务、慢服务让更多会话滞留、工作集超池后 LRU 互相驱逐、每轮全量重算——触发流量消失后状态仍自我维持；按 Token 预算挂起会话可预防，只限新准入救不了已崩塌的服务。
+    summary: 高负载时缓存相互挤占，重复计算拉长请求，队列又加重缓存压力。流量回落后性能也可能迟迟不能恢复。
     prerequisites: ["kv-cache", "throughput", "agent-loop"]
     related: ["prefill", "gpu-compute", "latency"]
     questions: ["q-pcmeta-001", "q-pcmeta-002", "q-pcmeta-003"]
@@ -770,11 +776,11 @@ concepts:
   - id: hierarchical-sparse-attention
     name: 层级稀疏注意力
     path: docs/03-模型原理与训练/19-GPU显存和推理瓶颈.md
-    aliases: ["Hierarchical Sparse Attention", "LSA", "ZHA", "CISA", "稀疏注意力", "Sparse Attention"]
+    aliases: ["Hierarchical Sparse Attention", "层级注意力"]
     level: Advanced
     path_type: Optional
     group: 硬件
-    summary: 用聚类、树形索引或免训练块索引让每个 Query 只对少量语义相关的块打分，把「选择看哪里」与「要读多少缓存」的成本和上下文长度解耦，支撑百万级以上超长上下文。
+    summary: 逐层筛选候选区域，只展开选中的分支。平铺的块索引（如 CISA）仍需扫描块代表，筛选成本会随输入长度增长。
     prerequisites: ["attention", "kv-cache", "gpu-compute"]
     related: ["context-window", "latency", "throughput"]
     questions: ["q-hier-sparse-001", "q-hier-sparse-002", "q-sparse-evict-001", "q-sparse-evict-002", "q-sparse-evict-003", "q-sparse-evict-004"]
@@ -782,11 +788,11 @@ concepts:
   - id: kv-cache-cross-version-reuse
     name: KV Cache 跨版本复用
     path: docs/03-模型原理与训练/14-为什么ChatGPT的字是一个一个蹦出来的.md
-    aliases: ["跨版本缓存复用", "Cross-Version KV Cache Reuse", "KV Cache Reuse", "Functional Cache Divergence", "功能缓存分歧"]
+    aliases: ["跨版本缓存复用", "Cross-Version KV Cache Reuse", "KV Cache Reuse"]
     level: Advanced
     path_type: Optional
     group: 推理与Token
-    summary: 模型更新后直接复用旧版本建立的 KV Cache：缓存携带旧模型对上下文的加工结果，任务效用与行为保真是两条独立评估标准；实测检索类任务兼容性随前缀变长退化、自然文本续写平稳，不同模型更新的有害翻转率从 0.53% 到 78.30%。
+    summary: 把旧模型算出的键值缓存用于新版本。要分别检查能否省时、是否改变输出及任务完成情况。
     prerequisites: ["kv-cache", "prefill"]
     related: ["decode", "verification"]
     questions: ["q-kvreuse-001", "q-kvreuse-002", "q-kvreuse-003"]
@@ -858,7 +864,7 @@ concepts:
     level: Advanced
     path_type: Optional
     group: AI与模型
-    summary: 模型按置信度决定哪些问题直接作答、哪些问题触发显式推理，在准确率与推理开销之间做权衡。
+    summary: 按任务难度或模型置信度等信号分配计算，例如让部分题目直接作答、部分题目多想几步。
     prerequisites: ["reasoning"]
     related: ["inference", "reasoning-strategies", "decode"]
     questions: ["q-adaptive-thinking-001", "q-adaptive-thinking-002"]
@@ -877,48 +883,48 @@ concepts:
 
   - id: harness-self-evolution
     name: Harness 自进化
-    path: docs/11-Coding-Agent/04-Coding-Agent是什么.md
+    path: docs/11-Coding-Agent/14-Coding-Agent的运行框架怎样改进.md
     aliases: ["Harness Self-Evolution", "Harness Evolution", "Recursive Agent Harnessing", "递归 Harness 改进", "自进化脚手架"]
     level: Advanced
     path_type: Optional
     group: Coding Agent
-    summary: 让 Agent 在任务执行中自动修改自身 Harness 并沉淀改进经验的方法，用行为对比代替真值验证，区分任务级与改进机制级两层递归；进化方向有基准分与真实用户需求两种方向盘，AHE-Beta 用模拟用户提需求、需求关单准入来避免基准特定的局部最优。
+    summary: 让 Agent 在反馈指导下尝试修改提示、工具或流程等运行框架，再用新任务验证效果。
     prerequisites: ["coding-agent", "agent"]
     related: ["context-compaction", "context-engineering", "agent-memory-system", "system-prompt", "harness-reliability", "eval-budget"]
     questions: ["q-harness-self-evolution-001", "q-harness-self-evolution-002", "q-harness-reliability-002", "q-eval-budget-001", "q-eval-budget-002"]
 
   - id: harness-reliability
     name: Harness 可靠性
-    path: docs/11-Coding-Agent/04-Coding-Agent是什么.md
+    path: docs/11-Coding-Agent/15-怎样评测Coding-Agent的可靠性.md
     aliases: ["Harness Reliability", "TraceTrial-Bench", "Harness 评测", "Harness 可靠性基准"]
     level: Advanced
     path_type: Optional
     group: Coding Agent
-    summary: 把 Harness 的过程质量（上下文、执行、治理、生命周期、可观测性、工具、验证七个维度）从任务成功率里拆出来单独度量的评测方向；任务成功不等于过程可靠，Skill 类改进还具有能力条件性。
+    summary: 检查运行框架能否持续保留约束、正确执行、处理失败并提供可查证的记录。任务偶然完成也可能掩盖过程错误。
     prerequisites: ["coding-agent", "agent"]
     related: ["harness-self-evolution", "context-compaction", "verification", "prefix-executability"]
     questions: ["q-harness-reliability-001", "q-harness-reliability-002", "q-prefix-exec-001", "q-prefix-exec-002", "q-coral-self-alloc-002", "q-interdep-specs-002", "q-bench-debt-003", "q-bench-debt-004", "q-durable-agent-002"]
 
   - id: eval-budget
     name: 评测预算分配
-    path: docs/11-Coding-Agent/04-Coding-Agent是什么.md
+    path: docs/11-Coding-Agent/14-Coding-Agent的运行框架怎样改进.md
     aliases: ["Evaluation Budget", "EvalAlloc", "评测分配", "评测预算"]
     level: Advanced
     path_type: Optional
     group: Coding Agent
-    summary: 把 Agent 自进化中有限的评测预算按角色拆开分配：搜索期用稀疏且可比的反馈指路，最终选择用密集评测拍板；EvalAlloc 用共享高信息任务、冻结的任务参数参照尺和热启动配对 successive halving，以约一半评测单元达到全量评测的成绩。
+    summary: 在候选方案之间安排有限的测试机会，例如先用共同任务筛选，再把更多测试留给难分高下的方案。
     prerequisites: ["harness-self-evolution", "coding-agent"]
     related: ["harness-reliability", "verification", "agent-planning"]
     questions: ["q-eval-budget-001", "q-eval-budget-002"]
 
   - id: benchmark-maintenance-debt
     name: 基准维护债
-    path: docs/11-Coding-Agent/04-Coding-Agent是什么.md
+    path: docs/11-Coding-Agent/15-怎样评测Coding-Agent的可靠性.md
     aliases: ["Benchmark Maintenance Debt", "Continuous Benchmarks", "基准即软件", "基准维护"]
     level: Advanced
     path_type: Optional
     group: Coding Agent
-    summary: 基准分数与其想测能力之间持续扩大的差距——题面与验证器不匹配、环境漂移、任务漂移三类缺陷随模型变强和依赖移动不断累积；Terminal-Bench 2.0 的审计显示约 30% 任务有缺陷，修复使准确率移动逾 10 个百分点而排名仍高度相关（Spearman ρ=0.958）；资源预算是测量规格的一部分，引用结论须连同基准版本与预算一起引用。
+    summary: 题目、判分程序和环境长期失配造成的测量偏差。比较成绩时要核对基准版本和资源预算。
     prerequisites: ["coding-agent", "harness-reliability"]
     related: ["verification", "eval-budget", "interdependent-specs", "instruction-documentation-debt"]
     questions: ["q-bench-debt-001", "q-bench-debt-002", "q-bench-debt-003", "q-bench-debt-004", "q-red-team-process-002"]
@@ -930,31 +936,31 @@ concepts:
     level: Advanced
     path_type: Optional
     group: Coding Agent
-    summary: 仓库指令文件（AGENTS.md / CLAUDE.md）里过期的一行是文档债——本金是修复所需的一行编辑，利息是每个后续 Agent 会话多付的工作；受控实验（732 条轨迹）显示利息只在任务路线经过该指令时产生，任务成功率完全不变使成本对结果评测不可见，Agent 会绕过但从不修理（732 次运行零次修改指令文件），改对优于删除。
+    summary: 过期的项目说明可能让后续任务反复走弯路，即使最终测试通过，也可能产生额外工作。
     prerequisites: ["coding-agent", "context"]
     related: ["benchmark-maintenance-debt", "harness-reliability", "conversation-history"]
     questions: ["q-instr-debt-001", "q-instr-debt-002"]
 
   - id: prefix-executability
     name: 前缀可执行性
-    path: docs/11-Coding-Agent/04-Coding-Agent是什么.md
+    path: docs/11-Coding-Agent/15-怎样评测Coding-Agent的可靠性.md
     aliases: ["Prefix Executability", "可执行前缀", "PEC", "首错深度", "FED"]
     level: Advanced
     path_type: Optional
     group: Coding Agent
-    summary: 以轨迹每段前缀是否仍可执行（工具存在、参数合法、前置条件与数据依赖成立）来评测工具调用 Agent 的协议；可执行轨迹率与最终成功率排名会分歧——部分「成功」建立在带伤轨迹的侥幸恢复上，首错深度与恢复率让这种差异可见。
+    summary: 逐步检查执行记录到当前位置为止是否可行，包括工具、参数和前置条件。还要分清首次出错和后续恢复。
     prerequisites: ["coding-agent", "harness-reliability"]
     related: ["harness-reliability", "eval-budget", "verification", "agent-planning"]
     questions: ["q-prefix-exec-001", "q-prefix-exec-002"]
 
   - id: interdependent-specs
     name: 互依规格
-    path: docs/11-Coding-Agent/04-Coding-Agent是什么.md
-    aliases: ["Interdependent Specifications", "CodeSpecWeave", "规格合成", "可加规格"]
+    path: docs/11-Coding-Agent/15-怎样评测Coding-Agent的可靠性.md
+    aliases: ["Interdependent Specifications", "CodeSpecWeave", "规格合成"]
     level: Advanced
     path_type: Optional
     group: Coding Agent
-    summary: 训练与评测任务里规格的数量和相互依赖结构决定 Agent 学到什么——可加规格退化成逐条打勾的清单，互依规格破坏可行域分解、迫使联合推理；耦合任务的可执行测试极易假阳/假阴，需要用执行轨迹对账来修测试。
+    summary: 一项选择会限制其他需求实现方式的一组要求。验收时还要测试它们能否同时满足。
     prerequisites: ["coding-agent", "harness-reliability"]
     related: ["prefix-executability", "eval-budget", "verification", "training"]
     questions: ["q-interdep-specs-001", "q-interdep-specs-002"]
@@ -966,7 +972,7 @@ concepts:
     level: Core
     path_type: Main
     group: RAG与知识
-    summary: 模型生成了看似合理、实际上与事实或给定资料不一致的内容。
+    summary: 生成的内容与事实、所给材料或任务要求的证据不符，表达仍可能十分流畅。
     prerequisites: ["llm", "inference"]
     related: ["verification", "rag", "mcp-agent-hallucination", "parametric-provenance"]
     questions: ["q-hallucination-001", "q-rag-001", "q-rag-hallucination-001", "q-memrel-003", "q-divr-002", "q-pprov-002"]
@@ -978,7 +984,7 @@ concepts:
     level: Advanced
     path_type: Optional
     group: RAG与知识
-    summary: 引用的段落真实支持主张，不代表答案内容真的来自引用——反事实值替换测得 1.2%–15.7% 的可引用主张来自参数记忆（随模型规模上升），参数性主张 89%–100% 照样带引用；从记忆作答的模型先有答案再选引用，选中的恰好是与输出一致的资料，因此 NLI 兼容性检查对这种伪造与随机无异，兼容性正是造假者自动满足的条件。
+    summary: 回答可能依赖模型参数中学到的信息。引用能支持主张，仍不足以证明生成时用过它。替换资料中的关键值可以检查依赖线索。
     prerequisites: ["hallucination", "rag"]
     related: ["verification", "web-search"]
     questions: ["q-pprov-001", "q-pprov-002", "q-pprov-003"]
@@ -1086,7 +1092,7 @@ concepts:
     level: Core
     path_type: Main
     group: RAG与知识
-    summary: 把对象转换为一组数值，使系统可以计算某些关系或相似性。
+    summary: 用一组数字表示对象。输入嵌入可由编号查表，检索嵌入则用来比较问题和资料。
     prerequisites: ["model", "token-id"]
     related: ["transformer", "vector-database", "rag"]
     questions: ["q-token-generation-001", "q-rag-001", "q-vector-store-001", "q-embedding-semantics-001", "q-rag-retrieval-quality-001", "q-rag-hybrid-search-001", "q-rag-exact-terms-001", "q-vector-irrelevant-001", "q-rag-pipeline-001"]
@@ -1130,11 +1136,11 @@ concepts:
   - id: mcp-agent-hallucination
     name: MCP Agent 幻觉
     path: docs/09-MCP/06-MCP和Agent有什么区别.md
-    aliases: ["MCPHallu", "MCP Agent Hallucination", "Agent 幻觉四分类"]
+    aliases: ["MCP Agent Hallucination", "Agent 幻觉四分类"]
     level: Advanced
     path_type: Optional
     group: MCP与Skill
-    summary: MCP Agent 把轨迹中与任务指令、环境真实状态或工具真实能力相矛盾的元素当作有效信息使用或写进答复——分支坍缩、目标不可达、工具误用、上下文遗忘四个子类型各由可控结构触发器制造并在轨迹上留检测信号；MCPHallu 实测 14 个模型平均 0.642（最高 0.728），目标不可达任务平均 0.458 且调用 4 次以上工具的运行通过率为 0，正确工具混入混淆工具后通过率从 84.7% 掉到 32.3%，子类型排名平均漂移 6.86/13 位（分支坍缩与目标不可达相关 r=-0.12）。
+    summary: 使用 MCP 的 Agent 把与指令、工具能力或环境状态矛盾的信息当作依据。可以对照实际调用及其返回值追查。
     prerequisites: ["mcp", "hallucination", "agent-loop"]
     related: ["hallucination", "tool", "verification"]
     questions: ["q-mcphallu-001", "q-mcphallu-002", "q-mcphallu-003", "q-mcphallu-004"]
@@ -1154,11 +1160,11 @@ concepts:
   - id: skillware-capability-bundle
     name: 能力包（Skillware）
     path: docs/10-Skill/04-MCP和Skill有什么区别.md
-    aliases: ["Skillware", "Capability Bundle", "代码化能力包", "五件套能力包"]
+    aliases: ["Skillware", "Capability Bundle", "代码化能力包"]
     level: Advanced
     path_type: Optional
     group: MCP与Skill
-    summary: 把任务能力从 Markdown 说明书固化为软件包的主张与实践：类型契约、确定性实现、认知指令、离线测试与展示元数据五件套各自承担不可替代的职责（三臂实验 58.2%→71.4%→91.8%，参数错误归零），提升与模型规模成反比（8B 装备后 88.0 分超过未装备的前沿模型），风险从「说明书误导」转移到「软件供应链」；选择尺子是任务方法里不需要模型判断的比例。
+    summary: 把任务方法、输入输出约定、可执行代码和测试等组织成可复用软件包的一种方案。执行前仍须检查来源和权限。
     prerequisites: ["skill", "tool"]
     related: ["mcp", "verification", "code-execution"]
     questions: ["q-skillware-001", "q-skillware-002"]
@@ -1170,7 +1176,7 @@ concepts:
     level: Core
     path_type: Main
     group: Coding Agent
-    summary: 能读取项目、修改文件、运行命令并验证结果的编程任务 Agent；跨多小时运行时依赖初始化/执行双 Agent、JSON 功能清单、进度文件与独立评测角色等 Harness 设备维持交接面质量，且每个组件都是一条「模型做不到 X」的假设，模型升级后需逐个拆除验证。
+    summary: 在软件项目中围绕目标选择操作、调用获准工具并核对结果的 Agent。长任务可以借助进度记录和独立测试交接。
     prerequisites: ["agent", "tool"]
     related: ["skill", "conversation-history"]
     questions: ["q-coding-context-001", "q-coding-agent-memory-001", "q-r2-codingagent-001", "q-r2-codingagent-002", "q-r2-codingagent-003", "q-r2-codingagent-004", "q-r2-codingagent-005", "q-r2-codingagent-006", "q-r2-codingagent-007", "q-r2-codingagent-008", "q-copilot-agent-mode-001", "q-copilot-env-001", "q-shell-terminal-001", "q-harness-self-evolution-001", "q-harness-self-evolution-002", "q-harness-reliability-001", "q-harness-reliability-002", "q-interdep-specs-001", "q-instr-debt-001", "q-durable-agent-001", "q-durable-agent-002", "q-ma-state-align-001", "q-shell-agent-002", "q-codex-sandbox-002", "q-cursor-tab-002"]
@@ -1178,11 +1184,11 @@ concepts:
   - id: codex-product
     name: Codex 产品案例
     path: docs/11-Coding-Agent/10-Codex产品案例.md
-    aliases: ["OpenAI Codex", "Codex CLI", "Codex App", "Codex Cloud"]
+    aliases: ["OpenAI Codex", "Codex CLI", "Codex App", "Codex Cloud", "Codex"]
     level: Advanced
     path_type: Optional
     group: Coding Agent
-    summary: 用 OpenAI Codex 的 CLI、IDE、Desktop 与 Web / Cloud 表面理解 Coding Agent 的上下文、工具、权限和验证边界。
+    summary: 以 OpenAI Codex 的命令行、编辑器和云端任务等入口为例，区分项目上下文、工具权限及验收证据。
     prerequisites: ["coding-agent", "context-engineering"]
     related: ["claude-code-product", "cursor-product", "code-execution"]
     questions: ["q-codex-remote-approval-001", "q-codex-sandbox-002"]
@@ -1202,11 +1208,11 @@ concepts:
   - id: cursor-product
     name: Cursor 产品案例
     path: docs/11-Coding-Agent/12-Cursor产品案例.md
-    aliases: ["Cursor", "Cursor Agent", "Cursor IDE"]
+    aliases: ["Cursor", "Cursor Agent", "Cursor IDE", "Grok Build"]
     level: Advanced
     path_type: Optional
     group: Coding Agent
-    summary: 用 Cursor 的编辑器、Agent、Rules、终端与 Worktree 理解可见上下文和强制权限边界的区别。
+    summary: 以 Cursor 的编辑器和 Agent 为例区分补全、建议与实际执行。2026 年 12 月核对时，原文档入口转向 Grok Build。
     prerequisites: ["coding-agent", "context-engineering"]
     related: ["codex-product", "claude-code-product", "copilot", "code-execution"]
     questions: ["q-cursor-workspace-boundary-forum-001", "q-cursor-tab-002"]
@@ -1218,7 +1224,7 @@ concepts:
     level: Core
     path_type: Main
     group: Memory
-    summary: 系统保存的一组历史消息；只有被重新选入上下文时才会影响当前回答。
+    summary: 产品保存的消息。要依据它回答问题，还需要在本轮提供相关原文、摘要或其他可用信息。
     prerequisites: ["context"]
     related: ["context-window", "agent"]
     questions: ["q-context-stateless-001", "q-coding-context-001", "q-chat-correction-memory-001", "q-agent-concepts-roadmap-001", "q-ai-memory-001", "q-context-memory-001", "q-coding-agent-memory-001", "q-long-context-memory-001", "q-long-agent-state-001", "q-memory-write-policy-001", "q-agent-repeat-mistake-001", "q-context-degradation-001"]
@@ -1229,7 +1235,7 @@ concepts:
     level: Advanced
     path_type: Optional
     group: Memory
-    summary: 记忆主动制造失败的机理与防线：错误或被误用的教训导致退化（memory-induced degradation）、投毒指令经写入-检索-执行链路影响后续行为、自进化教训未经检验就固化进长期记忆；防线分别落在证据链接、架构级攻击面评估与假设检验闸门。
+    summary: 检查跨任务保存的信息是否准确、仍然适用并可追溯，避免错误经验在后续任务中反复生效。
     prerequisites: ["agent-memory-system", "agent"]
     related: ["hallucination", "verification", "agent-loop"]
     questions: ["q-memrel-001", "q-memrel-002", "q-memrel-003", "q-memrel-004"]
@@ -1241,7 +1247,7 @@ concepts:
     level: Advanced
     path_type: Optional
     group: Memory
-    summary: 通过写入、存储、检索、使用四个环节，把跨会话信息保存在模型之外或架构之内，并在合适时机取回注入上下文的系统机制。
+    summary: 跨会话保存并按需利用信息的系统。外部存储可在调用时检索相关记录，部分研究模型也能延续内部记忆状态。
     prerequisites: ["conversation-history", "context-window", "rag"]
     related: ["context-compaction", "context-engineering", "agent", "retrieval", "kv-cache", "proactive-agent", "coral-context-self-allocation", "memory-reliability", "memory-design-search"]
     questions: ["q-memory-write-policy-001", "q-memory-vs-rag-001", "q-memory-native-vs-external-001", "q-coding-agent-memory-001", "q-proactive-agent-002", "q-coral-self-alloc-002", "q-memrel-001", "q-mdesign-001", "q-agent-repeat-mistake-001"]
@@ -1277,7 +1283,7 @@ concepts:
     level: Core
     path_type: Optional
     group: AI与模型
-    summary: 模型能力随规模变化时出现明显非线性提升的观测现象，其结论依赖指标与控制条件。
+    summary: 某项能力的得分随模型规模增加出现明显跃升的现象。换一种计分方法，变化曲线可能更平滑。
     prerequisites: ["generalization", "scaling-laws", "verification"]
     related: ["reasoning", "training"]
     questions: ["q-r2-emergence-001", "q-r2-emergence-002", "q-r2-emergence-003", "q-r2-emergence-004", "q-r2-emergence-005"]
@@ -1289,7 +1295,7 @@ concepts:
     level: Core
     path_type: Optional
     group: AI与模型
-    summary: 把文本、图像、音频或其他模态编码并连接起来完成理解或生成任务的模型系统。
+    summary: 能处理多种形式的信息，例如把画面里的手势和同一时刻的话联系起来回答问题。
     prerequisites: ["model", "token"]
     related: ["generalization", "hallucination", "llm"]
     questions: ["q-r2-multimodal-001", "q-r2-multimodal-002", "q-r2-multimodal-003", "q-r2-multimodal-004", "q-r2-multimodal-005", "q-r2-multimodal-006", "q-r2-multimodal-007", "q-r2-multimodal-008", "q-nlp-cv-001", "q-ocr-llm-002"]
@@ -1337,7 +1343,7 @@ concepts:
     level: Advanced
     path_type: Optional
     group: 模型训练
-    summary: 用规则验证器替代学习型奖励模型、用组内相对基线替代 Value 模型的训练方法体系；组依赖奖励下组内基线会改变优化目标。延伸覆盖在策略蒸馏（OPD）的算力账：外聘教师不如 GRPO、自产 GRPO 教师蒸馏可省 50 倍、multi-teacher 合并省 42% 总算力；rollout 分布决定 OPD 成败，CoRD 用投机解码耦合调度它。
+    summary: GRPO 用同组回答的奖励作比较来更新策略。RLVR 用可核查的结果提供奖励。两种做法可以组合使用。
     prerequisites: ["preference-alignment", "training"]
     related: ["reasoning", "verification", "model-compression"]
     questions: ["q-grpo-rlvr-001", "q-grpo-rlvr-002", "q-grpo-rlvr-003", "q-grpo-rlvr-004", "q-grpo-rlvr-005", "q-grpo-rlvr-006", "q-grpo-rlvr-007", "q-grpo-rlvr-008", "q-opd-grpo-001", "q-opd-grpo-002", "q-opd-grpo-003", "q-opd-grpo-004"]
@@ -1345,7 +1351,7 @@ concepts:
   - id: agent-planning
     name: Agent 规划与恢复
     path: docs/07-Agent/04-Agent如何规划和恢复.md
-    aliases: ["Agent Planning", "Planning", "ReAct", "Agent 恢复"]
+    aliases: ["Agent Planning", "Planning", "Agent 恢复"]
     level: Core
     path_type: Optional
     group: Tool与Agent
@@ -1373,7 +1379,7 @@ concepts:
     level: Advanced
     path_type: Optional
     group: Tool与Agent
-    summary: 多个具有独立角色、上下文或权限的 Agent 通过任务依赖、共享状态和仲裁协同完成目标；共享状态的读、写、传三个环节各自需要防护——27.67% 的 Agent PR 有文本合并冲突，写时状态管理优于事后 worktree 合并，签名需求清单能防运输篡改但防不了提取污染；元分析显示同预算对比下协作本身几乎不加分（474 组对比 74% 不优于基线），拆分的正当理由是上下文隔离、并行独立工具和沙箱隔离等结构约束而非准确率目标；未修改的 Claude Code / Codex 实测显示委托弱子代理后有害修订从 1080 次里 2 次升到 20/180–553/900，系统安全水位由证据的最弱读者而非最强模型决定，「怀疑」指令与溯源核验防御等效。
+    summary: 多个有独立角色、上下文或权限的 Agent 协同完成任务。要核对交接的约束、共享状态的版本和原始证据，并与预算相近的单 Agent 比较。
     prerequisites: ["agent", "agent-planning", "context"]
     related: ["conversation-history", "coding-agent", "verification", "inference", "sampling", "rag"]
     questions: ["q-r2-multiagent-001", "q-r2-multiagent-002", "q-r2-multiagent-003", "q-r2-multiagent-004", "q-r2-multiagent-005", "q-ma-state-align-001", "q-ma-handoff-integrity-001", "q-ma-budget-001", "q-ma-budget-002", "q-ma-budget-003", "q-ma-weakest-001", "q-ma-weakest-002", "q-ma-weakest-003"]
@@ -1381,9 +1387,9 @@ concepts:
   - id: context-engineering
     name: 上下文工程
     path: docs/11-Coding-Agent/09-上下文工程是什么.md
-    aliases: ["Context Engineering", "上下文工程", "Context Compression"]
+    aliases: ["Context Engineering", "上下文工程"]
     level: Core
-    path_type: Main
+    path_type: Extended
     group: Coding Agent
     summary: 按任务阶段选择、组织、压缩和更新模型运行时信息，并保留权威性与可追溯边界的工程方法。
     prerequisites: ["context", "context-window", "coding-agent"]
@@ -1393,11 +1399,11 @@ concepts:
   - id: context-compaction
     name: 上下文压缩
     path: docs/11-Coding-Agent/13-上下文压缩Compaction是什么.md
-    aliases: ["Compaction", "Context Compaction", "上下文压缩", "自动压缩", "压缩后行为失守", "handoff summary"]
+    aliases: ["Compaction", "Context Compaction", "上下文压缩", "自动压缩", "压缩后行为失守", "handoff summary", "Context Compression"]
     level: Advanced
     path_type: Extended
     group: Coding Agent
-    summary: 在应用层用模型生成的摘要替换较长历史，并显式保留约束、结构化状态与证据指针的上下文管理机制；压缩伤害不只丢内容——规则文本还在时遵守仍可变弱、交接摘要可杜撰记录不支持的权限、表示层压缩可绕过文字直接削弱拒绝行为，压缩后需在行为层面复验关键规则。
+    summary: 用摘要等较短表示替代较长历史。压缩后需要核对关键约束、证据来源和实际行为。
     prerequisites: ["context-engineering", "context-window"]
     related: ["conversation-history", "kv-cache", "coding-agent", "system-prompt", "coral-context-self-allocation", "preference-alignment"]
     questions: ["q-r2-contexteng-004", "q-compaction-loss-001", "q-compaction-window-001", "q-governance-decay-001", "q-governance-decay-002", "q-coral-self-alloc-001", "q-compliance-001", "q-compliance-002", "q-compliance-003", "q-context-degradation-001"]
@@ -1409,7 +1415,7 @@ concepts:
     level: Advanced
     path_type: Optional
     group: Coding Agent
-    summary: 把上下文管理的触发权交给 Agent 本身：Agent 用可调用的工具主动写检查点（计划与已验证事实），判断上下文杂乱时主动硬重置、只携带检查点重新开始；CORAL 在 GAIA 上以 87% 更少的输入 token 超过 ReAct，代价是重置永久关闭会话历史的交叉验证通道。
+    summary: 由 Agent 选择何时记下计划和已核实的事实，再用这些记录重新开始，避免无关历史持续占用上下文。
     prerequisites: ["context-compaction", "agent-planning"]
     related: ["agent-memory-system", "agent-loop", "context-engineering", "harness-reliability"]
     questions: ["q-coral-self-alloc-001", "q-coral-self-alloc-002"]
@@ -1421,7 +1427,7 @@ concepts:
     level: Core
     path_type: Optional
     group: AI与模型
-    summary: 面向限定任务或任务范围设计和评估、不能由单项高性能直接外推为广泛通用能力的 AI 系统类别。
+    summary: 面向限定任务设计和评估的 AI 系统。应用介绍中也称弱 AI，哲学中的强弱之分还涉及机器是否真的有心智。
     prerequisites: ["ai"]
     related: ["generative-ai", "model"]
     questions: ["q-ai-strong-weak-001"]
@@ -1585,7 +1591,7 @@ concepts:
   - id: copilot
     name: Copilot
     path: docs/07-Agent/07-从AI-Embedded和Copilot到Agent.md
-    aliases: ["Copilot", "AI Copilot", "AI Embedded", "副驾驶式 AI"]
+    aliases: ["Copilot", "AI Copilot", "副驾驶式 AI"]
     level: Core
     path_type: Optional
     group: Tool与Agent
@@ -1601,7 +1607,7 @@ concepts:
     level: Advanced
     path_type: Optional
     group: Coding Agent
-    summary: Shell 解析命令语言并组织程序、管道和重定向，命令经宿主授权后才由操作系统中的进程真正执行。
+    summary: 解析命令并组织管道和重定向的程序。它可以直接执行内建命令，也可以请求操作系统运行外部程序。
     prerequisites: ["code-execution"]
     related: ["coding-agent", "tool", "file-tool"]
     questions: ["q-shell-terminal-001", "q-shell-agent-002", "q-codex-sandbox-002", "q-cursor-tab-002"]
@@ -1630,54 +1636,66 @@ concepts:
     related: ["vector-database", "rag", "retrieval"]
     questions: ["q-knowledge-graph-vector-001", "q-kg-vs-vector-002"]
 
+  - id: model-access
+    name: 开放权重
+    path: docs/01-AI与大模型/08-能下载模型就算开源吗.md
+    aliases: ["开放权重", "Open Weights", "Open-weight"]
+    level: Advanced
+    path_type: Optional
+    group: AI与模型
+    summary: 提供训练好的权重，具体用途和分发条件取决于许可。能下载还不足以判断整个系统是否开源。
+    prerequisites: ["model", "chatgpt-product"]
+    related: ["model-file-format", "task-evaluation"]
+    questions: []
+
+  - id: task-evaluation
+    name: 任务评测
+    path: docs/05-幻觉与模型局限/05-怎样用自己的任务比较两个模型.md
+    aliases: ["Task Evaluation", "任务评测", "模型选型"]
+    level: Advanced
+    path_type: Optional
+    group: 模型局限
+    summary: 用有代表性的同一批任务、明确的验收标准和相近的预算比较候选方案，分别检查严重错误、时延和费用。
+    prerequisites: ["verification", "generalization"]
+    related: ["model-access", "benchmark-maintenance-debt"]
+    questions: []
+
 relations:
   - from: softmax
-    relation: 归一化成可比概率的尺子
-    to: probability
-  - from: softmax
-    relation: 输出层与损失函数成对出现
+    relation: 常与下列损失一起使用
     to: cross-entropy
   - from: eos
-    relation: 终止解码的特殊 Token
-    to: decode
-  - from: eos
-    relation: 输出上限之外的第二道停止机制
+    relation: 与以下容量限制都可能影响生成何时停止
     to: context-window
   - from: vector-database
-    relation: 存放检索用的向量
-    to: embedding
-  - from: vector-database
-    relation: 检索式召回的存储底座
+    relation: 可为下列流程提供候选材料
     to: rag
   - from: distributed-training
-    relation: 训练算力的横向扩展
+    relation: 也要考虑
     to: gpu-compute
   - from: distributed-training
-    relation: 模型生命周期中训练阶段的一环
+    relation: 可用于
     to: model-lifecycle
   - from: rag
-    relation: 检索内容可能没被真正使用
+    relation: 即使检索命中也需要辨别
     to: parametric-provenance
   - from: parametric-provenance
-    relation: 用反事实替换分流真引用与装饰引用
+    relation: 替换证据中的数值可以辅助
     to: verification
   - from: parametric-provenance
-    relation: 参数记忆伪装成引用是幻觉的证据形式
+    relation: 依赖记忆并不必然导致
     to: hallucination
   - from: parametric-provenance
-    relation: 引用来源追踪需要区分答案用了哪个来源
+    relation: 即使有引用也要辨别是否利用了
     to: web-search
   - from: parametric-provenance
-    relation: 参数记忆与检索证据的冲突可被构造式检测
-    to: verification
-  - from: parametric-provenance
-    relation: 检索质量合格不等于来源归属真实
+    relation: 不能只凭内容一致归因于
     to: rag
   - from: tokenizer
     relation: 编码处理
     to: text
   - from: tokenizer
-    relation: 产生序列
+    relation: 切分得到
     to: token
   - from: bpe
     relation: 构建子词集合用于
@@ -1704,7 +1722,7 @@ relations:
     relation: 把原始分数转换为
     to: probability
   - from: logits
-    relation: 经由函数归一化
+    relation: 可用以下函数归一化
     to: softmax
   - from: transformer
     relation: 包含位置间信息交换模块
@@ -1716,7 +1734,7 @@ relations:
     relation: 是一种
     to: attention
   - from: qkv
-    relation: 参数化匹配与信息汇总
+    relation: 用于计算
     to: attention
   - from: causal-mask
     relation: 限制未来位置进入
@@ -1725,10 +1743,10 @@ relations:
     relation: 在多个投影子空间并行执行
     to: attention
   - from: attention
-    relation: 让 Token 交换信息形成
+    relation: 帮助模型利用
     to: context
   - from: nll
-    relation: 衡量真实下一 Token 的
+    relation: 取负对数的对象是目标的
     to: probability
   - from: cross-entropy
     relation: 对 one-hot 目标化简为
@@ -1737,22 +1755,22 @@ relations:
     relation: 提供真实前缀用于
     to: next-token-prediction
   - from: loss
-    relation: 通过
+    relation: 可作为以下计算的起点
     to: backpropagation
   - from: backpropagation
     relation: 计算
     to: gradient
   - from: optimizer
-    relation: 使用 Gradient 更新
+    relation: 用梯度等信息调整
     to: parameter
   - from: training
     relation: 以降低 Loss 为目标优化
     to: parameter
   - from: inference
-    relation: 包含输入处理阶段
+    relation: 文本生成中通常包含
     to: prefill
   - from: inference
-    relation: 包含逐 Token 生成阶段
+    relation: 自回归生成时通常包含
     to: decode
   - from: prefill
     relation: 建立前缀状态
@@ -1764,7 +1782,7 @@ relations:
     relation: 逐步生成
     to: token
   - from: decode
-    relation: 读取并追加
+    relation: 通常会读取和更新
     to: kv-cache
   - from: decode
     relation: 把生成 Token 追加到
@@ -1785,7 +1803,7 @@ relations:
     relation: 可以停止
     to: decode
   - from: kv-cache
-    relation: 缓存 Attention 的 Key / Value
+    relation: 复用键和值，区分三者见
     to: qkv
   - from: prefill
     relation: 影响首 Token
@@ -1800,16 +1818,16 @@ relations:
     relation: 可按输出 Token 衡量
     to: throughput
   - from: codex-product
-    relation: 是产品化实例
+    relation: 可用于说明
     to: coding-agent
   - from: codex-product
-    relation: 选择并维护
+    relation: 组织项目资料涉及
     to: context-engineering
   - from: codex-product
     relation: 经批准请求
     to: code-execution
   - from: claude-code-product
-    relation: 是产品化实例
+    relation: 可用于说明
     to: coding-agent
   - from: claude-code-product
     relation: 在终端中使用
@@ -1818,22 +1836,22 @@ relations:
     relation: 经权限模式约束
     to: code-execution
   - from: cursor-product
-    relation: 是产品化实例
+    relation: 可用于说明
     to: coding-agent
   - from: cursor-product
-    relation: 用规则和检索组织
+    relation: 通过规则与检索实践
     to: context-engineering
   - from: cursor-product
     relation: 经运行模式约束
     to: code-execution
   - from: model-compression
-    relation: 改变结构或数值表示作用于
+    relation: 可改变结构或降低表示精度以压缩
     to: parameter
   - from: model-compression
     relation: 以降低部署成本优化
     to: inference
   - from: model-compression
-    relation: 可能通过重新训练实现
+    relation: 有些方法需要额外
     to: training
   - from: reasoning-strategies
     relation: 编排可观察的
@@ -1842,28 +1860,28 @@ relations:
     relation: 可以用于
     to: agent-planning
   - from: reasoning-strategies
-    relation: 依赖评估器和外部检查
+    relation: 结果仍需要
     to: verification
   - from: symmetry-breaking
     relation: 通过可区分初值作用于
     to: parameter
   - from: symmetry-breaking
-    relation: 为优化过程提供数值起点
+    relation: 为参数设置初值以便
     to: training
   - from: model-file-format
     relation: 保存并描述
     to: parameter
   - from: inference
-    relation: 从兼容文件加载
+    relation: 加载权重时要支持相应的
     to: model-file-format
   - from: memorization
-    relation: 可能保留具体片段来自
+    relation: 可能复现片段，原文来自
     to: training-data
   - from: memorization
     relation: 不等同于
     to: generalization
   - from: memorization
-    relation: 需要提取与污染检查支持
+    relation: 如需区分背诵与泛化应另行
     to: verification
   - from: knowledge-graph
     relation: 显式保存实体与关系以支持
@@ -1872,37 +1890,37 @@ relations:
     relation: 可以结合
     to: knowledge-graph
   - from: knowledge-graph
-    relation: 可以与相似性检索组合
+    relation: 可以配合
     to: vector-database
   - from: copilot
     relation: 使用
     to: model
   - from: copilot
-    relation: 某些模式具备完整
+    relation: 某些模式可提供
     to: agent
   - from: coding-agent
     relation: 可以采用协作定位
     to: copilot
   - from: code-execution
-    relation: 常通过命令解释器使用
+    relation: 可通过以下环境发起
     to: shell
   - from: coding-agent
-    relation: 使用
+    relation: 可借助
     to: shell
   - from: rag-prompt-context
-    relation: 比较检索后输入
+    relation: 比较两种策略，其中一种是
     to: rag
   - from: rag-prompt-context
-    relation: 比较直接输入
+    relation: 两种策略最终都要构造
     to: context
   - from: jailbreak
     relation: 常通过改写
     to: prompt
   - from: red-team
-    relation: 测试包括
+    relation: 可能包含
     to: jailbreak
   - from: red-team
-    relation: 验证工具权限边界
+    relation: 可用于测试以下能力的权限边界，参见
     to: tool
   - from: web-search
     relation: 是一种
@@ -1920,13 +1938,13 @@ relations:
     relation: 是一种
     to: tool
   - from: database-tool
-    relation: 通过受控接口补充
+    relation: 能提供记录用于
     to: verification
   - from: multimodal
     relation: 可以辅助校验
     to: ocr
   - from: ocr
-    relation: 可以为文件解析提供文字
+    relation: 可辅助
     to: file-tool
   - from: code-execution
     relation: 是一种
@@ -1941,7 +1959,7 @@ relations:
     relation: 可以通过界面操作使用
     to: computer-use
   - from: computer-use
-    relation: 需要独立校验
+    relation: 操作后还需要
     to: verification
   - from: narrow-ai
     relation: 描述限定范围的
@@ -1956,13 +1974,13 @@ relations:
     relation: 通常属于
     to: generative-ai
   - from: nlp
-    relation: 处理
+    relation: 常用方法包括
     to: language-model
   - from: computer-vision
-    relation: 可以与语言组成
+    relation: 图像信息可用于
     to: multimodal
   - from: nlp
-    relation: 可以与视觉组成
+    relation: 语言信息可用于
     to: multimodal
   - from: system-prompt
     relation: 属于
@@ -1983,10 +2001,10 @@ relations:
     relation: 常用架构包括
     to: transformer
   - from: model
-    relation: 包含
+    relation: 通常包含
     to: parameter
   - from: architecture
-    relation: 决定布局
+    relation: 决定形状和连接方式，影响
     to: parameter
   - from: transformer
     relation: 是一种
@@ -2019,7 +2037,7 @@ relations:
     relation: 通过产品层调用
     to: model
   - from: language-model
-    relation: 建模并生成
+    relation: 可预测后续
     to: token
   - from: prompt
     relation: 进入
@@ -2028,13 +2046,13 @@ relations:
     relation: 限制
     to: context
   - from: context-window
-    relation: 通常用数量衡量
+    relation: 容量常按以下单位计算
     to: token
   - from: inference
-    relation: 根据
+    relation: 按任务使用当前
     to: context
   - from: inference
-    relation: 逐步生成
+    relation: 在自回归生成时逐步选取
     to: token
   - from: model
     relation: 可能表现出
@@ -2046,16 +2064,16 @@ relations:
     relation: 可能产生
     to: hallucination
   - from: llm
-    relation: 不等同于
+    relation: 做精确查询前需理解
     to: database-boundary
   - from: database-boundary
-    relation: 要求区分生成与权威记录
+    relation: 需要用可追溯记录进行
     to: verification
   - from: verification
     relation: 检查
     to: hallucination
   - from: rag
-    relation: 帮助缓解
+    relation: 证据恰当时有助于缓解
     to: hallucination
   - from: rag
     relation: 把检索结果加入
@@ -2064,7 +2082,7 @@ relations:
     relation: 可以使用
     to: embedding
   - from: rag
-    relation: 检索
+    relation: 可以检索
     to: knowledge-base
   - from: knowledge-base
     relation: 可以建立
@@ -2100,7 +2118,7 @@ relations:
     relation: 标准化连接
     to: tool
   - from: agent
-    relation: 可以通过
+    relation: 连接工具时可以采用
     to: mcp
   - from: agent
     relation: 可以使用
@@ -2109,7 +2127,7 @@ relations:
     relation: 可以描述如何使用
     to: mcp
   - from: skill
-    relation: 可以编排
+    relation: 可以说明怎样调用
     to: tool
   - from: coding-agent
     relation: 是一种
@@ -2121,13 +2139,13 @@ relations:
     relation: 可被选入
     to: context
   - from: conversation-history
-    relation: 沉淀为
+    relation: 可能作为写入材料提供给
     to: agent-memory-system
   - from: agent-memory-system
-    relation: 是一种
+    relation: 信息取舍涉及
     to: context-engineering
   - from: agent-memory-system
-    relation: 检索注入
+    relation: 可将检索结果加入
     to: context
   - from: agent-memory-system
     relation: 容易混淆
@@ -2142,13 +2160,13 @@ relations:
     relation: 同时研究
     to: training-data
   - from: scaling-laws
-    relation: 受部署成本影响
+    relation: 规模选择还要考虑部署时的
     to: inference
   - from: emergence
-    relation: 需要用不同指标验证
+    relation: 要换用不同指标做
     to: verification
   - from: emergence
-    relation: 可能随规模呈现
+    relation: 不能仅凭跳升断定存在
     to: scaling-laws
   - from: multimodal
     relation: 可以组合
@@ -2160,14 +2178,11 @@ relations:
     relation: 限制实际
     to: inference
   - from: gpu-compute
-    relation: 加速并承载
+    relation: 会影响以下计算的速度
     to: attention
   - from: distributed-training
     relation: 扩展
     to: training
-  - from: distributed-training
-    relation: 依赖
-    to: gpu-compute
   - from: preference-alignment
     relation: 属于
     to: training
@@ -2175,19 +2190,16 @@ relations:
     relation: 需要独立
     to: verification
   - from: verifiable-reward-rl
-    relation: 代替学习型评分器与价值网络
+    relation: 奖励来源与策略算法要分开比较，参见
     to: preference-alignment
   - from: verifiable-reward-rl
-    relation: 用可验证判分训练
+    relation: 可用于训练
     to: reasoning
   - from: verifiable-reward-rl
-    relation: 依赖判卷规则
+    relation: 需要对判分规则进行
     to: verification
   - from: verifiable-reward-rl
-    relation: 用蒸馏合并领域专家
-    to: model-compression
-  - from: verifiable-reward-rl
-    relation: 提供 OPD 的自产教师检查点
+    relation: 训练产物可给蒸馏提供教师，参见
     to: model-compression
   - from: agent-planning
     relation: 控制
@@ -2202,28 +2214,22 @@ relations:
     relation: 需要共享或传递
     to: context
   - from: multi-agent
-    relation: 收益评估需先对齐推理算力
+    relation: 比较方案时应给相近预算用于
     to: inference
   - from: multi-agent
-    relation: 冗余证据下沟通无法新增信息
-    to: context
-  - from: multi-agent
-    relation: 无外部验证时相互赞同不等于正确
+    relation: 交接时成员相互赞同不能代替逐项
     to: verification
   - from: multi-agent
-    relation: 表观协作收益常属于采样算力而非沟通
+    relation: 对比基线可使用多次
     to: sampling
   - from: inference
-    relation: 同预算自一致性是多 Agent 的强基线
+    relation: 相同计算预算下可与单模型重复运行对照的是
     to: multi-agent
   - from: sampling
-    relation: 多数投票构成协作对比的预算锚点
+    relation: 多次回答后投票可用来对比
     to: multi-agent
-  - from: multi-agent
-    relation: 安全水位由证据的最弱读者决定
-    to: verification
   - from: verification
-    relation: 怀疑姿态与溯源核验共同拦截委托链污染
+    relation: 要贯穿各次交接，尤其是
     to: multi-agent
   - from: context-engineering
     relation: 选择和组织
@@ -2238,42 +2244,39 @@ relations:
     relation: 是一种
     to: context-engineering
   - from: context-compaction
-    relation: 压缩并保留
+    relation: 可以概括部分
     to: conversation-history
   - from: context-compaction
     relation: 容易混淆
     to: kv-cache
 
   - from: context-compaction
-    relation: 可能静默删除
+    relation: 压缩后仍要检查是否遵守
     to: system-prompt
   - from: context-compaction
-    relation: 压缩后仍可能削弱遵守
-    to: system-prompt
-  - from: context-compaction
-    relation: 表示层压缩可削弱
+    relation: 压缩后要复核行为是否仍符合训练目标，参见
     to: preference-alignment
   - from: context-compaction
-    relation: 触发权可移交给 Agent 主动判断
+    relation: 触发时机可以交给模型选择，参见
     to: coral-context-self-allocation
   - from: coral-context-self-allocation
-    relation: 检查点外置工作记忆
+    relation: 可用检查点保留状态，参见
     to: agent-memory-system
   - from: coral-context-self-allocation
-    relation: 由 Agent 在循环内自主决定重置时机
+    relation: 重置前需要考虑
     to: agent-planning
   - from: harness-reliability
-    relation: 重置关闭交叉验证通道构成可靠性边界
+    relation: 评估重启后能否核实旧结论，参见
     to: coral-context-self-allocation
 
   - from: coarse-to-fine-generation
-    relation: 挑战逐步生成范式
+    relation: 生成顺序有别于
     to: autoregressive-language-model
   - from: coarse-to-fine-generation
-    relation: 以 Transformer 为生成器
+    relation: 可以使用
     to: transformer
   - from: coarse-to-fine-generation
-    relation: 依赖多尺度码本压缩
+    relation: 需要区分多尺度编码和常规的
     to: tokenizer
   - from: coarse-to-fine-generation
     relation: 容易混淆
@@ -2282,235 +2285,241 @@ relations:
     relation: 按需触发
     to: reasoning
   - from: adaptive-thinking
-    relation: 用更少计算达成相近
+    relation: 用来控制计算量，发生在
     to: inference
   - from: adaptive-thinking
-    relation: 替代部分手动编排的
+    relation: 是一种
     to: reasoning-strategies
 
   - from: harness-self-evolution
-    relation: 自动修改
+    relation: 可用于改进
     to: coding-agent
   - from: context-compaction
-    relation: 构成自进化 Harness 的治理面
+    relation: 压缩策略也可作为改进对象，参见
     to: harness-self-evolution
   - from: agent-memory-system
-    relation: 为改进库提供存储形态参考
+    relation: 可以存放经验供以下过程使用
     to: harness-self-evolution
   - from: agent
-    relation: 通过循环持续运行
+    relation: 通过下列机制持续推进
     to: agent-loop
   - from: agent-loop
-    relation: 逐轮请求工具调用
+    relation: 调用工具时可采用
     to: function-calling
   - from: agent-planning
     relation: 规划并约束
     to: agent-loop
   - from: coding-agent
-    relation: 过程质量需独立于成功率度量
+    relation: 评估执行与交接过程时可参考
     to: harness-reliability
   - from: harness-reliability
-    relation: 为自进化指明改进位置
+    relation: 可为以下过程指出改进方向
     to: harness-self-evolution
   - from: harness-reliability
-    relation: 把验证从结果扩展到过程
+    relation: 除了结果还要对过程做
     to: verification
   - from: eval-budget
-    relation: 决定自进化能负担多少候选与多少任务
+    relation: 影响探索方案数量，参见
     to: harness-self-evolution
   - from: eval-budget
-    relation: 把评测按搜索反馈与终选分角色分配
+    relation: 区分初筛和终选所需的
     to: verification
   - from: harness-reliability
-    relation: 筛选改进依赖可比的评分参照
+    relation: 比较候选时还要考虑
     to: eval-budget
   - from: prefix-executability
-    relation: 把过程质量从运行级细化到前缀级
+    relation: 可用作一种过程指标来衡量
     to: harness-reliability
   - from: prefix-executability
-    relation: 用确定性的模式与前置条件判定路径健康
+    relation: 检查前置条件是过程中的
     to: verification
   - from: prefix-executability
-    relation: 暴露无验证计划靠恢复兜底的分歧
+    relation: 区分计划有效和事后补救，参见
     to: agent-planning
   - from: agent
-    relation: 触发器扩展到事件与状态
+    relation: 可由事件或时间触发，见
     to: proactive-agent
   - from: proactive-agent
-    relation: 把打断当作注意力预算管理
+    relation: 可从以下系统取回提醒偏好
     to: agent-memory-system
   - from: proactive-agent
-    relation: 触发后逐轮判断与行动
+    relation: 触发后可使用
     to: function-calling
   - from: agent-planning
-    relation: 规划在无人值守下的延伸
+    relation: 自动触发后仍需恢复机制，参见
     to: proactive-agent
 
   - from: decode-length-prediction
-    relation: 预测停机时刻因而继承停机的随机性
+    relation: 需考虑是否提前生成
     to: eos
   - from: decode-length-prediction
-    relation: 把长度波动归因于采样随机性的宏观累积
+    relation: 输出长度的波动可能来自
     to: sampling
   - from: decode-length-prediction
-    relation: 为批调度与 KV Cache 预留提供长度先验
+    relation: 能帮助预留空间给
     to: kv-cache
   - from: interdependent-specs
-    relation: 规格稀疏且独立是带伤轨迹的训练侧根源
+    relation: 交叉依赖可能影响
     to: prefix-executability
   - from: interdependent-specs
-    relation: 规格覆盖不足会让评测漏掉约束违反
+    relation: 需要为组合测试留出资源，参见
     to: eval-budget
   - from: interdependent-specs
-    relation: 用执行轨迹对账修正任务测试的对齐缺陷
+    relation: 要检查多项要求能否同时满足，参见
     to: verification
   - from: training
-    relation: 任务规格结构决定 RL 学到的行为习惯
+    relation: 设计编程任务时可加入
     to: interdependent-specs
   - from: harness-reliability
-    relation: 只看主目标成功率的评测会掩盖约束违反
+    relation: 验收还要覆盖
     to: interdependent-specs
   - from: attention
-    relation: 全量打分的二次方成本催生
+    relation: 减少全量匹配开销的一种思路是
     to: hierarchical-sparse-attention
   - from: hierarchical-sparse-attention
-    relation: 从历史 Key 中稀疏挑选以降低
+    relation: 可减少部分读取，未必缩小
     to: kv-cache
   - from: hierarchical-sparse-attention
-    relation: 压低超长上下文的
+    relation: 可能降低
     to: latency
   - from: hierarchical-sparse-attention
-    relation: 决定超长上下文服务的
+    relation: 可能改善
     to: throughput
   - from: kv-cache
-    relation: 显存吃紧时需按分数驱逐
+    relation: 并非只有驱逐才能少读取内容，参见
     to: hierarchical-sparse-attention
   - from: kv-cache-cross-version-reuse
-    relation: 跨模型更新复用
+    relation: 需比较新旧版本的
     to: kv-cache
   - from: kv-cache-cross-version-reuse
-    relation: 用分布分歧检验答案内容是否走样
+    relation: 要对实际回答另外做
     to: verification
   - from: prefill
-    relation: 建立可跨版本移交的前缀缓存
+    relation: 产生的状态不一定适合
     to: kv-cache-cross-version-reuse
   - from: kv-cache
-    relation: 命中率是服务级工作集的守门指标
+    relation: 命中率迟迟不能恢复可能提示
     to: prefix-cache-metastability
   - from: throughput
-    relation: 劣化态吞吐跌至免缓存水平且不自行恢复
+    relation: 持续下降时可排查
     to: prefix-cache-metastability
   - from: agent-loop
-    relation: 闭环会话数随响应时间增长放大缓存抖动
+    relation: 会话积压可能加重
     to: prefix-cache-metastability
   - from: prefix-cache-metastability
-    relation: 未命中重算吞掉全部命中收益
+    relation: 未命中可能反复触发
     to: prefill
   - from: prefix-cache-metastability
-    relation: 高利用率可能是重算而非高效
+    relation: 需区分有效计算和重复计算，参见
     to: gpu-compute
   - from: prefix-cache-metastability
-    relation: 排队积压表现为延迟恶化
+    relation: 可能增加
     to: latency
   - from: decode
-    relation: 双向注意力下逐位置缓存失效是扩散修复的前提约束
+    relation: 可与并行去噪中的纠错方式比较，参见
     to: diffusion-regeneration
   - from: verification
-    relation: 结果监督标签让验证器学会何时整块重来
+    relation: 结果反馈可辅助判断是否需要
     to: diffusion-regeneration
   - from: hallucination
-    relation: 错误被上下文固化后单点修正无效
+    relation: 不能指望重填就能消除，参见
     to: diffusion-regeneration
   - from: diffusion-regeneration
-    relation: 块级重生成是并行生成范式的测试时修正手段
+    relation: 与分层细化是不同操作，参见
     to: coarse-to-fine-generation
   - from: diffusion-regeneration
-    relation: 第一块锁定理解、后续块继承其错误
+    relation: 重采样的单位可不同于
     to: decode
   - from: diffusion-regeneration
-    relation: 验证器在块边界筛选候选避免全量搜索成本
+    relation: 反复重算会增加成本，发生在
     to: inference
   - from: gpu-compute
-    relation: 索引与选择的额外开销折损稀疏化的名义收益
+    relation: 考虑索引开销才能判断收益，参见
     to: hierarchical-sparse-attention
   - from: benchmark-maintenance-debt
-    relation: 验证器误杀合法解使分数落后于能力
+    relation: 需要检查判分程序本身，参见
     to: verification
   - from: benchmark-maintenance-debt
-    relation: 修复预算与评测预算同属测量规格须一起校准
+    relation: 研究修复影响时应控制
     to: eval-budget
   - from: harness-reliability
-    relation: 量具可靠性是过程可靠性的前提
+    relation: 评测之前要排查
     to: benchmark-maintenance-debt
   - from: instruction-documentation-debt
-    relation: 任务成功率不变使利息对结果评测不可见
+    relation: 可能增加返工，影响
     to: harness-reliability
   - from: instruction-documentation-debt
-    relation: 指令文件是每个会话全量加载却缺失效机制的项目上下文来源
+    relation: 过期规则可能进入
     to: context
   - from: instruction-documentation-debt
-    relation: 维护债从量具延伸到仓库规则文件
+    relation: 与测试任务过时相似，参见
     to: benchmark-maintenance-debt
   - from: multi-agent
-    relation: 写时状态管理优于事后隔离合并
+    relation: 并行改代码时应核对共享状态，参见
     to: coding-agent
-  - from: multi-agent
-    relation: 交接需求需结构化清单加确定性核对
-    to: verification
-  - from: coding-agent
-    relation: 长时运行靠结构化交接产物跨窗口存活
-    to: harness-reliability
-  - from: coding-agent
-    relation: 自评偏乐观需要独立评测角色
-    to: harness-reliability
   - from: mcp-agent-hallucination
-    relation: 把幻觉从事实虚构扩展到轨迹有效性主张
+    relation: 也可能体现为行动记录中的
     to: hallucination
   - from: mcp-agent-hallucination
-    relation: 混淆工具输出污染后续推理
+    relation: 诊断时应核查实际使用的
     to: tool
   - from: mcp-agent-hallucination
-    relation: 完成式答复要靠副作用验证戳穿
+    relation: 声称完成操作后需独立
     to: verification
   - from: agent-loop
-    relation: 循环惯性放大不可达目标上的完成幻觉
+    relation: 目标不可达时要防止误报完成，参见
     to: mcp-agent-hallucination
   - from: skillware-capability-bundle
-    relation: 把方法层从说明书固化为带契约与测试的软件
+    relation: 把执行代码和测试等打包的一种
     to: skill
   - from: skillware-capability-bundle
-    relation: 类型契约在执行前拦截参数错误
+    relation: 可用类型约定辅助参数
     to: verification
   - from: skillware-capability-bundle
-    relation: 能力包的风险面转移到软件供应链
+    relation: 要防范不可信软件带来的风险，参见
     to: code-execution
   - from: agent-memory-system
-    relation: 需要防线对抗记忆伤害
+    relation: 使用旧经验时要检查
     to: memory-reliability
   - from: memory-reliability
-    relation: 用证据链约束教训使用
+    relation: 需要对原始证据进行
     to: verification
   - from: memory-reliability
-    relation: 写入前的检验呼应回答前的证据约束
+    relation: 写入未经核实的事实可能传播
     to: hallucination
   - from: memory-reliability
-    relation: 坏教训经检索进入执行回路
+    relation: 失效时错误经验可能影响
     to: agent-loop
   - from: agent-memory-system
-    relation: 把怎么设计本身交给自动搜索
+    relation: 构建和检索方案可以通过以下过程选择
     to: memory-design-search
   - from: memory-reliability
-    relation: 防线堵住坏教训进化负责找好设计
+    relation: 可以作为约束纳入
     to: memory-design-search
   - from: eval-budget
-    relation: 搜索期稀疏指路最终选择密集评测的分工同样适用于设计搜索
+    relation: 也适用于
     to: memory-design-search
   - from: memory-design-search
-    relation: 原始对话留档保证可检索证据不失真
+    relation: 留存获准使用的原文便于回查，涉及
     to: retrieval
   - from: memory-design-search
-    relation: 按查询意图组合证据是检索后注入的精细化
+    relation: 可比较不同证据组合方式，参见
     to: rag
   - from: memory-design-search
-    relation: 意图路由的组合策略决定证据进入上下文的形式
+    relation: 需要选择放入上下文的证据，涉及
     to: context-engineering
+  - from: chatgpt-product
+    relation: 获得使用权不代表同时获得
+    to: model-access
+  - from: model-access
+    relation: 下载前还要确认
+    to: model-file-format
+  - from: verification
+    relation: 从核对一次回答扩展到
+    to: task-evaluation
+  - from: task-evaluation
+    relation: 若需本地运行可先核对是否有
+    to: model-access
+  - from: task-evaluation
+    relation: 应考查新样本上的
+    to: generalization

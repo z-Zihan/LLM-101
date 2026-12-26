@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="408" height="536" viewBox="0 0 408 536" role="img" aria-labelledby="title description">
+  <title id="title">目标概率越低，损失越大</title>
+  <desc id="description">只看一个位置。目标概率从8%变为85%时，损失从约2.53降到约0.16。</desc>
+  <g font-family="system-ui, sans-serif">
+    <rect x="0" y="0" width="408" height="536" rx="14" fill="#f3f6fb"/>
+    <text x="18" y="33" font-size="20" text-anchor="start" fill="#142d4b" font-weight="700">目标概率越低，损失越大</text>
+    <rect x="12" y="50" width="384" height="281" rx="10" fill="#fff"/>
+    <text x="25" y="75" font-size="17" text-anchor="start" fill="#21549a" font-weight="700">单个位置的损失  L = −ln(p)</text>
+    <rect x="52" y="270" width="310" height="1" rx="0" fill="#465e78"/>
+    <text x="40" y="275" font-size="14" text-anchor="end" fill="#465e78">0</text>
+    <rect x="52" y="217" width="310" height="1" rx="0" fill="#cfd9e6"/>
+    <text x="40" y="222" font-size="14" text-anchor="end" fill="#465e78">1</text>
+    <rect x="52" y="164" width="310" height="1" rx="0" fill="#cfd9e6"/>
+    <text x="40" y="169" font-size="14" text-anchor="end" fill="#465e78">2</text>
+    <rect x="52" y="111" width="310" height="1" rx="0" fill="#cfd9e6"/>
+    <text x="40" y="116" font-size="14" text-anchor="end" fill="#465e78">3</text>
+    <rect x="52" y="99" width="1" height="171" rx="0" fill="#465e78"/>
+    <rect x="52" y="270" width="1" height="6" rx="0" fill="#465e78"/>
+    <text x="52" y="293" font-size="14" text-anchor="middle" fill="#465e78">0%</text>
+    <rect x="114" y="270" width="1" height="6" rx="0" fill="#465e78"/>
+    <text x="114" y="293" font-size="14" text-anchor="middle" fill="#465e78">20%</text>
+    <rect x="176" y="270" width="1" height="6" rx="0" fill="#465e78"/>
+    <text x="176" y="293" font-size="14" text-anchor="middle" fill="#465e78">40%</text>
+    <rect x="238" y="270" width="1" height="6" rx="0" fill="#465e78"/>
+    <text x="238" y="293" font-size="14" text-anchor="middle" fill="#465e78">60%</text>
+    <rect x="300" y="270" width="1" height="6" rx="0" fill="#465e78"/>
+    <text x="300" y="293" font-size="14" text-anchor="middle" fill="#465e78">80%</text>
+    <rect x="362" y="270" width="1" height="6" rx="0" fill="#465e78"/>
+    <text x="362" y="293" font-size="14" text-anchor="middle" fill="#465e78">100%</text>
+    <polyline stroke="#21549a" stroke-width="2.7" fill="none" points="64.40,99.40 67.50,111.23 70.60,120.89 73.70,129.06 76.80,136.14 79.90,142.38 83.00,147.96 86.10,153.01 89.20,157.63 92.30,161.87 95.40,165.80 98.50,169.45 101.60,172.87 104.70,176.09 107.80,179.12 110.90,181.98 114.00,184.70 117.10,187.29 120.20,189.75 123.30,192.11 126.40,194.36 129.50,196.53 132.60,198.61 135.70,200.61 138.80,202.53 141.90,204.39 145.00,206.19 148.10,207.93 151.20,209.61 154.30,211.24 157.40,212.82 160.50,214.36 163.60,215.85 166.70,217.30 169.80,218.72 172.90,220.09 176.00,221.44 179.10,222.75 182.20,224.02 185.30,225.27 188.40,226.49 191.50,227.68 194.60,228.84 197.70,229.98 200.80,231.10 203.90,232.19 207.00,233.26 210.10,234.31 213.20,235.34 216.30,236.35 219.40,237.34 222.50,238.31 225.60,239.27 228.70,240.21 231.80,241.13 234.90,242.04 238.00,242.93 241.10,243.80 244.20,244.66 247.30,245.51 250.40,246.35 253.50,247.17 256.60,247.98 259.70,248.77 262.80,249.56 265.90,250.33 269.00,251.10 272.10,251.85 275.20,252.59 278.30,253.32 281.40,254.04 284.50,254.75 287.60,255.45 290.70,256.15 293.80,256.83 296.90,257.51 300.00,258.17 303.10,258.83 306.20,259.48 309.30,260.12 312.40,260.76 315.50,261.39 318.60,262.01 321.70,262.62 324.80,263.22 327.90,263.82 331.00,264.42 334.10,265.00 337.20,265.58 340.30,266.15 343.40,266.72 346.50,267.28 349.60,267.84 352.70,268.39 355.80,268.93 358.90,269.47 362.00,270.00"/>
+    <line x1="76.80" y1="136.14" x2="76.80" y2="270" stroke="#a32236" stroke-dasharray="2 3"/>
+    <circle cx="76.80" cy="136.14" r="5.5" stroke="white" stroke-width="1.5" fill="#a32236"/>
+    <text x="95" y="137" font-size="16" text-anchor="start" fill="#a32236" font-weight="700">8% → 2.53</text>
+    <line x1="315.50" y1="261.39" x2="315.50" y2="270" stroke="#00644e" stroke-dasharray="2 3"/>
+    <circle cx="315.50" cy="261.39" r="5.5" stroke="white" stroke-width="1.5" fill="#00644e"/>
+    <text x="243" y="210" font-size="16" text-anchor="start" fill="#00644e" font-weight="700">85% → 0.16</text>
+    <text x="204" y="319" font-size="15" text-anchor="middle" fill="#465e78">原文下一项的预测概率 p</text>
+    <rect x="12" y="343" width="384" height="146" rx="10" fill="#fff"/>
+    <text x="23" y="371" font-size="16" text-anchor="start" fill="#21549a" font-weight="700">1   前向计算</text>
+    <text x="135" y="371" font-size="16" text-anchor="start" fill="#142d4b">为原文下一项算出概率 p</text>
+    <text x="23" y="404" font-size="16" text-anchor="start" fill="#21549a" font-weight="700">2   计算损失</text>
+    <text x="135" y="404" font-size="16" text-anchor="start" fill="#142d4b">用 −ln(p) 衡量这一次预测</text>
+    <text x="23" y="437" font-size="16" text-anchor="start" fill="#21549a" font-weight="700">3   反向传播</text>
+    <text x="135" y="437" font-size="16" text-anchor="start" fill="#142d4b">求损失对各参数的梯度</text>
+    <text x="23" y="470" font-size="16" text-anchor="start" fill="#21549a" font-weight="700">4   更新参数</text>
+    <text x="135" y="470" font-size="16" text-anchor="start" fill="#142d4b">优化器结合梯度和学习率调整</text>
+    <text x="20" y="519" font-size="15" text-anchor="start" fill="#465e78">曲线画的是损失与概率的关系，并非参数更新量。</text>
+  </g>
+</svg>

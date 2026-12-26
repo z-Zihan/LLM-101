@@ -142,17 +142,13 @@ export function generate() {
   const routes = courseRoutes(readme, main, rows, article)
   const { concepts, relations } = publicGraph(graph, article)
   const terms = glossary(read('术语表.md'), concepts, article)
-  const questions = publicQuestions(
-    parse(read('真实问题库.yml')).questions,
-    article,
-    lookup(concepts, (c) => c.id, '概念')
-  )
 
   const generated = new Map()
   function emit(file, data) {
     generated.set('.site/' + file, data)
   }
   const sections = []
+  const answerHeadings = new Map()
   const images = {}
   const refs = []
   let linkCount = 0
@@ -175,7 +171,9 @@ export function generate() {
       if (roadmap) body += '\n' + roadmap.replace('](assets/', '](../assets/') + '\n'
     }
     const tokens = parser.parse(body, {})
-    const parts = articleSections(id, tokens)
+    const headings = new Map()
+    const parts = articleSections(id, tokens, headings)
+    answerHeadings.set(id, headings)
     sections.push(...parts)
     const description = parts
       .map((p) => p.text)
@@ -210,6 +208,12 @@ export function generate() {
       throw Error(file + ' → 无效锚点 ' + to + '#' + anchor)
   }
 
+  const questions = publicQuestions(
+    parse(read('真实问题库.yml')).questions,
+    article,
+    lookup(concepts, (c) => c.id, '概念'),
+    answerHeadings
+  )
   const articles = rows.map(({ file, ...record }) => record)
   const latest = articles
     .filter((a) => a.updated)

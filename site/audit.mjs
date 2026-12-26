@@ -30,6 +30,18 @@ for (const path of html) {
   if (/^(docs|history)\//.test(path) && (!data.includes('data-article=') || !data.includes('data-pos=')))
     throw Error(path + ' 缺少静态正文')
 }
+// Most answer links are created after filtering or opening a question. Check
+// even those that never appear in the initial static question list.
+const articles = new Map(catalog.articles.map((a) => [a.id, a.path]))
+let answerCount = 0
+for (const { id, answer, anchor } of JSON.parse(readFileSync('.site/data/questions.json'))) {
+  if (!answer) continue
+  const page = articles.get(answer)
+  const ids = page && targets.get(page.slice(1))
+  if (!ids) throw Error(id + ' 缺少答案页 ' + answer)
+  if (anchor && !ids.has(anchor)) throw Error(id + ' → 无效答案小节 ' + page + '#' + anchor)
+  answerCount++
+}
 for (const [path, href, kind] of checks) {
   const url = new URL(href, 'https://reader.invalid' + base + path)
   if (url.origin !== 'https://reader.invalid') continue
@@ -79,6 +91,8 @@ console.log(
     ' 个站内链接（含 ' +
     anchors +
     ' 个锚点），' +
+    answerCount +
+    ' 条问题答案，' +
     images +
     ' 处插图。未发现断链、丢图或非公开字段。'
 )

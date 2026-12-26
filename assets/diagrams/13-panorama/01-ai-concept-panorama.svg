@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="408" height="536" viewBox="0 0 408 536" role="img" aria-labelledby="title description">
+  <title id="title">模型和产品，分别做了什么？</title>
+  <desc id="description">以查询公司差旅标准为例，每一步都有输入和产物。</desc>
+  <rect width="408" height="536" fill="#f3f6fb" rx="14"/>
+  <g font-family="system-ui, sans-serif">
+  <text x="18" y="30" font-size="20" fill="#142d4b" font-weight="700">模型和产品，分别做了什么？</text>
+  <text x="18" y="56" font-size="15" fill="#415574">以查询公司差旅标准为例，每一步都有输入和产物。</text>
+  <rect x="12" y="73" width="384" height="90" fill="white" rx="10"/>
+  <text x="25" y="98" font-size="17" fill="#21549a" font-weight="700">1   训练模型</text>
+  <text x="25" y="125" font-size="16" fill="#3b4e68">训练程序用样本调整参数。</text>
+  <text x="25" y="149" font-size="17" fill="#142d4b" font-weight="700">数据与计算  →  一个模型版本</text>
+  <rect x="12" y="172" width="384" height="90" fill="white" rx="10"/>
+  <text x="25" y="197" font-size="17" fill="#21549a" font-weight="700">2   准备回答问题的材料</text>
+  <text x="25" y="224" font-size="16" fill="#3b4e68">应用按用户权限查找当前有效的差旅制度。</text>
+  <text x="25" y="248" font-size="17" fill="#142d4b" font-weight="700">问题和相关条款  →  本次上下文</text>
+  <rect x="12" y="271" width="384" height="90" fill="white" rx="10"/>
+  <text x="25" y="296" font-size="17" fill="#21549a" font-weight="700">3   用模型生成</text>
+  <text x="25" y="323" font-size="16" fill="#3b4e68">运行程序加载模型，根据上下文逐步生成。</text>
+  <text x="25" y="347" font-size="17" fill="#142d4b" font-weight="700">模型与上下文  →  答案草稿</text>
+  <rect x="12" y="370" width="384" height="90" fill="white" rx="10"/>
+  <text x="25" y="395" font-size="17" fill="#086652" font-weight="700">4   核对答案，决定是否行动</text>
+  <text x="25" y="422" font-size="16" fill="#3b4e68">核实金额和条款，再由有权限的程序提交。</text>
+  <text x="25" y="446" font-size="17" fill="#142d4b" font-weight="700">草稿  →  人工确认  →  报销回执</text>
+  <text x="18" y="495" font-size="15" fill="#274569">只查标准时，看到条款和答复就可以停止。</text>
+  <text x="18" y="519" font-size="15" fill="#274569">若还要申请报销，须另外核对提交结果。</text>
+  </g>
+</svg>

@@ -31,7 +31,7 @@ def main() -> int:
     overview = OVERVIEW.read_text(encoding="utf-8")
     if sum(line.startswith("# ") for line in overview.splitlines()) != 1:
         errors.append("总览文章必须只有一个一级标题")
-    for part in "ABCDEFGH":
+    for part in "ABCDEFGHI":
         if f"### {part}." not in overview:
             errors.append(f"总览文章缺少路线 {part}")
 
@@ -55,7 +55,7 @@ def main() -> int:
         print("读者体验检查失败：")
         print("\n".join(f"- {item}" for item in errors))
         return 1
-    print("读者体验检查通过：第一屏、8 条分流路线、5 章闭环与主路线导航均完整。")
+    print("读者体验检查通过：第一屏、9 条分流路线、5 章闭环与主路线导航均完整。")
     return 0
 
 

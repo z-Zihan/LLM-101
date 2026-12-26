@@ -18,7 +18,7 @@ const test = baseTest.extend({
     const site = { root: source, down: false, interrupt: false }
     const server = createServer((req, res) => {
       if (site.down) return req.socket.destroy()
-      if (site.interrupt && req.url.includes('bpe-vocab-tradeoff.png')) {
+      if (site.interrupt && req.url.includes('bpe-vocab-tradeoff.svg')) {
         return res.writeHead(503).end('offline test')
       }
       serve(req, res, site.root)
@@ -225,7 +225,7 @@ test('浏览器移除配图后重新校验保存状态，补齐资源后可以�
     for (const name of await caches.keys()) {
       const cache = await caches.open(name)
       for (const request of await cache.keys()) {
-        if (request.url.includes('bpe-vocab-tradeoff.png')) return cache.delete(request)
+        if (request.url.includes('bpe-vocab-tradeoff.svg')) return cache.delete(request)
       }
     }
     return false
