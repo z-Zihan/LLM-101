@@ -56,6 +56,7 @@ CodeSpecWeave 研究用多个模型的执行记录来检查需求和测试是否
 补丁长也未必是过度编辑。分别看业务改动、测试和文档，在隔离副本里临时撤掉一处可疑改动，再运行相同测试。若仍通过，只能说这组测试没有显示它的必要性。缺少性能、兼容性或隐私检查时，直接删掉它可能引入新的问题。
 
 安全检查也会漏项。除了用户消息，还要检查读入的文件和工具返回值是否被误当成授权。监控器在某批样本上的漏报率依赖样本来源。报告时要交代覆盖了哪些输入和操作，再与实际工作中经授权、脱敏的事件核对。
+组件之间的组合也会漏。Cross-Carrier Composition Attacks（arXiv:2612.41397）把一个违规拆成互补的两半，分别嵌进来自不同载体的两个现有组件——一半取数据、一半发送，各自都能通过本载体的最先进检测器，合用才越界；三个载体配对上的攻击成功率 50.8%，组件在原任务上的完成率只降 2.8%。单一载体的审查对这类组合天然无感，任务层的边界声明（允许触达哪些数据与去向）是当前唯一可行的防线。
 
 ## 失败后再跑一次，怎么算成本
 
@@ -107,6 +108,7 @@ The Retry Tax 研究的是不带失败反馈、重置工作区再跑的策略。
 - [How Much Do Coding Agents Over-Edit, and Why? An Empirical Study of Unneeded Edits in Repository-Level Agent Patches](https://arxiv.org/abs/2611.34875)
 - [Attack Policy Selection can Mislead Monitor Evaluators](https://arxiv.org/abs/2611.34934)
 - [Multi Surface Attack: An Agent Is Only as Safe as Its Weakest Surface](https://arxiv.org/abs/2612.04309)
+- [Cross-Carrier Composition Attacks: A Novel Attack Surface in Pluggable LLM Agent Harnesses](https://arxiv.org/abs/2612.41397)（跨载体组合攻击：违规拆成两个各自过审的半步嵌进不同载体，CrossCraft 成功率 50.8%、原任务完成率只降 2.8%，2026-12-24，最后核验 2026-12-29）
 - [The Retry Tax: Why Static Same-Task Retries Can Cost More per Completion](https://arxiv.org/abs/2611.29133)
 - [Verification Loops in Agentic Workflows: When They Help, When They Hurt, and Where to Place Them](https://arxiv.org/abs/2612.35337)
 - [Buchanan et al.: Benchmarks as Software — Terminal-Bench and the Case for Continuous Benchmarks](https://arxiv.org/abs/2611.08417)
