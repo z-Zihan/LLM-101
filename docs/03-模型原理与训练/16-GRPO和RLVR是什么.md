@@ -43,6 +43,16 @@
 
 论文表 4 在同样 300 次更新下，9B 模型在 Terminal-Bench 2.0 的平均分从 Stock RL 的 23.60% 提至 31.09%，在 SWE-bench Verified 从 53.93% 提至 60.67%。改善在撤去辅助后仍能测到，不能推断每道全错题都能救回，也不能忽略生成辅助程序和诊断的额外费用。
 
+### 把整个 harness 星系一起内化：从单任务脚手架到联合搜索
+
+同一窗口的 RSI-Galaxy（arXiv:2612.41368）把 InScribe 的思路扩成三阶段框架：**Evolve**——固定主循环不动，Prompt / Plan / Tool / Memory / Compact 五个模块按任务逐个进化（有界的「生成→分析→进化」循环）；**Scale**——把一千多个开源 MCP 服务聚合成可验证的一万多个任务，再组合出多样的 harness 星系；**Internalize**——把各 harness 下的高效率通过轨迹（包括静态重试够不着的难例）蒸馏进一个通用 Agent。
+
+数字分两层。测试时（DeepSeek-V4.1-Flash-1017）：在 ReAct 上做即插即用的进化，AutomationBench +6.33 个百分点、MCPMark Verified +5.51、SkillsBench +4.79，在 Codex 上复现（平均 +4.48），增益集中在非简单任务。聚合规模：有界进化把训练池覆盖率从 52.4% 推到 79.5%（静态 harness 的 pass@4 只有 47.8%；0/4 难例上 65.4%），中位轮数 1.67 倍减少（40→24），SFT 样本长度反而更短。内化后（Qwen3.6-27B，原生 harness 下）：任务×harness 的联合缩放在三个基准上全部超过静态 Pass@4——MCPMark 79.53 对 73.23，AutomationBench 52.33 对 47.17，SkillsBench 62.92 对 49.26。
+
+它和 InScribe 的分工值得对照：InScribe 靠教师诊断救「每个 harness 都解不开」的任务；RSI-Galaxy 先把任务池和 harness 池做成大规模可验证搜索空间，再从「多样性通过轨迹」里蒸馏——内化的原料从单任务失败诊断，变成了跨任务聚合的高效轨迹。共同的判断：harness 层的收益不能停在 harness 层，最终要落进权重。边界照例：任务池由 MCP 服务程序化生成，验证依赖服务自身的可执行检查；结论基于 DeepSeek 与 Qwen 两族骨干。
+
+
+
 ## 什么时候减去组均值会改变训练方向
 
 做个小测试。**固定这一份回答，换掉其他回答，它的原始奖励会变吗？**
@@ -110,7 +120,8 @@ CoRD 保留学生的蒸馏损失，改变生成训练轨迹的办法。先用师
 - [Shao et al.: DeepSeekMath — GRPO 的原始出处](https://arxiv.org/abs/2402.03300)
 - [DeepSeek-AI: DeepSeek-R1](https://arxiv.org/abs/2501.12948)
 - [Lambert et al.: TÜLU 3 — RLVR 术语的系统表述](https://arxiv.org/abs/2411.15124)
-- [InScribe: Internalizing Scaffolds through Agentic Reinforcement Learning](https://arxiv.org/abs/2612.30546)（阶段对照见表 4）
+- [InScribe: Internalizing Scaffolds through Agentic Reinforcement Learning](https://arxiv.org/abs/2612.30546)
+- [RSI-Galaxy: Evolve, Scale and Internalize Harness for General Agents](https://arxiv.org/abs/2612.41368)（进化/规模/内化三阶段：训练池覆盖率 52.4%→79.5%、内化后三基准全超静态 Pass@4、跨骨干复现，2026-12-24，最后核验 2026-12-30）（阶段对照见表 4）
 - [Gao, Junyi et al.: When Rewards Depend on the Group, GRPO Plays a Tournament](https://arxiv.org/abs/2611.02404)（§2–3、式 6、附录 A.1）
 - [Liu et al.: Unpacking the Compute Efficiency of Strong-to-Weak OPD against GRPO](https://arxiv.org/abs/2611.08453)（图 1、§6）
 - [Hong et al.: Learning Dynamics of On-Policy Distillation](https://arxiv.org/abs/2611.08016)
