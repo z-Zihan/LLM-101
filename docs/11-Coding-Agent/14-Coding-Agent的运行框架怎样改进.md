@@ -20,6 +20,7 @@
 第一轮回答“怎么改这次任务的流程”。再把有效条件和失败例子留下，下一次提方案时参考，就能改进“以后怎样挑改法”。这是 Harness² 区分的两层改进。
 
 这里的证据只够说明遗漏减少了。顾客能不能更准确地说出可退金额，还需要另做理解测试。没有标准答案时，可以验证具体缺陷有没有缓解，别把代理指标当成最终目标。
+还有一步最容易被跳过：**把「看起来修好了」和「真的是这次改动修好的」分开**。EviMap（arXiv:2612.41406，2026-12-30）对 63 个表面上的修复做了独立重测：让原 harness 在同样的任务上再跑几次。其中 23 个案例在此前的尝试里全部失败，即便在这一组里，原 harness 六次新试验的平均通过率也有 31.9%——也就是说，相当一部分「修改带来的提升」其实是随机波动，没有这次修改任务大概率也能过。EviMap 自己的做法是用一份共享记忆记录任务历史来指导修改，并把整体收益和单个修复分开评估：三次搜索后，它在 VERSE 基准上的平均测试精度比 Meta-Harness 基线在 OfficeQA 上高 6.3 个百分点、BrowseComp-Plus 上高 8.6 个；用这份共享记忆替换提案者的私人日记，也把 OfficeQA 从 62.6% 提到 64.8%。这里的对照和本章反复出现的教训一致：修复的因果归因要靠「同起点重跑」，不是靠「改完之后结果变好了」。
 
 ## 哪些需求值得改进
 
@@ -78,6 +79,7 @@ EvalAlloc 研究给出了更细的分法。先完整评测少量候选，找出�
 - [Xu et al.: Harness²: Recursive Agent Harnessing for an Open World](https://arxiv.org/abs/2610.14224)
 - [Self-Evolving Agent Harness](https://arxiv.org/abs/2610.18813)
 - [Agentic Harness Engineering Beta: Requirement-Centered Evolution of Agent Harnesses](https://arxiv.org/abs/2611.24924)
+- [EviMap: Measured Evidence as Memory for Self-Improving LLM Agent Harnesses](https://arxiv.org/abs/2612.48915)（63 个表面修复的独立重测：23 个此前全失败的案例里原 harness 平均通过率仍有 31.9%——「修好了」要靠同起点重试反证；共享记忆评估整体收益，2026-12-30，最后核验 2026-12-31）
 - [Evolving to Match Capabilities: Improving Harness Self-Evolution via Skill Adaptation](https://arxiv.org/abs/2610.33024)
 - [Self-HPO: Self-Evolving Coding Agents via Harness-Policy Optimization](https://arxiv.org/abs/2610.22791)
 - [Where Should the Evaluation Budget Go in LLM-Driven Agent Scaffold Evolution?](https://arxiv.org/abs/2610.37276)
